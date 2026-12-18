@@ -44,9 +44,17 @@ jobs:
           echo "Created tag $TAG"
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
+      # Пуш метки вручную: обычный упаковщик.
       - uses: BigWigsMods/packager@v2
-        env:
-          # на пуше в ветку упаковщик пропускает сборку, если на коммите есть метка; подставляем метку как ref
-          GITHUB_REF: ${{ github.ref_type == 'branch' && format('refs/tags/{0}', env.RELEASE_TAG) || github.ref }}
+        if: github.ref_type == 'tag'
         with:
           args: -p ${{ vars.CF_PROJECT_ID }}
+
+      # Пуш в ветку: упаковщик пропускает сборку, если на коммите уже стоит метка,
+      # поэтому запускаем его скрипт сами и подменяем ref на созданную метку.
+      - name: Package and upload (branch push)
+        if: github.ref_type == 'branch'
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/BigWigsMods/packager/master/release.sh -o /tmp/release.sh
+          GITHUB_REF="refs/tags/$RELEASE_TAG" GITHUB_REF_NAME="$RELEASE_TAG" GITHUB_REF_TYPE=tag \
+            GITHUB_EVENT_NAME=workflow_dispatch bash /tmp/release.sh -p "${{ vars.CF_PROJECT_ID }}"
