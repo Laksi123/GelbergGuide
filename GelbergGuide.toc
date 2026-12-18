@@ -1,0 +1,42 @@
+## Interface: 120105, 120107
+## Title: |cff40c0ffGelberg|rGuide
+## Notes: Class guide inside the game: stat priority with a stat check, talents, rotation, BiS, enchants, gems, consumables, trinkets and a gear analyzer that tells you where to farm. Button on the character window or /gg
+## Notes-ruRU: Гайд по классу в игре: характеристики с оценкой, таланты, ротация, BiS, чары, камни, расходники, аксессуары и анализ экипировки с советом, куда идти фармить. Кнопка у окна персонажа или /gc
+## Author: alexgelberg
+## Version: 0.11.2
+## SavedVariables: GelbergGuideDB
+## SavedVariablesPerCharacter: GelbergGuideCharDB
+## IconTexture: Interface\AddOns\GelbergGuide\Media\icon
+## AddonCompartmentFunc: GelbergGuide_OnCompartmentClick
+
+Locale.lua
+Data.lua
+Data_DeathKnight.lua
+Data_DemonHunter.lua
+Data_Druid.lua
+Data_Evoker.lua
+Data_Hunter.lua
+Data_Mage.lua
+Data_Monk.lua
+Data_Paladin.lua
+Data_Priest.lua
+Data_Rogue.lua
+Data_Shaman.lua
+Data_Warlock.lua
+Data_Warrior.lua
+Skin.lua
+Core.lua
+Stats.lua
+Extras.lua
+Analyzer.lua
+Hints.lua
+Vault.lua
+SimC.lua
+Ready.lua
+Rotation.lua
+Meter.lua
+UI.lua
+Tooltip.lua
+BagMarks.lua
+Useful.lua
+MinimapButton.lua
