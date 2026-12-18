@@ -1,9 +1,16 @@
 name: Release
 
+# Два способа запуска:
+# 1) Вручную: метка версии v* (например v0.12.0 или v0.12.0-beta).
+# 2) Через ветки: пуш в ветку publish-beta выпускает бету, пуш в ветку publish выпускает релиз.
+#    Версия берётся из строки "## Version" в GelbergGuide.toc, метка создаётся сама.
 on:
   push:
     tags:
       - "v*"
+    branches:
+      - publish
+      - publish-beta
 
 permissions:
   contents: write
@@ -18,6 +25,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Create tag from branch push
+        if: github.ref_type == 'branch'
+        run: |
+          VERSION=$(grep -m1 '^## Version:' GelbergGuide.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
+          if [ -z "$VERSION" ]; then echo "Version not found in GelbergGuide.toc"; exit 1; fi
+          TAG="v$VERSION"
+          if [ "${{ github.ref_name }}" = "publish-beta" ]; then TAG="$TAG-beta"; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists. Bump the version in GelbergGuide.toc and try again."
+            exit 1
+          fi
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
+          echo "Created tag $TAG"
+
       - uses: BigWigsMods/packager@v2
         with:
           args: -p ${{ vars.CF_PROJECT_ID }}
