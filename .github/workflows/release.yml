@@ -42,7 +42,11 @@ jobs:
           git tag "$TAG"
           git push origin "refs/tags/$TAG"
           echo "Created tag $TAG"
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
       - uses: BigWigsMods/packager@v2
+        env:
+          # на пуше в ветку упаковщик пропускает сборку, если на коммите есть метка; подставляем метку как ref
+          GITHUB_REF: ${{ github.ref_type == 'branch' && format('refs/tags/{0}', env.RELEASE_TAG) || github.ref }}
         with:
           args: -p ${{ vars.CF_PROJECT_ID }}
