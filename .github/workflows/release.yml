@@ -31,7 +31,7 @@ jobs:
         run: |
           VERSION=$(grep -m1 '^## Version:' GelbergGuide.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
           if [ -z "$VERSION" ]; then echo "Version not found in GelbergGuide.toc"; exit 1; fi
-          TAG="v$VERSION"
+          TAG="GelbergGuide-$VERSION"
           if [ "${{ github.ref_name }}" = "publish-beta" ]; then TAG="$TAG-beta"; fi
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "Tag $TAG already exists. Bump the version in GelbergGuide.toc and try again."
@@ -57,4 +57,4 @@ jobs:
         run: |
           curl -fsSL https://raw.githubusercontent.com/BigWigsMods/packager/master/release.sh -o /tmp/release.sh
           GITHUB_REF="refs/tags/$RELEASE_TAG" GITHUB_REF_NAME="$RELEASE_TAG" GITHUB_REF_TYPE=tag \
-            GITHUB_EVENT_NAME=workflow_dispatch bash /tmp/release.sh -p "${{ vars.CF_PROJECT_ID }}"
+            GITHUB_EVENT_NAME=workflow_dispatch bash /tmp/release.sh -n "{project-version}" -p "${{ vars.CF_PROJECT_ID }}"
