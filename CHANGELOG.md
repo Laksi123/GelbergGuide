@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.1
+- Fixed a Lua error on login ("Useful/Event ... index field db"): events that arrived before settings loaded
+
 ## 0.13.0
 - Meter: several windows. The "+" button in a window corner adds another one (up to four); each has its own metric, size and position, "x" removes it
 - Meter: click a player row to open a detailed breakdown: players list, spell table (total, per second, %, your casts), a graph of your button presses over time, a period picker (current fight, whole run, or any fight from the list)

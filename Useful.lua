@@ -24,7 +24,10 @@ local function plain(v)
     return v
 end
 
+local EMPTY = setmetatable({}, { __index = function() return false end, __newindex = function() end })
 function U.Cfg()
+    -- события могут прийти до загрузки настроек (PLAYER_LOGIN): тогда всё выключено
+    if not ns.db then return EMPTY end
     ns.db.useful = ns.db.useful or {}
     local c = ns.db.useful
     local def = {

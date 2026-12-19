@@ -83,6 +83,7 @@ local function CfgOf(i)
 end
 
 function M.Count()
+    if not ns.db then return 1 end
     ns.db.meter = ns.db.meter or {}
     local e = ns.db.meter.extra
     return 1 + (e and #e or 0)
@@ -526,6 +527,7 @@ end
 
 -- без аргумента обновляет все окна, с номером или окном только его
 function M.Refresh(w)
+    if not ns.db then return end
     if w ~= nil then
         w = WinOf(w)
         if w then RefreshOne(w) end
