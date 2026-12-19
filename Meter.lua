@@ -37,8 +37,11 @@ local COL_TOTAL, COL_PER, COL_PCT = 58, 58, 38
 local GAP = 2
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 
-local frame, rows, ticker
+local MAXWIN = 4
+local wins = {}          -- окна по номерам: { i =, frame =, rows = }
+local ticker
 local seenErr = {}
+M.sel = 1                -- какое окно сейчас настраивается в панели аддона
 
 local function Guard(where, fn)
     return function(...)
@@ -53,9 +56,7 @@ local function Guard(where, fn)
     end
 end
 
-function M.Cfg()
-    ns.db.meter = ns.db.meter or {}
-    local c = ns.db.meter
+local function Defaults(c)
     if c.metric == nil then c.metric = 1 end
     if c.session == nil then c.session = "current" end
     if c.rows == nil then c.rows = 8 end
@@ -68,6 +69,29 @@ function M.Cfg()
     if c.main == nil then c.main = "per" end
     if c.showPct == nil then c.showPct = true end
     return c
+end
+
+-- Окно 1 хранится прямо в ns.db.meter (так было раньше), дополнительные: ns.db.meter.extra[1..3]
+local function CfgOf(i)
+    ns.db.meter = ns.db.meter or {}
+    local base = ns.db.meter
+    if i == nil or i <= 1 then return Defaults(base) end
+    base.extra = base.extra or {}
+    local c = base.extra[i - 1]
+    if not c then return Defaults(base) end
+    return Defaults(c)
+end
+
+function M.Count()
+    ns.db.meter = ns.db.meter or {}
+    local e = ns.db.meter.extra
+    return 1 + (e and #e or 0)
+end
+
+function M.Cfg(i)
+    i = i or M.sel or 1
+    if i > M.Count() then i = 1 M.sel = 1 end
+    return CfgOf(i)
 end
 
 function M.Available()
@@ -96,9 +120,9 @@ end
 ----------------------------------------------------------------------
 -- Окно
 ----------------------------------------------------------------------
-local function Save()
-    local p, _, rp, x, y = frame:GetPoint()
-    M.Cfg().point = { p, rp, x, y }
+local function Save(w)
+    local p, _, rp, x, y = w.frame:GetPoint()
+    CfgOf(w.i).point = { p, rp, x, y }
 end
 
 local function HeaderButton(parent, size)
@@ -115,25 +139,46 @@ local function HeaderButton(parent, size)
     return b
 end
 
-local function Build()
-    frame = S.Panel(UIParent, S.C.bg, "GelbergGuideMeter")
+local function IconButton(parent, text, tip, onClick)
+    local b = CreateFrame("Button", nil, parent)
+    b:SetSize(16, 16)
+    b.fs = S.Text(b, 15, S.C.dim)
+    b.fs:SetPoint("CENTER", 0, 1)
+    b.fs:SetText(text)
+    b.hl = b:CreateTexture(nil, "HIGHLIGHT")
+    b.hl:SetAllPoints()
+    b.hl:SetColorTexture(1, 1, 1, 0.12)
+    b:SetScript("OnClick", onClick)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+        GameTooltip:SetText(tip)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return b
+end
+
+local function Build(w)
+    local name = (w.i == 1) and "GelbergGuideMeter" or ("GelbergGuideMeter" .. w.i)
+    local frame = S.Panel(UIParent, S.C.bg, name)
+    w.frame = frame
     frame:SetFrameStrata("MEDIUM")
     frame:SetClampedToScreen(true)
     frame:SetMovable(true)
     frame:EnableMouse(true)
     frame:RegisterForDrag("LeftButton")
-    frame:SetScript("OnDragStart", function(self) if not M.Cfg().locked then self:StartMoving() end end)
-    frame:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() Save() end)
+    frame:SetScript("OnDragStart", function(self) if not CfgOf(w.i).locked then self:StartMoving() end end)
+    frame:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() Save(w) end)
 
     frame.metricBtn = HeaderButton(frame, 12)
     frame.metricBtn:SetPoint("TOPLEFT", 6, -3)
-    frame.metricBtn:SetScript("OnClick", function() M.ToggleMenu() end)
+    frame.metricBtn:SetScript("OnClick", function() M.ToggleMenu(w) end)
     frame.sessionBtn = HeaderButton(frame, 10)
     frame.sessionBtn:SetPoint("LEFT", frame.metricBtn, "RIGHT", 6, 0)
     frame.sessionBtn.fs:SetTextColor(unpack(S.C.dim))
-    frame.sessionBtn:SetScript("OnClick", function() M.ToggleMenu() end)
+    frame.sessionBtn:SetScript("OnClick", function() M.ToggleMenu(w) end)
 
-    -- маленькая кнопка сброса справа сверху
+    -- кнопки справа сверху: сброс, «+» (добавить окно), «x» (убрать окно, кроме первого)
     frame.reset = CreateFrame("Button", nil, frame)
     frame.reset:SetSize(16, 16)
     frame.reset:SetPoint("TOPRIGHT", -6, -4)
@@ -152,8 +197,13 @@ local function Build()
     end)
     frame.reset:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
+    frame.add = IconButton(frame, "+", L("Добавить окно"), function() M.AddWindow() end)
+    frame.add:SetPoint("RIGHT", frame.reset, "LEFT", -2, 0)
+    frame.close = IconButton(frame, "x", L("Убрать это окно"), function() M.RemoveWindow(w.i) end)
+    frame.close:SetPoint("RIGHT", frame.add, "LEFT", -2, 0)
+
     frame.total = S.Text(frame, 10, S.C.dim)
-    frame.total:SetPoint("TOPRIGHT", -28, -6)
+    frame.total:SetPoint("TOPRIGHT", -62, -6)
     frame.total:SetJustifyH("RIGHT")
 
     frame.line = frame:CreateTexture(nil, "ARTWORK")
@@ -186,18 +236,32 @@ local function Build()
     frame.grip:SetScript("OnMouseUp", function()
         frame:StopMovingOrSizing()
         frame.sizing = false
-        local c = M.Cfg()
+        local c = CfgOf(w.i)
         c.w = math.floor(frame:GetWidth() + 0.5)
         c.h = math.floor(frame:GetHeight() + 0.5)
-        M.Layout()
-        M.Refresh()
+        M.Layout(w)
+        M.Refresh(w)
     end)
     return frame
 end
 
-local function Row(i)
-    if rows[i] then return rows[i] end
-    local r = CreateFrame("Frame", nil, frame)
+local function Row(w, i)
+    if w.rows[i] then return w.rows[i] end
+    local r = CreateFrame("Button", nil, w.frame)
+    r:RegisterForClicks("LeftButtonUp")
+    r:RegisterForDrag("LeftButton")
+    -- перетаскивание за строку двигает всё окно, клик открывает подробный разбор игрока
+    r:SetScript("OnDragStart", function() if not CfgOf(w.i).locked then w.frame:StartMoving() end end)
+    r:SetScript("OnDragStop", function() w.frame:StopMovingOrSizing() Save(w) end)
+    r:SetScript("OnClick", function(self)
+        if self.src and ns.Detail then
+            local c = CfgOf(w.i)
+            local mt = METRICS[c.metric] or METRICS[1]
+            ns.Detail.Open(self.src, mt[2], c.session)
+        end
+    end)
+    r:SetScript("OnEnter", function() GameTooltip:SetOwner(w.frame, "ANCHOR_NONE") GameTooltip:SetPoint("BOTTOMLEFT", w.frame, "TOPLEFT", 0, 2) GameTooltip:SetText(L("Клик: подробный разбор игрока")) GameTooltip:Show() end)
+    r:SetScript("OnLeave", function() GameTooltip:Hide() end)
     r.track = r:CreateTexture(nil, "BACKGROUND")
     r.track:SetAllPoints()
     r.track:SetColorTexture(1, 1, 1, 0.045)
@@ -221,7 +285,7 @@ local function Row(i)
     r.per:SetJustifyH("RIGHT")
     r.pct = S.Text(r.bar, 11, S.C.dim, "OUTLINE", "OVERLAY")
     r.pct:SetJustifyH("RIGHT")
-    rows[i] = r
+    w.rows[i] = r
     return r
 end
 
@@ -232,12 +296,13 @@ end
 -- Колонки слева направо: имя, ГЛАВНАЯ (крупно, посередине), второстепенная, проценты.
 -- Главная колонка по умолчанию «в сек»; у показателей без «в сек» главная — «всего».
 local COL_MAIN, COL_SEC = 66, 54
-local function ApplyColumns(showPer, showPct, mainKey, unitPer)
+local function ApplyColumns(w, showPer, showPct, mainKey, unitPer)
+    local frame, rows = w.frame, w.rows
     local main = (showPer and mainKey == "per") and "per" or "total"
     local key = (showPer and "1" or "0") .. (showPct and "1" or "0") .. main .. (unitPer and "u" or "")
-    if M.layoutKey == key then return end
-    M.layoutKey = key
-    local c = M.Cfg()
+    if w.layoutKey == key then return end
+    w.layoutKey = key
+    local c = CfgOf(w.i)
     local fs = c.font
     local font = FontPath()
     for i = 1, MAX_ROWS do
@@ -246,13 +311,13 @@ local function ApplyColumns(showPer, showPct, mainKey, unitPer)
             local mainFS = (main == "per") and r.per or r.total
             local secFS = (main == "per") and r.total or r.per
             local off = -6
-            local function Place(f, w, on)
+            local function Place(f, wd, on)
                 f:ClearAllPoints()
                 f:SetShown(on)
                 if on then
                     f:SetPoint("RIGHT", r, "RIGHT", off, 0)
-                    f:SetWidth(w)
-                    off = off - w - 4
+                    f:SetWidth(wd)
+                    off = off - wd - 4
                 end
             end
             Place(r.pct, COL_PCT, showPct)
@@ -270,15 +335,15 @@ local function ApplyColumns(showPer, showPct, mainKey, unitPer)
         end
     end
     local off = -8
-    local function Label(f, w, on, text, strong)
+    local function Label(f, wd, on, text, strong)
         f:ClearAllPoints()
         f:SetShown(on)
         if on then
             f:SetPoint("TOPRIGHT", frame, "TOPRIGHT", off, -HEADER_H - 3)
-            f:SetWidth(w)
+            f:SetWidth(wd)
             f:SetText(text)
             if strong then f:SetTextColor(unpack(S.Accent())) else f:SetTextColor(unpack(S.C.dim)) end
-            off = off - w - 4
+            off = off - wd - 4
         end
     end
     local labPer, labTotal = L("в сек"), L("всего")
@@ -293,19 +358,27 @@ local function ApplyColumns(showPer, showPct, mainKey, unitPer)
     frame.colName:SetText(L("игрок"))
 end
 
-function M.Layout()
-    if not frame then return end
-    local c = M.Cfg()
+local function WinOf(w)
+    if type(w) == "table" then return w end
+    return wins[w or M.sel or 1]
+end
+
+function M.Layout(w)
+    w = WinOf(w)
+    if not w or not w.frame then return end
+    local frame = w.frame
+    local c = CfgOf(w.i)
     local h, fs = c.rowH, c.font
-    local w = c.w
-    frame:SetWidth(w)
+    frame:SetWidth(c.w)
     frame.bg:SetAlpha(c.alpha)
     if frame.SetBorderColor then frame:SetBorderColor(0.25, 0.25, 0.28, c.alpha) end
     frame:EnableMouse(not c.locked)
     frame.grip:SetShown(not c.locked)
-    M.layoutKey = nil
+    frame.close:SetShown(w.i > 1)
+    frame.add:SetShown(M.Count() < MAXWIN)
+    w.layoutKey = nil
     for i = 1, MAX_ROWS do
-        local r = Row(i)
+        local r = Row(w, i)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -TOP - 2 - (i - 1) * (h + GAP))
         r:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -4, -TOP - 2 - (i - 1) * (h + GAP))
@@ -342,6 +415,7 @@ end
 local function DarkColor(r, g, b, f) return r * f, g * f, b * f end
 
 local function FillRow(r, idx, src, maxAmt, total, showPer, showPct)
+    r.src = src
     local cr, cg, cb = ClassColor(src.classFilename)
     local mine = src.isLocalPlayer
     local br, bg, bb = DarkColor(cr, cg, cb, 0.75)
@@ -393,9 +467,10 @@ local function DurationText(sessionEnum)
     return ""
 end
 
-function M.Refresh()
+local function RefreshOne(w)
+    local frame, rows = w.frame, w.rows
     if not frame or not frame:IsShown() then return end
-    local c = M.Cfg()
+    local c = CfgOf(w.i)
     local metric = METRICS[c.metric] or METRICS[1]
     local sess = SESSIONS[c.session] or SESSIONS.current
     frame.metricBtn:SetLabel(L(metric[1]))
@@ -405,7 +480,7 @@ function M.Refresh()
     for i = 1, MAX_ROWS do if rows[i] then rows[i]:Hide() end end
     local showPer = metric[4] and c.showPer
     local showPct = c.showPct
-    ApplyColumns(showPer, showPct, c.main, metric[5])
+    ApplyColumns(w, showPer, showPct, c.main, metric[5])
 
     local session
     if M.Available() then
@@ -444,9 +519,22 @@ function M.Refresh()
         local idx, src = i, sources[i]
         -- ты всегда виден: если не попал в список, последняя строка показывает тебя
         if i == shown and localIdx and localIdx > shown then idx, src = localIdx, sources[localIdx] end
-        FillRow(Row(i), idx, src, session.maxAmount, total, showPer, showPct)
+        FillRow(Row(w, i), idx, src, session.maxAmount, total, showPer, showPct)
     end
     if not frame.sizing then frame:SetHeight(c.h or (TOP + 6 + shown * (c.rowH + GAP))) end
+end
+
+-- без аргумента обновляет все окна, с номером или окном только его
+function M.Refresh(w)
+    if w ~= nil then
+        w = WinOf(w)
+        if w then RefreshOne(w) end
+        return
+    end
+    for i = 1, M.Count() do
+        local x = wins[i]
+        if x and x.frame then RefreshOne(x) end
+    end
 end
 
 ----------------------------------------------------------------------
@@ -494,10 +582,12 @@ local function BuildMenu()
     menu.title2 = S.Text(menu, 10, S.C.dim)
 end
 
-function M.ToggleMenu()
+function M.ToggleMenu(w)
+    w = WinOf(w)
+    if not w or not w.frame then return end
     BuildMenu()
     if menu:IsShown() then HideMenu() return end
-    local c = M.Cfg()
+    local c = CfgOf(w.i)
     local y = -6
     local n = 0
     menu.title:ClearAllPoints()
@@ -524,7 +614,7 @@ function M.ToggleMenu()
         y = y - MENU_ROW
     end
     for _, idx in ipairs(MENU_ORDER) do
-        Add(L(METRICS[idx][1]), c.metric == idx, function() c.metric = idx M.layoutKey = nil M.Refresh() end)
+        Add(L(METRICS[idx][1]), c.metric == idx, function() c.metric = idx w.layoutKey = nil M.Refresh(w) end)
     end
     y = y - 4
     menu.title2:ClearAllPoints()
@@ -532,14 +622,16 @@ function M.ToggleMenu()
     menu.title2:SetText(L("Период"))
     y = y - 16
     for _, key in ipairs({ "current", "overall" }) do
-        Add(L(SESSIONS[key][1]), c.session == key, function() c.session = key M.Refresh() end)
+        Add(L(SESSIONS[key][1]), c.session == key, function() c.session = key M.Refresh(w) end)
     end
     y = y - 4
     Add(L("Сбросить данные"), false, function() M.ResetData() end)
+    if M.Count() < MAXWIN then Add(L("Добавить окно"), false, function() M.AddWindow() end) end
+    if w.i > 1 then Add(L("Убрать это окно"), false, function() M.RemoveWindow(w.i) end) end
     for i = n + 1, #menu.items do menu.items[i]:Hide() end
     menu:SetSize(190, -y + 6)
     menu:ClearAllPoints()
-    menu:SetPoint("TOPLEFT", frame.metricBtn, "BOTTOMLEFT", 0, -2)
+    menu:SetPoint("TOPLEFT", w.frame.metricBtn, "BOTTOMLEFT", 0, -2)
     catcher:Show()
     menu:Show()
 end
@@ -547,21 +639,26 @@ end
 ----------------------------------------------------------------------
 -- Управление
 ----------------------------------------------------------------------
-function M.On() return M.Cfg().on and true or false end
+function M.On() return CfgOf(1).on and true or false end
 
 function M.Apply()
-    local c = M.Cfg()
-    if c.on and M.Available() then
-        if not frame then
-            rows = {}
-            Build()
+    local c1 = CfgOf(1)
+    local count = M.Count()
+    if c1.on and M.Available() then
+        for i = 1, count do
+            local w = wins[i]
+            if not w then w = { i = i, rows = {} } wins[i] = w end
+            if not w.frame then Build(w) end
+            M.Layout(w)
+            w.frame:Show()
         end
-        M.Layout()
-        frame:Show()
-        if not ticker then ticker = C_Timer.NewTicker(0.5, Guard("Refresh", M.Refresh)) end
+        for i = count + 1, #wins do
+            if wins[i] and wins[i].frame then wins[i].frame:Hide() end
+        end
+        if not ticker then ticker = C_Timer.NewTicker(0.5, Guard("Refresh", function() M.Refresh() end)) end
         M.Refresh()
     else
-        if frame then frame:Hide() end
+        for i = 1, #wins do if wins[i] and wins[i].frame then wins[i].frame:Hide() end end
         HideMenu()
         if ticker then ticker:Cancel() ticker = nil end
     end
@@ -572,8 +669,51 @@ function M.SetEnabled(v)
         ns.Print(L("встроенный счётчик Blizzard недоступен в этой версии игры"))
         return
     end
-    M.Cfg().on = v and true or false
+    CfgOf(1).on = v and true or false
     M.Apply()
+end
+
+-- Новое окно получает настройки первого, но другой показатель и своё место
+function M.AddWindow()
+    local base = CfgOf(1)
+    base.extra = base.extra or {}
+    if #base.extra >= MAXWIN - 1 then
+        ns.Print(L("Больше окон добавить нельзя"))
+        return
+    end
+    local used = { [base.metric] = true }
+    for _, e in ipairs(base.extra) do used[e.metric] = true end
+    local metric = 3
+    for _, idx in ipairs({ 3, 4, 7, 2, 1, 5, 6, 8, 9 }) do
+        if not used[idx] then metric = idx break end
+    end
+    local n = {}
+    for _, k in ipairs({ "session", "rows", "rowH", "font", "alpha", "w", "showPer", "main", "showPct", "locked" }) do n[k] = base[k] end
+    n.metric = metric
+    local prev = (#base.extra == 0) and base or base.extra[#base.extra]
+    local p = prev.point or { "BOTTOMRIGHT", "BOTTOMRIGHT", -20, 200 }
+    local h = (wins[#base.extra + 1] and wins[#base.extra + 1].frame and wins[#base.extra + 1].frame:GetHeight()) or 200
+    local sign = tostring(p[1]):find("TOP") and -1 or 1
+    n.point = { p[1], p[2], p[3], p[4] + sign * (h + 8) }
+    base.extra[#base.extra + 1] = n
+    M.sel = #base.extra + 1
+    M.Apply()
+end
+
+function M.RemoveWindow(i)
+    i = i or M.sel
+    if not i or i <= 1 then return end
+    local base = CfgOf(1)
+    if not (base.extra and base.extra[i - 1]) then return end
+    table.remove(base.extra, i - 1)
+    if M.sel >= i then M.sel = math.max(1, M.sel - 1) end
+    HideMenu()
+    M.Apply()
+end
+
+function M.Select(i)
+    i = tonumber(i) or 1
+    M.sel = math.max(1, math.min(i, M.Count()))
 end
 
 local function Next(list, cur)
@@ -581,6 +721,7 @@ local function Next(list, cur)
     return list[1]
 end
 
+-- Все настройки ниже относятся к выбранному в панели окну (M.sel)
 function M.CycleMetric() local c = M.Cfg() c.metric = c.metric % #METRICS + 1 M.Refresh() end
 function M.ToggleSession() local c = M.Cfg() c.session = c.session == "current" and "overall" or "current" M.Refresh() end
 function M.CycleRows() local c = M.Cfg() c.rows = Next(ROWS, c.rows) c.h = nil M.Apply() end
@@ -588,17 +729,18 @@ function M.AutoHeight() M.Cfg().h = nil M.Apply() end
 function M.CycleRowH() local c = M.Cfg() c.rowH = Next(ROW_H, c.rowH) M.Apply() end
 function M.CycleFont() local c = M.Cfg() c.font = Next(FONTS, c.font) M.Apply() end
 function M.CycleAlpha() local c = M.Cfg() c.alpha = Next(ALPHAS, c.alpha) M.Apply() end
-function M.ToggleMain() local c = M.Cfg() c.main = (c.main == "per") and "total" or "per" M.layoutKey = nil M.Refresh() end
-function M.SetShowPer(v) M.Cfg().showPer = v and true or false M.layoutKey = nil M.Refresh() end
-function M.SetShowPct(v) M.Cfg().showPct = v and true or false M.layoutKey = nil M.Refresh() end
--- автосброс: 0 — выкл, 1 — при входе в подземелье или рейд, 2 — при каждом входе в новую зону
+local function Relayout() local w = wins[M.sel] if w then w.layoutKey = nil end M.Refresh() end
+function M.ToggleMain() local c = M.Cfg() c.main = (c.main == "per") and "total" or "per" Relayout() end
+function M.SetShowPer(v) M.Cfg().showPer = v and true or false Relayout() end
+function M.SetShowPct(v) M.Cfg().showPct = v and true or false Relayout() end
+-- автосброс: 0 — выкл, 1 — при входе в подземелье или рейд, 2 — при каждом входе в новую зону (общий для всех окон)
 local AUTO_NAMES = { [0] = "выкл", [1] = "вход в подземелье или рейд", [2] = "любая новая зона" }
-function M.AutoName() return L(AUTO_NAMES[M.Cfg().autoReset or 0]) end
-function M.CycleAuto() local c = M.Cfg() c.autoReset = ((c.autoReset or 0) + 1) % 3 end
+function M.AutoName() return L(AUTO_NAMES[CfgOf(1).autoReset or 0]) end
+function M.CycleAuto() local c = CfgOf(1) c.autoReset = ((c.autoReset or 0) + 1) % 3 end
 
 local lastZone
 local function CheckAutoReset(isReload)
-    local c = M.Cfg()
+    local c = CfgOf(1)
     local mode = c.autoReset or 0
     local name, instType, _, _, _, _, _, instID = GetInstanceInfo()
     local zone = tostring(instID or 0) .. ":" .. tostring(name)
@@ -611,7 +753,7 @@ local function CheckAutoReset(isReload)
 end
 
 function M.SetLocked(v) M.Cfg().locked = v and true or false M.Apply() end
-function M.SetWidth(w) local c = M.Cfg() c.w = math.max(180, math.min(700, tonumber(w) or 280)) M.Apply() end
+function M.SetWidth(wd) local c = M.Cfg() c.w = math.max(180, math.min(700, tonumber(wd) or 280)) M.Apply() end
 function M.ResetPos() M.Cfg().point = nil M.Apply() end
 function M.ResetData()
     if C_DamageMeter and C_DamageMeter.ResetAllCombatSessions then

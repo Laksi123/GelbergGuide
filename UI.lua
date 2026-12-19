@@ -1055,11 +1055,26 @@ function BUILD.meter()
             Note(L("Счётчик недоступен: в этой версии игры нет встроенного счётчика Blizzard."))
         else
             local c = M.Cfg()
-            SmallButton(c.on and L("Счётчик: вкл") or L("Счётчик: выкл"), function()
-                M.SetEnabled(not c.on)
+            SmallButton(M.On() and L("Счётчик: вкл") or L("Счётчик: выкл"), function()
+                M.SetEnabled(not M.On())
                 ns.Render()
             end, 240)
-            if c.on then
+            if M.On() then
+                -- окна счётчика: у каждого свои показатель, размер и положение
+                local cnt = M.Count()
+                if cnt > 1 then
+                    SmallButton(L("Настраиваю окно: ") .. M.sel .. " / " .. cnt, function()
+                        M.Select(M.sel % cnt + 1)
+                        ns.Render()
+                    end, 240)
+                end
+                if cnt < 4 then
+                    SmallButton(L("Добавить окно"), function() M.AddWindow() ns.Render() end, 240)
+                end
+                if M.sel > 1 then
+                    SmallButton(L("Убрать это окно"), function() M.RemoveWindow(M.sel) ns.Render() end, 240)
+                end
+                c = M.Cfg()
                 SmallButton(L("Показатель: ") .. M.MetricName(), function() M.CycleMetric() ns.Render() end, 240)
                 SmallButton(L("Период: ") .. M.SessionName(), function() M.ToggleSession() ns.Render() end, 240)
                 SmallButton(L("Главная колонка: ") .. (c.main == "total" and L("всего") or L("в сек")), function() M.ToggleMain() ns.Render() end, 240)
@@ -1083,6 +1098,7 @@ function BUILD.meter()
                 SmallButton(L("Сбросить данные счётчика"), function() M.ResetData() end, 240)
             end
             Gap(4)
+            Note(L("Кнопка «+» в углу окна добавляет ещё одно окно (до четырёх): у каждого свой показатель, размер и место. «x» убирает лишнее окно."))
             Note(L("Клик по названию показателя в окне открывает список: урон, урон в секунду, исцеление, принятый урон и другое, а также период и сброс данных."))
             Note(L("Твоя строка всегда видна: если ты не в верхних строках, последняя строка показывает тебя."))
             Note(L("Данные берутся из встроенного счётчика Blizzard, он продолжает работать. Если он тебе больше не нужен, скрой его в настройках игры."))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+- Meter: several windows. The "+" button in a window corner adds another one (up to four); each has its own metric, size and position, "x" removes it
+- Meter: click a player row to open a detailed breakdown: players list, spell table (total, per second, %, your casts), a graph of your button presses over time, a period picker (current fight, whole run, or any fight from the list)
+- Taken damage breakdown marks deadly spells red and avoidable ones yellow
+
 ## 0.12.0
 - New Premade groups tool: a filter panel next to the Dungeons & Raids window while the group list is open
 - Filter by leader M+ rating, leader best key in the dungeon, free slot for your role, no member of your class, and by the dungeons you pick from the current season pool
