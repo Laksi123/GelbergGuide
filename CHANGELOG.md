@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.2
+- Fixed a Lua error in the detailed breakdown window in combat ("attempt to compare a secret string value"): player IDs the game hides are now compared safely
+
 ## 0.13.1
 - Fixed a Lua error on login ("Useful/Event ... index field db"): events that arrived before settings loaded
 

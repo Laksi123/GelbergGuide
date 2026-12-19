@@ -34,6 +34,12 @@ end
 local function PlainStr(v)
     return type(v) == "string" and not (issecretvalue and issecretvalue(v))
 end
+-- безопасное сравнение GUID: любой из них может быть закрыт игрой
+local function SameGUID(a, b)
+    if a == nil or b == nil then return false end
+    local ok, eq = pcall(function() return a == b end)
+    return ok and eq == true
+end
 local function Enumeration(group, name, fallback)
     local e = Enum and Enum[group]
     return (e and e[name]) or fallback
@@ -495,7 +501,7 @@ local function FillPlayers(sess, metric)
             if type(src.name) == "string" then pcall(r.fs.SetText, r.fs, i .. ". " .. src.name) else r.fs:SetText("") end
             local ok = pcall(function() r.val:SetFormattedText("%s", Abbr(src.totalAmount)) end)
             if not ok then r.val:SetText("") end
-            local same = state.guid and PlainStr(src.sourceGUID) and src.sourceGUID == state.guid
+            local same = SameGUID(src.sourceGUID, state.guid)
             r.sel:SetShown(same and true or false)
             r:Show()
         else
@@ -544,10 +550,10 @@ function D.Refresh(force)
     local mine = false
     if type(sources) == "table" then
         for _, s in ipairs(sources) do
-            if s.isLocalPlayer and PlainStr(s.sourceGUID) and s.sourceGUID == state.guid then mine = true end
+            if s.isLocalPlayer and SameGUID(s.sourceGUID, state.guid) then mine = true end
         end
     end
-    if mine or (PlainStr(state.guid) and state.guid == UnitGUID("player")) then
+    if mine or SameGUID(state.guid, UnitGUID("player")) then
         frame.graphTitle:SetText(L("Нажатия кнопок по времени") .. "  (" .. BUCKET .. " " .. L("с") .. ")")
         if state.period == "overall" then
             DrawGraph(nil, { cr, cg, cb })
@@ -566,7 +572,7 @@ function D.Refresh(force)
     local spells = src and src.combatSpells
     local cnt = (type(spells) == "table") and #spells or 0
     local casts
-    if mine or (PlainStr(state.guid) and state.guid == UnitGUID("player")) then
+    if mine or SameGUID(state.guid, UnitGUID("player")) then
         if state.period == "overall" then casts = overall.casts
         else
             local f = FightFor(state.period)
