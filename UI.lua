@@ -24,11 +24,12 @@ local TABS = {
     { key = "ready", text = "Готов к ключу" },
     { key = "alts", text = "Персонажи" },
     { key = "meter", text = "Счётчик", group = "ИНСТРУМЕНТЫ" },
+    { key = "premade", text = "Группы" },
     { key = "useful", text = "Полезно" },
 }
 ns.RegisterLocalize(TABS)
 -- вкладки, которые не зависят от выбранной специализации
-local NO_SPEC = { analysis = true, vault = true, ready = true, alts = true, meter = true, useful = true }
+local NO_SPEC = { analysis = true, vault = true, ready = true, alts = true, meter = true, useful = true, premade = true }
 
 local INV_SLOT = {
     HEAD = { 1 }, NECK = { 2 }, SHOULDER = { 3 }, BACK = { 15 }, CHEST = { 5 },
@@ -1086,6 +1087,44 @@ function BUILD.meter()
             Note(L("Твоя строка всегда видна: если ты не в верхних строках, последняя строка показывает тебя."))
             Note(L("Данные берутся из встроенного счётчика Blizzard, он продолжает работать. Если он тебе больше не нужен, скрой его в настройках игры."))
         end
+        Gap(6)
+    end
+end
+
+function BUILD.premade()
+    local P = ns.Premade
+    if not P then return end
+    local c = P.Cfg()
+    local function onoff(v) return v and L("вкл") or L("выкл") end
+    local function Tog(label, key, w) SmallButton(L(label) .. onoff(c[key]), function() P.Toggle(key) P.Refresh() ns.Render() end, w or 320) end
+    if not P.Available() then
+        Note(L("Окно поиска групп в этой версии игры устроено иначе, дополнения для него недоступны."))
+    end
+    if Header("premade_rows", L("Строка группы в списке")) then
+        Tog("Дополнительная информация в строке: ", "rows")
+        if c.rows then
+            Tog("Уровень ключа из названия: ", "showKey")
+            Tog("Рейтинг M+ лидера: ", "showRating")
+            Tog("Лучший ключ лидера в этом подземелье: ", "showBest")
+            Tog("Сервер лидера: ", "showRealm")
+            Tog("Классы группы значками: ", "showClasses")
+        end
+        Note(L("Те же настройки есть в панели справа от окна «Подземелья и рейды», когда открыт список групп."))
+        Note(L("Зелёный «лучш.» значит, что лидер прошёл этот ключ в срок, оранжевый: не уложился. Уровень ключа берётся из названия группы (+12), если лидер его там написал. Уровень предмета лидера игра аддонам не отдаёт."))
+        Gap(6)
+    end
+    if Header("premade_filter", L("Фильтр групп")) then
+        Tog("Фильтр: ", "filter")
+        if c.filter then
+            Input(L("Мин. рейтинг лидера (0 = не фильтровать). Enter"), function(t) P.SetNumber("minScore", t, 0, 5000) P.Refresh() ns.Render() end, tostring(c.minScore))
+            Input(L("Уровень ключа от (0 = любой). Enter"), function(t) P.SetNumber("keyMin", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.keyMin))
+            Input(L("Уровень ключа до (0 = любой). Enter"), function(t) P.SetNumber("keyMax", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.keyMax))
+            Tog("Только группы со свободным местом под мою роль: ", "needRole")
+            Tog("Скрывать группы, где уже есть мой класс: ", "noMyClass")
+            Input(L("Показывать только со словами (через запятую). Enter"), function(t) P.SetWords("wordsInc", t) P.Refresh() ns.Render() end, c.wordsInc or "")
+            Input(L("Скрывать группы со словами (через запятую). Enter"), function(t) P.SetWords("wordsExc", t) P.Refresh() ns.Render() end, c.wordsExc or "")
+        end
+        Note(L("Фильтр прячет лишние группы в списке поиска. Группы, у которых в названии нет уровня ключа, под фильтр по ключу не попадают и остаются. Регистр слов не важен."))
         Gap(6)
     end
 end
