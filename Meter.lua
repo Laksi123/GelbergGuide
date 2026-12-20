@@ -270,6 +270,15 @@ local function Row(w, i)
     r.bar:SetStatusBarTexture(WHITE)
     r.bar:SetAllPoints()
     r.bar:SetFrameLevel(r:GetFrameLevel() + 1)
+    -- светлая полоска на конце заливки: делает шкалу объёмной
+    r.spark = r.bar:CreateTexture(nil, "OVERLAY")
+    r.spark:SetColorTexture(1, 1, 1, 0.38)
+    r.spark:SetWidth(2)
+    local fill = r.bar:GetStatusBarTexture()
+    if fill then
+        r.spark:SetPoint("TOPRIGHT", fill, "TOPRIGHT")
+        r.spark:SetPoint("BOTTOMRIGHT", fill, "BOTTOMRIGHT")
+    end
     r.stripe = r.bar:CreateTexture(nil, "OVERLAY")
     r.stripe:SetWidth(3)
     r.stripe:SetPoint("TOPLEFT")
@@ -420,7 +429,15 @@ local function FillRow(r, idx, src, maxAmt, total, showPer, showPct)
     local cr, cg, cb = ClassColor(src.classFilename)
     local mine = src.isLocalPlayer
     local br, bg, bb = DarkColor(cr, cg, cb, 0.75)
-    r.bar:SetStatusBarColor(br, bg, bb, mine and 0.8 or 0.55)
+    local ba = mine and 0.85 or 0.6
+    r.bar:SetStatusBarColor(br, bg, bb, ba)
+    -- вертикальный градиент: сверху светлее, снизу темнее
+    local fill = r.bar:GetStatusBarTexture()
+    if fill and fill.SetGradient and CreateColor then
+        pcall(fill.SetGradient, fill, "VERTICAL",
+            CreateColor(br * 0.72, bg * 0.72, bb * 0.72, ba),
+            CreateColor(math.min(br * 1.3, 1), math.min(bg * 1.3, 1), math.min(bb * 1.3, 1), ba))
+    end
     r.stripe:SetColorTexture(cr, cg, cb, 1)
     pcall(function()
         local mx, val = 1, 0

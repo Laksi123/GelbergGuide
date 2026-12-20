@@ -725,6 +725,7 @@ function BUILD.analysis(spec, ctx)
     SmallButton(A.state == "running" and L("Анализирую...") or L("Анализировать экипировку"), function()
         if A.state ~= "running" then A.Run() end
     end, CW)
+    SmallButton(L("Сравнение экипировки"), function() if ns.Compare then ns.Compare.Toggle() end end, CW)
     SmallButton(L("Строка для Raidbots (SimC)"), function() if ns.SimC then ns.SimC.Show() end end, CW)
     Note(L("Добыча берётся из путеводителя по приключениям для твоего класса и спека. Сравнение — с BiS и аксессуарами для «") .. ns.CONTEXT_TEXT[ctx] .. "».")
     Gap(6)

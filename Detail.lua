@@ -27,6 +27,12 @@ local BUCKET = 2            -- секунд в одном столбике гр�
 local MAX_BUCKETS = 300
 local KEEP_FIGHTS = 15
 local WHITE = "Interface\\Buttons\\WHITE8X8"
+-- цвета долей: один и тот же цвет у куска полосы долей и у строки заклинания
+local PAL = {
+    { 0.35, 0.65, 1.00 }, { 1.00, 0.60, 0.25 }, { 0.45, 0.85, 0.45 }, { 0.80, 0.50, 0.95 },
+    { 1.00, 0.85, 0.30 }, { 0.30, 0.85, 0.85 }, { 1.00, 0.45, 0.55 }, { 0.65, 0.75, 0.40 },
+}
+local OTHER_C = { 0.5, 0.5, 0.55 }
 
 local function Plain(v)
     return type(v) == "number" and not (issecretvalue and issecretvalue(v))
@@ -34,12 +40,7 @@ end
 local function PlainStr(v)
     return type(v) == "string" and not (issecretvalue and issecretvalue(v))
 end
--- безопасное сравнение GUID: любой из них может быть закрыт игрой
-local function SameGUID(a, b)
-    if a == nil or b == nil then return false end
-    local ok, eq = pcall(function() return a == b end)
-    return ok and eq == true
-end
+local function SameGUID(a, b) return ns.Safe.Same(a, b) end
 local function Enumeration(group, name, fallback)
     local e = Enum and Enum[group]
     return (e and e[name]) or fallback
@@ -355,7 +356,7 @@ local function Build()
     frame.graphTitle:SetPoint("TOPLEFT", gx, -70)
     frame.graph = CreateFrame("Frame", nil, frame)
     frame.graph:SetPoint("TOPLEFT", frame, "TOPLEFT", gx, -86)
-    frame.graph:SetSize(W - gx - 14, 100)
+    frame.graph:SetSize(W - gx - 14, 84)
     frame.graph.bg = frame.graph:CreateTexture(nil, "BACKGROUND")
     frame.graph.bg:SetAllPoints()
     frame.graph.bg:SetColorTexture(1, 1, 1, 0.04)
@@ -369,8 +370,25 @@ local function Build()
     frame.graph.max = S.Text(frame.graph, 9, S.C.dim)
     frame.graph.max:SetPoint("TOPLEFT", frame.graph, "TOPLEFT", 3, -2)
 
+    -- полоса долей: из каких заклинаний складывается итог
+    frame.shareLabel = S.Text(frame, 10, S.C.dim)
+    frame.shareLabel:SetPoint("TOPLEFT", gx, -86 - 84 - 20)
+    frame.share = CreateFrame("Frame", nil, frame)
+    frame.share:SetPoint("TOPLEFT", frame, "TOPLEFT", gx, -86 - 84 - 34)
+    frame.share:SetSize(W - gx - 14, 10)
+    frame.share.bg = frame.share:CreateTexture(nil, "BACKGROUND")
+    frame.share.bg:SetAllPoints()
+    frame.share.bg:SetColorTexture(1, 1, 1, 0.05)
+    frame.share.seg = {}
+    for i = 1, 9 do
+        local t = frame.share:CreateTexture(nil, "ARTWORK")
+        t:SetHeight(10)
+        t:Hide()
+        frame.share.seg[i] = t
+    end
+
     -- список заклинаний
-    local top = -86 - 100 - 34
+    local top = -86 - 84 - 50
     frame.hdrName = S.Text(frame, 10, S.C.dim)
     frame.hdrName:SetPoint("TOPLEFT", gx + 28, top + 14)
     frame.hdrCasts = S.Text(frame, 10, S.C.dim)
@@ -403,9 +421,13 @@ local function Build()
         r.hl = r:CreateTexture(nil, "HIGHLIGHT")
         r.hl:SetAllPoints()
         r.hl:SetColorTexture(1, 1, 1, 0.07)
+        r.sw = r.bar:CreateTexture(nil, "OVERLAY")
+        r.sw:SetWidth(3)
+        r.sw:SetPoint("TOPLEFT")
+        r.sw:SetPoint("BOTTOMLEFT")
         r.icon = r.bar:CreateTexture(nil, "OVERLAY")
         r.icon:SetSize(ROW_H - 4, ROW_H - 4)
-        r.icon:SetPoint("LEFT", 4, 0)
+        r.icon:SetPoint("LEFT", 7, 0)
         r.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
         r.name = S.Text(r.bar, 11, S.C.text, "OUTLINE")
         r.name:SetPoint("LEFT", r.icon, "RIGHT", 6, 0)
@@ -597,7 +619,9 @@ function D.Refresh(force)
             r.spellID = sp.spellID
             r.icon:SetTexture(icon)
             r.name:SetText(name)
-            r.bar:SetStatusBarColor(cr * 0.7, cg * 0.7, cb * 0.7, 0.5)
+            local pc = PAL[i] or OTHER_C
+            r.sw:SetColorTexture(pc[1], pc[2], pc[3], 1)
+            r.bar:SetStatusBarColor(pc[1] * 0.6, pc[2] * 0.6, pc[3] * 0.6, 0.55)
             pcall(function()
                 r.bar:SetMinMaxValues(0, type(src.maxAmount) == "number" and src.maxAmount or 1)
                 r.bar:SetValue(type(sp.totalAmount) == "number" and sp.totalAmount or 0)
@@ -633,6 +657,44 @@ function D.Refresh(force)
             r.spellID = nil
             r:Hide()
         end
+    end
+
+    -- полоса долей (только если числа открыты)
+    do
+        local sh = frame.share
+        local shown = false
+        if total and total > 0 and cnt > 0 then
+            local used, x, wTot = 0, 0, sh:GetWidth()
+            local n = math.min(cnt, 8)
+            local okAll = true
+            for i = 1, n do
+                local v = spells[i] and spells[i].totalAmount
+                if not Plain(v) or type(v) ~= "number" then okAll = false break end
+            end
+            if okAll then
+                shown = true
+                for i = 1, 9 do
+                    local seg = sh.seg[i]
+                    local share
+                    if i <= n then share = spells[i].totalAmount / total
+                    elseif i == 9 then share = math.max(0, 1 - used) end
+                    if share and share > 0.002 then
+                        local c = (i <= n) and PAL[i] or OTHER_C
+                        seg:SetColorTexture(c[1], c[2], c[3], 0.9)
+                        seg:ClearAllPoints()
+                        seg:SetPoint("LEFT", sh, "LEFT", x, 0)
+                        seg:SetWidth(math.max(1, share * wTot - 1))
+                        seg:Show()
+                        x = x + share * wTot
+                        if i <= n then used = used + share end
+                    else
+                        seg:Hide()
+                    end
+                end
+            end
+        end
+        if not shown then for i = 1, 9 do sh.seg[i]:Hide() end end
+        frame.shareLabel:SetText(shown and L("Доли заклинаний в итоге") or "")
     end
 
     local parts = {}

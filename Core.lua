@@ -369,6 +369,7 @@ ev:SetScript("OnEvent", function(_, event, unit)
         GelbergGuideCharDB.sources = GelbergGuideCharDB.sources or { mplus = true, raid = true, delves = true, craft = true }
         ns.db = GelbergGuideDB
         ns.char = GelbergGuideCharDB
+        if ns.Tools then ns.Tools.Init() end
         ns.SetLanguage(ns.db.lang)
         ns.ApplyLocale()
         ns.RebuildIndex()
@@ -456,6 +457,7 @@ SlashCmdList.GELBERGGUIDE = function(msg)
         ns.Print(hidden and L("кнопка у миникарты показана") or L("кнопка у миникарты скрыта"))
         return
     end
+    if ns.Tools and ns.Tools.Command(cmd, msg) then return end
     local ok, err = pcall(function() ns.Toggle(false) end)
     if not ok then ns.Print(L("|cffff2020ошибка:|r ") .. tostring(err)) end
 end

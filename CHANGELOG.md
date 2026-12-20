@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0
+- Meter: bars have a vertical gradient and a light edge on the fill
+- Detail window: a colored share strip shows which spells make up the total; each spell row has a matching color
+- New gear comparison window (button on the Analysis tab): all 16 slots with item level and status (upgrade available, upgrade in bags, craft/other source, weak slot, empty, fine) and tooltips with where to get the item
+- New /gg errors: addon error log with copyable text; /gg debug: report for bug reports; /gg perf: memory and module timings
+- New /gg export and /gg import: move settings between characters as a string
+- Safer handling of values hidden by the game; a module that fails repeatedly is switched off until reload instead of breaking the rest
+- Saved settings now carry a version and are migrated with a backup copy
+
 ## 0.13.2
 - Fixed a Lua error in the detailed breakdown window in combat ("attempt to compare a secret string value"): player IDs the game hides are now compared safely
 
