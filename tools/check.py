@@ -20,6 +20,18 @@ for f in files:
     if not (root / f).exists():
         errors.append(f"toc: файл не найден: {f}")
 
+# вызов local-функции выше её объявления: Lua видит там пустую глобальную переменную
+def early_locals(p, luac):
+    text = p.read_text(encoding="utf-8")
+    names = set(re.findall(r"(?m)^local function (\w+)", text))
+    for m in re.findall(r"(?m)^local ([\w, ]+?)\s*(?:=|$)", text):
+        names.update(x.strip() for x in m.split(","))
+    out = subprocess.run([luac, "-l", "-p", str(p)], capture_output=True, text=True).stdout
+    used = {}
+    for line, n in re.findall(r"\[(\d+)\]\s+GETGLOBAL\s.*?; (\w+)", out):
+        used.setdefault(n, line)
+    return [(n, used[n]) for n in sorted(names & set(used))]
+
 # синтаксис
 luac = shutil.which("luac5.1") or shutil.which("luac")
 if luac:
@@ -27,6 +39,9 @@ if luac:
         p = root / f
         if p.exists() and p.suffix == ".lua":
             r = subprocess.run([luac, "-p", str(p)], capture_output=True, text=True)
+            for n, line in early_locals(p, luac):
+                if not re.search(r"(?m)^local [^\n]*\b" + n + r"\b[^\n]*=[^\n]*\b" + n + r"\b", p.read_text(encoding="utf-8")):
+                    errors.append(f"{f}:{line}: {n} используется выше своего объявления")
             if r.returncode != 0:
                 errors.append(f"синтаксис {f}: {r.stderr.strip()}")
 else:

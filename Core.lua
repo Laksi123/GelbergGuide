@@ -35,7 +35,7 @@ ns.RegisterLocalize(ns.SLOTS)
 ns.RegisterLocalize(ns.SLOT_TEXT)
 for _, s in ipairs(ns.SLOTS) do ns.SLOT_TEXT[s.key] = s.text end
 
-ns.TIERS = { "S", "A", "B", "C" }
+ns.TIERS = { "S", "A", "B", "C", "D", "DEF" }   -- DEF: защитные, для танков
 ns.RegisterLocalize(ns.BASE)
 
 ns.LISTS = {
@@ -186,14 +186,43 @@ function ns.RemoveFromList(specID, field, index)
 end
 
 -- Таланты и заметки к ротации — простые списки
+-- встроенные сборки и твои вместе: свои не вытесняют встроенные (custom — номер в твоём списке)
 function ns.GetTalents(specID)
-    return ns.GetList(specID, "talents")
+    local out, seen = {}, {}
+    for _, b in ipairs(Base(specID).talents or {}) do out[#out + 1] = b end
+    local c = Custom(specID)
+    for i, b in ipairs(c and c.talents or {}) do
+        local key = tostring(b.context) .. tostring(b.string)
+        if not seen[key] then
+            seen[key] = true
+            out[#out + 1] = { label = b.label, string = b.string, context = b.context, custom = i }
+        end
+    end
+    return out
 end
 
 function ns.AddTalent(specID, label, str, ctx)
-    local list = EditableList(specID, "talents")
-    list[#list + 1] = { label = label, string = str, context = ctx }
+    local c = CustomFor(specID)
+    c.talents = c.talents or {}
+    for _, b in ipairs(c.talents) do
+        if b.string == str and b.context == ctx then return end
+    end
+    c.talents[#c.talents + 1] = { label = label, string = str, context = ctx }
     ns.DataChanged()
+end
+
+-- строка талантов, которые стоят сейчас
+function ns.CurrentTalentString()
+    local id = C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_ClassTalents.GetActiveConfigID()
+    if not (id and C_Traits and C_Traits.GenerateImportString) then return nil end
+    local ok, res = pcall(C_Traits.GenerateImportString, id)
+    if ok and type(res) == "string" and res ~= "" then return res end
+end
+
+-- одинаковые ли сборки: заголовок строки (первые 26 знаков) у разных сайтов отличается, его не сравниваем
+function ns.SameTalents(a, b)
+    if type(a) ~= "string" or type(b) ~= "string" then return false end
+    return a:sub(27):gsub("A+$", "") == b:sub(27):gsub("A+$", "")
 end
 
 function ns.GetNotes(specID)
@@ -240,6 +269,8 @@ end
 
 -- BiS по слотам
 function ns.GetBis(specID, ctx)
+    -- «Общий BiS»: лучшее из всех источников, а не только из выбранного режима
+    if ns.char and ns.char.bisOverall then ctx = "all" end
     local c = Custom(specID)
     local v = c and ByContext(c.bis, ctx)
     if v then return v end

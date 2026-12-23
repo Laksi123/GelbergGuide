@@ -200,9 +200,35 @@ function A.OffhandNotNeeded(slot, gear, specID)
     return slot == "OFFHAND" and specID ~= 72 and gear.MAINHAND ~= nil and gear.MAINHAND.twoHand == true
 end
 
+-- Кольца и аксессуары можно носить в любом из двух слотов: переставляем цели так,
+-- чтобы надетый BiS-предмет стоял напротив самого себя
+function A.FitPairs(bis, gear)
+    local out = {}
+    for k, v in pairs(bis or {}) do out[k] = v end
+    for _, p in ipairs({ { "FINGER1", "FINGER2" }, { "TRINKET1", "TRINKET2" } }) do
+        local a, b = p[1], p[2]
+        local ga, gb = gear[a] and gear[a].id, gear[b] and gear[b].id
+        if (ga and ga == out[b] and ga ~= out[a]) or (gb and gb == out[a] and gb ~= out[b]) then
+            out[a], out[b] = out[b], out[a]
+        end
+    end
+    return out
+end
+
+-- оценка аксессуаров: [ID] = уровень
+local TIER_VALUE = { S = 1, A = 0.8, B = 0.6, C = 0.4, D = 0.2, DEF = 0.6 }
+function A.TrinketTiers(specID, ctx)
+    local map, list = {}, ns.GetTrinkets(specID, ctx)
+    for i = #ns.TIERS, 1, -1 do
+        for _, id in ipairs(list[ns.TIERS[i]] or {}) do map[id] = ns.TIERS[i] end
+    end
+    return map
+end
+
 function A.Weakness(specID, ctx, gear, avg, tierSet, tierCount, w, ref)
     local weak = {}
-    local bis = ns.GetBis(specID, ctx)
+    local bis = A.FitPairs(ns.GetBis(specID, ctx), gear)
+    local rated = A.TrinketTiers(specID, ctx)
     for slot, e in pairs(gear) do
         local r = { weight = 0, reasons = {} }
         if not e.link then
@@ -211,19 +237,33 @@ function A.Weakness(specID, ctx, gear, avg, tierSet, tierCount, w, ref)
                 r.reasons[#r.reasons + 1] = L("пусто")
             end
         else
-            local limit = math.max((avg or 0) - 10, (ref or 0) - 8)
-            if e.ilvl and limit > 0 and e.ilvl < limit then
-                r.weight = r.weight + 0.6 + math.min(0.4, (limit - e.ilvl) / 30)
-                if ref and ref > 0 and e.ilvl < ref - 8 then
-                    r.reasons[#r.reasons + 1] = string.format(L("старый предмет: уровень %d, а в добыче сезона до %d"), e.ilvl, ref)
-                else
-                    r.reasons[#r.reasons + 1] = string.format(L("уровень %d при среднем %d"), e.ilvl, avg)
+            -- главное: насколько слот отстаёт от остальной экипировки; отставание от сезона весит меньше,
+            -- иначе у недоодетого персонажа все слоты выглядят одинаково плохими
+            local il, mid, top = e.ilvl or 0, avg or 0, ref or 0
+            if il > 0 then
+                local behind = mid > 0 and math.max(0, math.min(1, (mid - 2 - il) / 20)) or 0
+                local season = top > 0 and math.max(0, math.min(1, (top - 6 - il) / 60)) or 0
+                r.weight = r.weight + behind * 0.8 + season * 0.4
+                if mid - il >= 5 then
+                    r.reasons[#r.reasons + 1] = string.format(L("уровень %d при среднем %d"), il, mid)
+                elseif top - il >= 13 then
+                    r.reasons[#r.reasons + 1] = string.format(L("старый предмет: уровень %d, а в добыче сезона до %d"), il, top)
                 end
             end
-            local q = StatQuality(e.sec, w)
-            if q and q < 0.75 then
-                r.weight = r.weight + 0.4
-                r.reasons[#r.reasons + 1] = L("слабые характеристики (") .. A.TopStats(e.sec) .. ")"
+            if slot:find("TRINKET") then
+                -- у аксессуаров важен эффект, а не характеристики
+                local tier = rated[e.id]
+                local v = tier and TIER_VALUE[tier] or 0.3
+                if v < 0.8 and bis[slot] ~= e.id then
+                    r.weight = r.weight + (0.8 - v)
+                    r.reasons[#r.reasons + 1] = tier and (L("аксессуар уровня ") .. (tier == "DEF" and L("Защитные") or tier)) or L("аксессуара нет в рейтинге")
+                end
+            else
+                local q = StatQuality(e.sec, w)
+                if q and q < 0.75 then
+                    r.weight = r.weight + 0.4
+                    r.reasons[#r.reasons + 1] = L("слабые характеристики (") .. A.TopStats(e.sec) .. ")"
+                end
             end
             if TIER_SLOTS[slot] and tierCount < 4 and not (tierSet and e.setID == tierSet) then
                 r.weight = r.weight + 0.5
@@ -231,11 +271,8 @@ function A.Weakness(specID, ctx, gear, avg, tierSet, tierCount, w, ref)
             end
             local bisID = bis[slot]
             if bisID and e.id ~= bisID then
-                local pair = PAIR[slot]
-                if not (pair and gear[pair] and gear[pair].id == bisID) then
-                    r.weight = r.weight + 0.3
-                    r.reasons[#r.reasons + 1] = L("не BiS")
-                end
+                r.weight = r.weight + 0.3
+                r.reasons[#r.reasons + 1] = L("не BiS")
             end
         end
         r.weight = math.min(1.5, r.weight)
@@ -404,14 +441,12 @@ end
 ----------------------------------------------------------------------
 -- 4. Оценка источника
 ----------------------------------------------------------------------
-local TIER_VALUE = { S = 1, A = 0.8, B = 0.6, C = 0.4 }
-
+-- Оценка = средняя польза одного предмета из этой добычи. Большой список с парой нужных вещей
+-- поэтому проигрывает короткому, где пригодится почти всё.
 local function ScoreItems(items, weak, w, specID, ctx, gear)
-    local bis = ns.GetBis(specID, ctx)
-    local trinketTier = {}
-    for tier, list in pairs(ns.GetTrinkets(specID, ctx)) do
-        for _, id in ipairs(list) do trinketTier[id] = TIER_VALUE[tier] end
-    end
+    local bis = A.FitPairs(ns.GetBis(specID, ctx), gear or {})
+    local rated = A.TrinketTiers(specID, ctx)
+    local bestGain = {}
 
     local cands = {}
     for _, it in ipairs(items) do
@@ -421,7 +456,7 @@ local function ScoreItems(items, weak, w, specID, ctx, gear)
             local q = StatQuality(sec, w)
             local quality
             if equipLoc == "INVTYPE_TRINKET" then
-                quality = trinketTier[it.itemID] or ((q or 0.5) * 0.6)
+                quality = rated[it.itemID] and TIER_VALUE[rated[it.itemID]] or 0.3
             else
                 quality = 0.4 + 0.6 * (q or 0.6)
             end
@@ -449,6 +484,11 @@ local function ScoreItems(items, weak, w, specID, ctx, gear)
                         end
                     end
                     if gain then
+                        -- вещь ниже уровнем, чем надетая, полезной не считаем
+                        local lower = ilvl and cur and cur.ilvl and ilvl < cur.ilvl
+                        if isBis or (gain >= 0.15 and not lower) then
+                            bestGain[it.itemID] = math.max(bestGain[it.itemID] or 0, gain)
+                        end
                         cands[#cands + 1] = {
                             gain = gain, slot = slot, item = it, sec = sec, ilvl = ilvl, isBis = isBis,
                             curLink = cur and cur.link, curIlvl = cur and cur.ilvl,
@@ -462,13 +502,12 @@ local function ScoreItems(items, weak, w, specID, ctx, gear)
     table.sort(cands, function(a, b) return a.gain > b.gain end)
 
     -- один предмет — один слот, один слот — один предмет
-    local usedSlot, usedItem, picks, score = {}, {}, {}, 0
+    local usedSlot, usedItem, picks = {}, {}, {}
     for _, c in ipairs(cands) do
         if not usedSlot[c.slot] and not usedItem[c.item.itemID] then
             usedSlot[c.slot] = true
             usedItem[c.item.itemID] = true
             picks[#picks + 1] = c
-            score = score + c.gain
         end
     end
     for _, c in ipairs(picks) do
@@ -476,7 +515,9 @@ local function ScoreItems(items, weak, w, specID, ctx, gear)
             c.delta = ns.Extras.StatDelta(c.sec, gear and gear[c.slot] and gear[c.slot].sec)
         end
     end
-    return score, picks
+    local sum, useful = 0, 0
+    for _, g in pairs(bestGain) do sum, useful = sum + g, useful + 1 end
+    return #items > 0 and sum / #items or 0, picks, useful
 end
 
 A.ItemStats, A.Secondary, A.ItemSlots, A.ItemLevel = ItemStats, Secondary, ItemSlots, ItemLevel
@@ -583,23 +624,22 @@ local function Analyze()
     -- 3) оценка источников
     local results = {}
     for _, sc in ipairs(sources) do
-        local score, picks = ScoreItems(sc.items, weak, w, specID, ctx, gear)
+        local score, picks, useful = ScoreItems(sc.items, weak, w, specID, ctx, gear)
         local bisCount, upCount = 0, 0
         for _, pk in ipairs(picks) do
             if pk.isBis then bisCount = bisCount + 1 end
             if pk.ilvl and pk.curIlvl and pk.ilvl > pk.curIlvl then upCount = upCount + 1 end
         end
-        results[#results + 1] = { kind = sc.kind, name = sc.name, score = score, picks = picks, count = sc.count, diag = sc.diag, bisCount = bisCount, upCount = upCount }
+        results[#results + 1] = { kind = sc.kind, name = sc.name, score = score, picks = picks, count = sc.count, diag = sc.diag, bisCount = bisCount, upCount = upCount, useful = useful }
     end
 
     -- 4) цели по BiS: что надето не то, и где именно падает нужный предмет
-    local bis = ns.GetBis(specID, ctx)
+    local bis = A.FitPairs(ns.GetBis(specID, ctx), gear)
     local targets = {}
     for _, sl in ipairs(ns.SLOTS) do
         local id = bis[sl.key]
         local cg = gear[sl.key]
-        local pair = PAIR[sl.key]
-        local have = (cg and cg.id == id) or (pair and gear[pair] and gear[pair].id == id)
+        local have = cg and cg.id == id
         if id and not have then
             local srcs = where[id]
             table.sort(srcs or {}, function(a, b) return (a.kind == "M+" and 0 or 1) < (b.kind == "M+" and 0 or 1) end)
@@ -608,7 +648,7 @@ local function Analyze()
             targets[#targets + 1] = {
                 slot = sl.key, id = id, weight = weak[sl.key] and weak[sl.key].weight or 0,
                 curLink = cg and cg.link, curIlvl = cg and cg.ilvl,
-                found = srcs, link = tlink, inBag = bagCount > 0,
+                found = srcs, link = tlink, inBag = bagCount > 0, kind = ns.ITEM_KIND[id],
                 delta = (tlink and ns.Extras) and ns.Extras.StatDelta(Secondary(ItemStats(tlink)), cg and cg.sec) or nil,
             }
         end
@@ -637,7 +677,7 @@ local function Analyze()
 
     if src.delves and #weakList > 0 then
         results[#results + 1] = {
-            kind = "Вылазки", name = L("Вылазки"), score = weakSum * 0.3, picks = {},
+            kind = "Вылазки", name = L("Вылазки"), score = weakSum / #ns.SLOTS * 0.6, picks = {},
             note = string.format(L("Сундуки дают предмет в случайный слот, а в великом хранилище можно выбрать. Выгодно, когда слабых слотов много — сейчас их %d."), #weakList)
                 .. "\n" .. L("Слабые слоты: ") .. (function()
                     local names = {}
@@ -651,10 +691,10 @@ local function Analyze()
     end
 
     if src.craft then
-        -- 1) BiS-предметы, которые не падают в выбранных источниках: чаще всего это крафт
-        local craftPicks, craftScore = {}, 0
+        -- 1) BiS-предметы, которые крафтятся
+        local craftPicks = {}
         for _, t in ipairs(targets) do
-            if not t.found and not t.inBag then
+            if t.kind == "craft" and not t.found and not t.inBag then
                 local link = select(2, C_Item.GetItemInfo(t.id))
                 local gain = 2 + t.weight
                 craftPicks[#craftPicks + 1] = {
@@ -662,7 +702,6 @@ local function Analyze()
                     item = { itemID = t.id, link = link }, sec = link and Secondary(ItemStats(link)) or {},
                     curLink = t.curLink, curIlvl = t.curIlvl, tierSlot = TIER_SLOTS[t.slot] and true or false,
                 }
-                craftScore = craftScore + gain
             end
         end
         -- 2) слабый слот, который можно закрыть заказом
@@ -673,23 +712,29 @@ local function Analyze()
                 break
             end
         end
+        table.sort(craftPicks, function(a, b) return a.gain > b.gain end)
         local note
-        if best then
+        if best and #craftPicks == 0 then
             note = L("Закажи или скрафти этот слот с характеристиками: ") .. BestStatsText(w) .. " (" .. (ns.SLOT_TEXT[best.slot] or best.slot) .. ")."
         end
         if #craftPicks > 0 or best then
             results[#results + 1] = {
-                kind = "Крафт", name = L("Крафт и другие источники"),
-                score = craftScore * 0.8 + (best and best.weight * 0.8 or 0), picks = craftPicks, note = note,
+                kind = "Крафт", name = L("Крафт"),
+                score = math.max(craftPicks[1] and craftPicks[1].gain or 0, best and best.weight or 0), picks = craftPicks, note = note,
                 bisCount = #craftPicks, upCount = 0,
             }
         end
     end
 
-    table.sort(results, function(a, b) return a.score > b.score end)
+    -- крафт не случайная добыча, его с подземельями не сравнить: всегда в конце списка
+    table.sort(results, function(a, b)
+        local ca, cb = a.kind == "Крафт", b.kind == "Крафт"
+        if ca ~= cb then return cb end
+        return a.score > b.score
+    end)
 
     local final = {
-        specID = specID, ctx = ctx, avg = avg, tierCount = tierCount,
+        specID = specID, ctx = ctx, overall = ns.char.bisOverall or false, avg = avg, tierCount = tierCount,
         bisHave = bisHave, bisTotal = bisTotal, trinkets = trinkets,
         tier = ns.Extras and ns.Extras.TierInfo(gear, tierSet, tierCount) or nil,
         weights = w, stats = cur, weak = weakList, problems = A.Problems(gear),
@@ -706,9 +751,16 @@ local function Analyze()
     return final, nil, pending
 end
 
+-- ошибка в отрисовке окна не должна оставлять анализ в вечном «Анализирую...»
+local function Redraw()
+    if not ns.Render then return end
+    local ok, err = pcall(ns.Render)
+    if not ok then geterrorhandler()(err) end
+end
+
 function A.Run()
     A.state = "running"
-    if ns.Render then ns.Render() end
+    Redraw()
     C_Timer.After(0.05, function()
         local ok, res, err, pending = pcall(Analyze)
         if not ok then
@@ -728,6 +780,6 @@ function A.Run()
                 tries = 0
             end
         end
-        if ns.Render then ns.Render() end
+        Redraw()
     end)
 end

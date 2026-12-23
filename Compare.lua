@@ -103,7 +103,7 @@ local function Update()
         if not (e and e.link) and not t and A and A.OffhandNotNeeded(slot, gear, ns.GetPlayerSpecID()) then key = "twohand"
         elseif not (e and e.link) then key = "empty"
         elseif t and t.inBag then key = "bag"
-        elseif t and t.found and t.found[1] then key = "upgrade"
+        elseif t and ((t.found and t.found[1]) or t.kind ~= "craft") then key = "upgrade"
         elseif t then key = "craft"
         elseif weakBySlot[slot] then key = "weak"
         else key = "ok" end

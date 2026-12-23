@@ -78,7 +78,7 @@ function V.Choices()
     if not A then return {} end
     local specID = ns.GetPlayerSpecID()
     local gear, _, tierSet = A.ScanGear()
-    local bis = specID and ns.GetBis(specID, ns.char.context) or {}
+    local bis = specID and A.FitPairs(ns.GetBis(specID, ns.char.context), gear) or {}
     local out, seen = {}, {}
     for _, r in ipairs(Rewards()) do
         local id = ItemIDFromLink(r.link)

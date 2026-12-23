@@ -498,29 +498,31 @@ function BUILD.guide(spec, ctx)
         if hero then Text(L("Твои героические таланты: ") .. hero, { 0.6, 0.8, 1 }) end
         local hn = ns.GetInfo(spec, "heroNote")
         if hn then Note(hn) end
-        local shown = 0
+        local shown, cur = 0, mine and ns.CurrentTalentString()
         for i, b in ipairs(ns.GetTalents(spec)) do
             if not b.context or b.context == ctx or b.context == "all" then
                 shown = shown + 1
-                Text((b.label and b.label ~= "") and b.label or (L("Сборка ") .. i))
+                local label = b.label
+                if b.kind then label = ctxText .. ": " .. L(b.kind) .. (b.hero and (" — «" .. L(b.hero) .. "»") or "") end
+                if not label or label == "" then label = L("Сборка ") .. i end
+                if cur and ns.SameTalents(cur, b.string) then label = label .. "  |cff4ddb66" .. L("стоит сейчас") .. "|r" end
+                Text(label, b.custom and { 0.6, 0.8, 1 } or nil)
                 Copy(b.string)
-                if state.edit then
-                    SmallButton(L("Удалить"), function() ns.RemoveFromList(spec, "talents", i) end)
+                if state.edit and b.custom then
+                    SmallButton(L("Удалить"), function() ns.RemoveFromList(spec, "talents", b.custom) end)
                 end
                 Gap(4)
             end
         end
         if shown == 0 then
             Note(L("Для «") .. ctxText .. L("» строк импорта пока нет. Нажми «Изменить» и вставь строку: в окне талантов её копирует кнопка «Экспорт»."))
+        else
+            Note(L("Как поставить: скопируй строку (Ctrl+C), открой окно талантов, в списке сборок выбери «Импорт» и вставь её."))
+            if ns.BUILDS then Note(string.format(L("Сборки: %s, патч %s, собраны %s."), ns.BUILDS.source, ns.BUILDS.patch, ns.BUILDS.updated)) end
         end
         if mine then
             SmallButton(L("Сохранить мои текущие таланты для «") .. ctxText .. "»", function()
-                local str
-                local configID = C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_ClassTalents.GetActiveConfigID()
-                if configID and C_Traits and C_Traits.GenerateImportString then
-                    local ok, res = pcall(C_Traits.GenerateImportString, configID)
-                    if ok and type(res) == "string" and res ~= "" then str = res end
-                end
+                local str = ns.CurrentTalentString()
                 if not str then
                     ns.Print(L("не удалось получить строку талантов"))
                     return
@@ -713,6 +715,21 @@ end
 
 local KIND_KEY = { ["M+"] = "mplus", ["Рейд"] = "raid", ["Вылазки"] = "delves", ["Крафт"] = "craft" }
 
+-- переключатель: BiS из выбранного режима или лучшее отовсюду
+local function BisSwitch(ctx)
+    if ctx ~= "raid" and ctx ~= "mplus" then
+        Note(L("Для вылазок показан общий BiS: лучшее из всех источников."))
+        return
+    end
+    local all = ns.char.bisOverall
+    SmallButton(all and L("Сейчас: общий BiS (всё лучшее)") or (L("Сейчас: BiS только из «") .. ns.CONTEXT_TEXT[ctx] .. "»"), function()
+        ns.char.bisOverall = not all
+        ns.DataChanged()
+        ns.Render()
+    end, CW)
+    Note(all and L("Нажми, чтобы видеть только то, что можно добыть в этом режиме.") or L("Крафт и части комплекта из катализатора входят. Нажми, чтобы увидеть лучшее из всех источников."))
+end
+
 function BUILD.analysis(spec, ctx)
     local A = ns.Analyzer
     if spec ~= ns.GetPlayerSpecID() then
@@ -739,6 +756,13 @@ function BUILD.analysis(spec, ctx)
         Note(L("Нажми «Анализировать», чтобы получить совет."))
         return
     end
+    -- режим, спек или вид BiS поменяли: старый совет уже неверный, считаем заново
+    if A.state ~= "running" and (r.ctx ~= ctx or r.specID ~= spec or r.overall ~= (ns.char.bisOverall or false)) then
+        A.result = nil
+        C_Timer.After(0, function() if A.state ~= "running" then A.Run() end end)
+        Note(L("Пересчитываю для «") .. ns.CONTEXT_TEXT[ctx] .. "»...")
+        return
+    end
 
     local list = {}
     for _, res in ipairs(r.results) do
@@ -757,6 +781,7 @@ function BUILD.analysis(spec, ctx)
         Gap(6)
     end
 
+    BisSwitch(ctx)
     if #(r.targets or {}) > 0 and Header("an_targets", L("Что менять и где добыть")) then
         local shown = 0
         if r.bisTotal and r.bisTotal > 0 then
@@ -774,8 +799,12 @@ function BUILD.analysis(spec, ctx)
                 local f = t.found[1]
                 parts[#parts + 1] = f.name .. (f.boss and (": " .. f.boss) or "")
                 if #t.found > 1 then parts[#parts + 1] = string.format(L("ещё источников: %d"), #t.found - 1) end
+            elseif t.kind == "catalyst" then
+                parts[#parts + 1] = L("катализатор: подойдёт предмет этого слота из рейда или M+")
+            elseif t.kind == "craft" then
+                parts[#parts + 1] = L("крафт: сделай сам или закажи")
             else
-                parts[#parts + 1] = L("нет в выбранных источниках (крафт, вылазки или другой источник)")
+                parts[#parts + 1] = L("падает в другом режиме или из источника, который выключен")
             end
             if t.curIlvl then parts[#parts + 1] = L("надето ур. ") .. t.curIlvl end
             if t.curLink then
@@ -806,6 +835,9 @@ function BUILD.analysis(spec, ctx)
             Note(L(best.kind) .. (r.time and (L(", анализ в ") .. r.time) or ""))
             if (best.bisCount or 0) > 0 or (best.upCount or 0) > 0 then
                 Text(string.format(L("BiS-предметов: %d, с повышением уровня: %d"), best.bisCount or 0, best.upCount or 0), S.C.good)
+            end
+            if best.useful and (best.count or 0) > 0 then
+                Text(string.format(L("Полезных для тебя предметов: %d из %d. Чем больше доля, тем выше шанс, что добыча пригодится."), best.useful, best.count))
             end
             if best.note then Text(best.note) end
             for i, p in ipairs(best.picks) do
@@ -851,10 +883,10 @@ function BUILD.analysis(spec, ctx)
         local maxScore = list[1].score
         for i = 1, math.min(14, #list) do
             local res = list[i]
-            local suffix = "  |cff9a9aa8" .. string.format(L("предметов: %d"), #res.picks)
+            local suffix = "  |cff9a9aa8" .. (res.useful and string.format(L("полезно %d из %d"), res.useful, res.count or 0) or (#res.picks > 0 and string.format(L("предметов: %d"), #res.picks) or ""))
             if (res.bisCount or 0) > 0 then suffix = suffix .. ", BiS: " .. res.bisCount end
             suffix = suffix .. "|r"
-            ScoreRow(i, res.name .. suffix, res.kind, res.score, maxScore, res == best, function()
+            ScoreRow(i, res.name .. suffix, res.kind, math.min(res.score, maxScore), maxScore, res == best, function()
                 state.anPick = res.name
                 ns.Render()
             end)
@@ -1284,24 +1316,34 @@ end
 function BUILD.trinkets(spec, ctx)
     local tr = ns.GetTrinkets(spec, ctx)
     local any = false
-    local TIER_COLOR = { S = { 1, 0.5, 0.1 }, A = { 0.65, 0.4, 1 }, B = { 0.3, 0.6, 1 }, C = { 0.6, 0.6, 0.6 } }
+    local TIER_COLOR = { S = { 1, 0.5, 0.1 }, A = { 0.65, 0.4, 1 }, B = { 0.3, 0.6, 1 }, C = { 0.6, 0.6, 0.6 }, D = { 0.45, 0.45, 0.45 }, DEF = { 0.3, 0.8, 0.5 } }
+    -- откуда падает: известно после анализа
+    local from = {}
+    for _, t in ipairs(ns.char.last and ns.char.last.trinkets or {}) do
+        from[t.id] = t.source .. (t.boss and (": " .. t.boss) or "")
+    end
+    local mine = spec == ns.GetPlayerSpecID()
     for _, tier in ipairs(ns.TIERS) do
-        if Header("tr_" .. tier, L("Уровень ") .. tier) then
-            local list = tr[tier] or {}
+        local list = tr[tier] or {}
+        local title = tier == "DEF" and L("Защитные") or (L("Уровень ") .. tier)
+        if (#list > 0 or state.edit) and Header("tr_" .. tier, title) then
             for i, id in ipairs(list) do
                 any = true
-                ItemRow(id, S.Hex(TIER_COLOR[tier]) .. tier .. "|r", function() ns.RemoveTrinket(spec, ctx, tier, i) end,
-                    spec == ns.GetPlayerSpecID() and "TRINKET1" or nil, nil, nil, nil, 4)
+                ItemRow(id, S.Hex(TIER_COLOR[tier]) .. (tier == "DEF" and "+" or tier) .. "|r", function() ns.RemoveTrinket(spec, ctx, tier, i) end,
+                    mine and "TRINKET1" or nil, mine and from[id] or nil, nil, nil, 4)
             end
             if #list == 0 then Note(L("Пусто.")) end
             if state.edit then
-                Input(L("Shift+клик по аксессуару — добавить в уровень ") .. tier, function(t)
+                Input(L("Shift+клик по аксессуару — добавить в уровень ") .. (tier == "DEF" and L("Защитные") or tier), function(t)
                     local id = ns.ParseItemID(t)
                     if id then ns.AddTrinket(spec, ctx, tier, id) end
                 end)
             end
             Gap(4)
-        end
+        elseif #list > 0 then any = true end
+    end
+    if any and ns.BUILDS then
+        Note(string.format(L("S — лучшие, D — слабые. Оценка для предметов одного уровня: аксессуар заметно выше уровнем может быть лучше. Источник: %s."), ns.BUILDS.source))
     end
     if not any and not state.edit then
         Note(L("Список аксессуаров для «") .. ns.CONTEXT_TEXT[ctx] .. L("» пока пуст. Его можно заполнить в режиме «Изменить»."))
@@ -1337,6 +1379,7 @@ function BUILD.trinkets(spec, ctx)
 end
 
 function BUILD.bis(spec, ctx)
+    BisSwitch(ctx)
     local bis = ns.GetBis(spec, ctx)
     local mine = spec == ns.GetPlayerSpecID()
     local count = 0
@@ -1352,6 +1395,8 @@ function BUILD.bis(spec, ctx)
                 extra = "|cff4ddb66" .. L("уже в сумке") .. "|r"
             end
         end
+        local kind = bid and ns.ITEM_KIND[bid]
+        if kind and not extra then extra = kind == "craft" and L("крафт") or L("катализатор") end
         ItemRow(bid, s.text, function() ns.SetBis(spec, ctx, s.key, nil) end, mine and s.key or nil, extra, nil, nil, 4)
     end
     if mine and count > 0 then

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+- Talents: ready import strings for all 40 specs, separate for raid, Mythic+ and delves (source: Icy Veins, patch 12.1.7). Your own saved builds are shown next to them, the build you are using is marked
+- BiS: separate lists for raid and Mythic+, with a switch to the overall list; crafted and catalyst items are marked
+- Trinkets: refreshed tier lists for all specs, new D tier and defensive trinkets for tanks, drop source after an analysis
+- Analysis: sources are ranked by how much of their loot is useful for you, set pieces are no longer counted as crafted, rings and trinkets are compared with the right slot, equipped trinkets are rated, results refresh when you switch the mode
+
 ## 0.14.1
 - Fixed a Lua error in the applicants list of your own group ("isNew ... secret boolean value, while execution tainted by GelbergGuide"): the addon no longer changes the Blizzard search window
 - Group filter: groups that do not match are now dimmed instead of removed, with a counter of matching groups. Filters by key level and words in the title are gone: the game hides titles from addons

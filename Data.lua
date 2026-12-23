@@ -5,12 +5,10 @@
 --   stats = { all = "...", raid = "...", mplus = "...", delves = "..." }
 --   statsNote                   — пояснение к приоритету
 --   heroNote                    — какие героические таланты берут
---   talents = { { label = "...", context = "mplus", string = "строка импорта" }, ... }
+--   talents, trinkets, bis      — по режимам, лежат в Data_Builds.lua (собирает tools/gen_builds.py)
 --   rotation = { { title = "...", lines = { "...", ... } }, ... }
 --       в тексте можно писать {s:ID|запасное имя} — игра подставит иконку и название спелла
 --   enchants, gems, consumables, crafts = { { label = "...", item = ID }, ... }
---   trinkets = { all = { S = { ID, ... }, A = { ... }, B = { ... }, C = { ... } } }
---   bis = { all = { HEAD = ID, NECK = ID, ... }, raid = { ... }, mplus = { ... } }
 --
 -- Всё, что здесь пусто, можно заполнить прямо в игре в режиме «Изменить».
 
@@ -28,9 +26,7 @@ ns.BASE = {
             all = "Ловкость > Скорость = Искусность = Критический удар >>> Универсальность",
         },
         statsNote = "Скорость, искусность и крит почти равны: что лучше, зависит от твоей экипировки. Универсальность заметно слабее. Для точного ответа лучше просимулировать персонажа в Raidbots.",
-        heroNote = "Чаще всего берут «Проводника Небожителей» — и в рейде, и в M+. «Шадо-Пан» встречается реже.",
-
-        talents = {},
+        heroNote = "В M+ и вылазках чаще берут «Проводника Небожителей», в рейде — «Шадо-Пан».",
 
         rotation = {
             {
@@ -108,32 +104,5 @@ ns.BASE = {
         -- вес вторичных характеристик для анализатора (1 — лучшая)
         statWeights = { crit = 1, haste = 1, mastery = 1, vers = 0.4 },
 
-        trinkets = {
-            all = {
-                S = { 270175, 270173 },   -- Voracious Heart of Ula'tek, Zul'jin's Guillotine Technique
-                A = { 250215, 273796, 250225, 270164, 270165, 281215 },
-                B = { 250259, 270168, 159617 },
-                C = {},
-            },
-        },
-        -- самые популярные предметы у топ-50 в M+ (murlok.io, сезон 2)
-        bis = {
-            all = {
-                HEAD = 271519,      -- Monkey King's Unyielding Visage (комплект)
-                NECK = 268265,      -- Aqirbane Reliquary
-                SHOULDER = 271517,  -- Tassels of the Monkey King (комплект)
-                BACK = 268253,      -- Silken Voodoo Drape
-                CHEST = 271522,     -- Battle Gi of the Monkey King (комплект)
-                WRIST = 244576,     -- Silvermoon Agent's Deflectors (крафт)
-                HANDS = 271520,     -- Monkey King's Fighting Fists (комплект)
-                WAIST = 268256,     -- Sash of the Forlorn Vessel
-                LEGS = 271518,      -- Pantaloons of the Monkey King (комплект)
-                FEET = 244569,      -- Silvermoon Agent's Sneakers (крафт)
-                FINGER1 = 281029,   -- Band of the Swarmcaller
-                TRINKET1 = 270175,  -- Voracious Heart of Ula'tek
-                TRINKET2 = 281215,  -- Twisted Horror's Tendril
-                MAINHAND = 268215,  -- Abyssal Broodfiend's Bardiche (двуручное)
-            },
-        },
     },
 }

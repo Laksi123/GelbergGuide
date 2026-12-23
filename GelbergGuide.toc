@@ -3,7 +3,7 @@
 ## Notes: Class guide inside the game: stat priority with a stat check, talents, rotation, BiS, enchants, gems, consumables, trinkets and a gear analyzer that tells you where to farm. Button on the character window or /gg
 ## Notes-ruRU: Гайд по классу в игре: характеристики с оценкой, таланты, ротация, BiS, чары, камни, расходники, аксессуары и анализ экипировки с советом, куда идти фармить. Кнопка у окна персонажа или /gg
 ## Author: alexgelberg
-## Version: 0.14.1
+## Version: 0.15.0
 ## SavedVariables: GelbergGuideDB
 ## SavedVariablesPerCharacter: GelbergGuideCharDB
 ## IconTexture: Interface\AddOns\GelbergGuide\Media\icon
@@ -24,6 +24,7 @@ Data_Rogue.lua
 Data_Shaman.lua
 Data_Warlock.lua
 Data_Warrior.lua
+Data_Builds.lua
 Skin.lua
 Safe.lua
 Tools.lua
