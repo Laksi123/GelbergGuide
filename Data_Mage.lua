@@ -8,8 +8,6 @@ ns.BASE[62] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Солнечную ярость».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[62] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 24, haste = 28, mastery = 34, vers = 11 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Mage Fire
@@ -69,8 +66,6 @@ ns.BASE[63] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Искусность > Универсальность > Критический удар" },
-    statsNote = "Крит у огненного мага низкий в цифрах, потому что его много дают таланты. Порядок — по данным 50 лучших игроков в M+; для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Солнечную ярость».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -121,7 +116,6 @@ ns.BASE[63] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 14, haste = 32, mastery = 15, vers = 10 },
-    statWeights = { crit = 0.4, haste = 1, mastery = 0.85, vers = 0.7 },
 }
 
 -- Mage Frost
@@ -129,8 +123,6 @@ ns.BASE[64] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Морозный огонь», реже «Заклинателя».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -182,12 +174,9 @@ ns.BASE[64] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 29, haste = 24, mastery = 57, vers = 4 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Интеллект > Скорость > Критический удар > Искусность > Универсальность"] = "Intellect > Haste > Critical Strike > Mastery > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Все топ-игроки в M+ берут «Солнечную ярость»."] = "Every top M+ player takes Sunfury."
 E["Главное правило"] = "The main rule"
 E["{s:365350|Arcane Surge} и {s:321507|Touch of the Magi} — вместе и на откате. Малое окно {s:321507|Touch of the Magi} не задерживай, иначе кулдауны разъедутся."] = "{s:365350|Arcane Surge} and {s:321507|Touch of the Magi} together and on cooldown. Never delay the small {s:321507|Touch of the Magi} window or your cooldowns desync."
@@ -225,8 +214,6 @@ E["Запястья (портняжное дело)"] = "Wrists (tailoring)"
 E["Спина (портняжное дело)"] = "Back (tailoring)"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Интеллект > Скорость > Искусность > Универсальность > Критический удар"] = "Intellect > Haste > Mastery > Versatility > Critical Strike"
-E["Крит у огненного мага низкий в цифрах, потому что его много дают таланты. Порядок — по данным 50 лучших игроков в M+; для точного ответа просимулируй персонажа в Raidbots."] = "Fire's crit number is low because talents give a lot of it. Order taken from the top 50 players in M+; for an exact answer, sim your character on Raidbots."
 E["«Разогрев» от крита {s:133|Fireball} превращай в «Огненную глыбу!» через {s:108853|Fire Blast} — он вне глобального кулдауна, можно прямо во время каста."] = "Turn Heating Up from {s:133|Fireball} crits into Hot Streak! with {s:108853|Fire Blast} - it is off the global cooldown, even mid-cast."
 E["Не копи заряды {s:108853|Fire Blast}: держи один, а к {s:190319|Combustion} — минимум два. {s:190319|Combustion} — на откате, {s:55342|Mirror Image} — на откате в M+."] = "Never cap {s:108853|Fire Blast} charges: keep one, and at least two going into {s:190319|Combustion}. {s:190319|Combustion} on cooldown, {s:55342|Mirror Image} on cooldown in M+."
 E["Всегда что-то кастуй; в движении помогает {s:212653|Shimmer}."] = "Always be casting; {s:212653|Shimmer} helps while moving."
@@ -239,7 +226,6 @@ E["От 5 целей вместо {s:11366|Pyroblast} — {s:2120|Flamestrike}, 
 E["Универсальность + скорость"] = "Versatility + haste"
 E["Скорость + универсальность"] = "Haste + versatility"
 E["Пояс (портняжное дело)"] = "Waist (tailoring)"
-E["Интеллект > Искусность > Критический удар > Скорость > Универсальность"] = "Intellect > Mastery > Critical Strike > Haste > Versatility"
 E["Чаще берут «Морозный огонь», реже «Заклинателя»."] = "Most take Frostfire, the rest Spellslinger."
 E["Кулдауны — на откате: {s:84714|Frozen Orb}, {s:199786|Glacial Spike}, {s:190356|Blizzard} (только по площади)."] = "Use cooldowns on cooldown: {s:84714|Frozen Orb}, {s:199786|Glacial Spike}, {s:190356|Blizzard} (AoE only)."
 E["Заряды «Заморозки» трать {s:30455|Ice Lance}, набирай — {s:44614|Flurry}, {s:116|Frostbolt} и {s:205021|Ray of Frost}."] = "Spend Freezing stacks with {s:30455|Ice Lance}, build them with {s:44614|Flurry}, {s:116|Frostbolt} and {s:205021|Ray of Frost}."

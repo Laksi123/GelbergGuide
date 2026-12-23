@@ -2,10 +2,8 @@
 --
 -- Формат на одну специализацию (ключ — ID специализации):
 --   source, updated, patch      — откуда и когда собраны данные
---   stats = { all = "...", raid = "...", mplus = "...", delves = "..." }
---   statsNote                   — пояснение к приоритету
 --   heroNote                    — какие героические таланты берут
---   talents, trinkets, bis      — по режимам, лежат в Data_Builds.lua (собирает tools/gen_builds.py)
+--   talents, trinkets, bis, order — по режимам, лежат в Data_Builds.lua (собирает tools/gen_builds.py)
 --   rotation = { { title = "...", lines = { "...", ... } }, ... }
 --       в тексте можно писать {s:ID|запасное имя} — игра подставит иконку и название спелла
 --   enchants, gems, consumables, crafts = { { label = "...", item = ID }, ... }
@@ -21,11 +19,6 @@ ns.BASE = {
         source = "Method.gg, murlok.io, u.gg",
         updated = "02.12.2026",
         patch = "12.1.7",
-
-        stats = {
-            all = "Ловкость > Скорость = Искусность = Критический удар >>> Универсальность",
-        },
-        statsNote = "Скорость, искусность и крит почти равны: что лучше, зависит от твоей экипировки. Универсальность заметно слабее. Для точного ответа лучше просимулировать персонажа в Raidbots.",
         heroNote = "В M+ и вылазках чаще берут «Проводника Небожителей», в рейде — «Шадо-Пан».",
 
         rotation = {
@@ -101,8 +94,6 @@ ns.BASE = {
             source = "murlok.io: топ-50 M+, сезон 2",
             crit = 32, haste = 21, mastery = 85, vers = 3,
         },
-        -- вес вторичных характеристик для анализатора (1 — лучшая)
-        statWeights = { crit = 1, haste = 1, mastery = 1, vers = 0.4 },
 
     },
 }

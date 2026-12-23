@@ -8,8 +8,6 @@ ns.BASE[265] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Жнеца душ» (2 из 3), реже «Адского призывателя».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[265] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 26, haste = 29, mastery = 72, vers = 4 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Warlock Demonology
@@ -69,8 +66,6 @@ ns.BASE[266] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Демонопоклонника».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -122,7 +117,6 @@ ns.BASE[266] = {
         { label = "Пояс (портняжное дело)", item = 239649 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 28, haste = 25, mastery = 49, vers = 3 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Warlock Destruction
@@ -130,8 +124,6 @@ ns.BASE[267] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Искусность > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Демонопоклонника» (2 из 3), реже «Адского призывателя».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -183,12 +175,9 @@ ns.BASE[267] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 28, haste = 24, mastery = 62, vers = 3 },
-    statWeights = { crit = 0.7, haste = 1, mastery = 0.85, vers = 0.4 },
 }
 
 -- English
-E["Интеллект > Скорость > Критический удар > Искусность > Универсальность"] = "Intellect > Haste > Critical Strike > Mastery > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Чаще берут «Жнеца душ» (2 из 3), реже «Адского призывателя»."] = "Most take Soul Harvester (2 of 3), the rest Hellcaller."
 E["Главное правило"] = "The main rule"
 E["Держи {s:980|Agony} и {s:172|Corruption} (или {s:445465|Wither}) на всех целях. {s:1257052|Dark Harvest} — на откате или под важные цели."] = "Keep {s:980|Agony} and {s:172|Corruption} (or {s:445465|Wither}) on every target. {s:1257052|Dark Harvest} on cooldown or for important targets."
@@ -238,7 +227,6 @@ E["3. {s:196277|Implosion} при 6+ бесах."] = "3. {s:196277|Implosion} wi
 E["4. {s:264178|Demonbolt} перед переполнением ядер, {s:105174|Hand of Gul'dan} на 3+ осколках."] = "4. {s:264178|Demonbolt} before Cores cap, {s:105174|Hand of Gul'dan} at 3+ shards."
 E["5. {s:264178|Demonbolt} с 2+ ядрами, затем {s:686|Shadow Bolt}."] = "5. {s:264178|Demonbolt} with 2+ Cores, then {s:686|Shadow Bolt}."
 E["Тиран по-прежнему центр. Часто жми {s:196277|Implosion}, копи осколки и ядра к Тирану. {s:460551|Doom} раскидывай мгновенными {s:264178|Demonbolt}."] = "Tyrant is still the centrepiece. Use {s:196277|Implosion} a lot, pool shards and Cores for Tyrant. Spread {s:460551|Doom} with instant {s:264178|Demonbolt}."
-E["Интеллект > Скорость > Искусность > Критический удар > Универсальность"] = "Intellect > Haste > Mastery > Critical Strike > Versatility"
 E["Чаще берут «Демонопоклонника» (2 из 3), реже «Адского призывателя»."] = "Most take Diabolist (2 of 3), the rest Hellcaller."
 E["Главное — держать урон без простоев и не переполнять осколки и заряды {s:17962|Conflagrate}."] = "Keep up constant damage and never cap Soul Shards or {s:17962|Conflagrate} charges."
 E["{s:1122|Summon Infernal} — главный кулдаун: даёт осколки и усиленный {s:116858|Chaos Bolt}."] = "{s:1122|Summon Infernal} is your main cooldown: it gives shards and empowered {s:116858|Chaos Bolt}."

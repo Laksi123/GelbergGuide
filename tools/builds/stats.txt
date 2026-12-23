@@ -1,0 +1,40 @@
+arcane-mage|all=h>c>m>v
+fire-mage|all=h>m>v>c
+frost-mage|all=m=c>h>v
+retribution-paladin|all=m>h=c>v
+arms-warrior|all=c>h>m>v
+fury-warrior|all=m>h>v>c
+balance-druid|all=m>h>c>v delves=m>c>h>v|24:all=m>h>c>v|23:all=m>c>h>v
+feral-druid|all=m>h=c>v mplus=m>c>h>v delves=m>c>h>v
+frost-death-knight|all=c>h=m>v
+unholy-death-knight|all=c>m>h>v
+beast-mastery-hunter|all=m>h>c>v mplus=m>c>v>h
+marksmanship-hunter|all=c>m>v>h
+survival-hunter|all=m>c>h>v
+shadow-priest|all=h>m>c>v
+assassination-rogue|all=c=h>m>v
+outlaw-rogue|all=c:40>h:25>v>m
+subtlety-rogue|all=m>h:r700>v>c
+elemental-shaman|all=m>h=c>v
+enhancement-shaman|all=c=m=h>v delves=m=h>c>v|55:all=c=m=h>v|54:all=m=h>c>v
+affliction-warlock|all=h=c>m>v
+demonology-warlock|all=h:22>c>m>h>v
+destruction-warlock|all=h:22>c>m>h>v
+windwalker-monk|all=h=c=m>v
+havoc-demon-hunter|all=c>m>h>v
+devastation-evoker|all=c>h=m>v
+augmentation-evoker|all=m>c=h>v
+devourer-demon-hunter|all=m>h>c>v
+protection-paladin|all=h>v=m>c|dmg:all=h>c>v=m
+protection-warrior|all=h>c=v>m
+guardian-druid|all=h>v>m>c|dmg:all=h>v>c=m
+blood-death-knight|all=h>c>m>v delves=c>m=v>h|31:all=h>c>m>v|33:all=c>m=v>h
+brewmaster-monk|all=c=v=m>h|dmg:all=c=m>v>h
+vengeance-demon-hunter|all=h>m=v=c
+holy-paladin|all=m>h>c>v|49:raid=m>c>h>v delves=m>c>h>v
+restoration-druid|all=h=m>v>c mplus=m=h>v>c delves=m=h>v>c
+discipline-priest|all=h>m>c>v raid=h:r1800>m>c>v|18:all=h:r1800>m>c>v|20:all=h>m>c>v
+holy-priest|all=c>v=h>m raid=c>m=v>h
+restoration-shaman|all=c>v=h>m
+mistweaver-monk|all=h>m>c>v raid=h>c>v>m
+preservation-evoker|all=m>c>h>v

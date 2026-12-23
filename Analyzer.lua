@@ -95,16 +95,18 @@ local function Sockets(st)
     return n
 end
 
--- Веса характеристик: базовые из данных, плюс сдвиг к тем, которых не хватает до цели
-function A.Weights(specID, cur)
-    local base = ns.GetInfo(specID, "statWeights") or { crit = 1, haste = 1, mastery = 1, vers = 0.5 }
+-- Веса характеристик: порядок для режима, плюс сдвиг к тем, которых не хватает до цели.
+-- Цели собраны у игроков M+, поэтому в других режимах сдвиг слабее.
+function A.Weights(specID, cur, ctx)
+    local base = ns.StatWeights(specID, ctx, cur)
+    local lim = ctx == "mplus" and 0.5 or 0.2
     local t = ns.GetInfo(specID, "statTargets")
     local w = {}
     for k in pairs(STAT_MOD) do
         w[k] = base[k] or 0.5
         if t and t[k] and cur and cur[k] then
             local d = (t[k] - cur[k]) / math.max(t[k], 5)
-            w[k] = w[k] * (1 + math.max(-0.5, math.min(0.5, d)))
+            w[k] = w[k] * (1 + math.max(-lim, math.min(lim, d)))
         end
     end
     return w
@@ -550,7 +552,7 @@ local function Analyze()
     local src = ns.char.sources
 
     local cur = ns.GetPlayerStats()
-    local w = A.Weights(specID, cur)
+    local w = A.Weights(specID, cur, ctx)
     local gear, avg, tierSet, tierCount = A.ScanGear()
 
     local sources, pending = {}, false

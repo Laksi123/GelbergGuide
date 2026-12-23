@@ -8,8 +8,6 @@ ns.BASE[71] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Критический удар > Скорость > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "У топ-игроков в M+ почти все берут «Убийцу».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -63,7 +61,6 @@ ns.BASE[71] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 34, haste = 24, mastery = 30, vers = 2 },
-    statWeights = { crit = 1, haste = 0.85, mastery = 0.7, vers = 0.4 },
 }
 
 -- Warrior Fury
@@ -71,8 +68,6 @@ ns.BASE[72] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Искусность > Скорость > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Убийцу» (примерно 3 из 4), реже «Горного тана».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -127,7 +122,6 @@ ns.BASE[72] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 23, haste = 26, mastery = 47, vers = 2 },
-    statWeights = { crit = 0.7, haste = 0.85, mastery = 1, vers = 0.4 },
 }
 
 -- Warrior Protection
@@ -135,8 +129,6 @@ ns.BASE[73] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-танки берут «Горного тана».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -187,12 +179,9 @@ ns.BASE[73] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 26, haste = 32, mastery = 37, vers = 5 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- English
-E["Сила > Критический удар > Скорость > Искусность > Универсальность"] = "Strength > Critical Strike > Haste > Mastery > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["У топ-игроков в M+ почти все берут «Убийцу»."] = "Almost every top M+ player takes Slayer."
 E["Главное правило"] = "The main rule"
 E["Ярость кончается быстро: её главный источник — автоатаки. Не сбивай их лишними рывками."] = "Rage runs out fast: your auto attacks are the main source. Do not break them with extra charges."
@@ -231,7 +220,6 @@ E["Запястья (кузнечное дело)"] = "Wrists (blacksmithing)"
 E["Ступни (кузнечное дело)"] = "Feet (blacksmithing)"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Сила > Искусность > Скорость > Критический удар > Универсальность"] = "Strength > Mastery > Haste > Critical Strike > Versatility"
 E["Чаще берут «Убийцу» (примерно 3 из 4), реже «Горного тана»."] = "Most take Slayer (about 3 of 4), the rest Mountain Thane."
 E["{s:184367|Rampage} — главный урон и держит исступление. Не переполняй ярость."] = "{s:184367|Rampage} is your main damage and keeps Enrage up. Do not cap rage."
 E["{s:1719|Recklessness} и {s:107574|Avatar} не держи дольше 10 секунд, только под массовый пулл."] = "Do not hold {s:1719|Recklessness} and {s:107574|Avatar} for more than 10 seconds, only for a big pull."
@@ -246,7 +234,6 @@ E["Несколько целей"] = "Multiple targets"
 E["{s:190411|Whirlwind} перед ударами, чтобы они били по всем. С «Горным таном» добавь {s:435607|Thunder Blast} при 2 зарядах и {s:6343|Thunder Clap}."] = "{s:190411|Whirlwind} before your strikes so they cleave. With Mountain Thane add {s:435607|Thunder Blast} at 2 charges and {s:6343|Thunder Clap}."
 E["Искусность + скорость"] = "Mastery + haste"
 E["Скорость + искусность"] = "Haste + mastery"
-E["Сила > Скорость > Критический удар > Искусность > Универсальность"] = "Strength > Haste > Critical Strike > Mastery > Versatility"
 E["Почти все топ-танки берут «Горного тана»."] = "Almost every top tank takes Mountain Thane."
 E["Держи {s:2565|Shield Block} и {s:190456|Ignore Pain}, пока танкуешь. Без ярости не будет ни того, ни другого."] = "Keep {s:2565|Shield Block} and {s:190456|Ignore Pain} up while tanking. Without rage you have neither."
 E["{s:871|Shield Wall}, {s:23920|Spell Reflection} и {s:1160|Demoralizing Shout} жми часто, не копи."] = "Press {s:871|Shield Wall}, {s:23920|Spell Reflection} and {s:1160|Demoralizing Shout} often, do not save them."

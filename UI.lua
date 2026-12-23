@@ -482,10 +482,20 @@ function BUILD.guide(spec, ctx)
     end
 
     if Header("stats", L("Приоритет характеристик")) then
-        local s, isCustom = ns.GetStats(spec, ctx)
+        local s, isCustom, heroID = ns.GetStats(spec, ctx)
         Text(s or L("Нет данных"), { 1, 0.82, 0.3 })
-        local note = ns.GetInfo(spec, "statsNote")
-        if note then Note(note) end
+        if not isCustom then
+            if heroID then Note(string.format(L("Порядок под твои героические таланты: %s."), ns.HeroName(heroID))) end
+            local dmg = ns.GetDamageStats(spec, ctx)
+            if dmg then
+                Note(L("Это порядок для выживания. Если важнее урон:"))
+                Text(dmg, { 0.85, 0.75, 0.5 })
+            end
+            local b = ns.BUILDS
+            if b then
+                Note(string.format(L("«=» — характеристики равны. Уровень предмета обычно важнее порядка: спорные вещи проверяй симуляцией в Raidbots. Источник: %s, патч %s."), b.source, b.patch))
+            end
+        end
         if state.edit then
             Input(L("Свой приоритет для «") .. ctxText .. L("». Пустая строка — вернуть встроенный."),
                 function(t) ns.SetStats(spec, ctx, t) end, isCustom and s or "")
@@ -497,13 +507,13 @@ function BUILD.guide(spec, ctx)
         local hero = mine and ns.GetHeroName()
         if hero then Text(L("Твои героические таланты: ") .. hero, { 0.6, 0.8, 1 }) end
         local hn = ns.GetInfo(spec, "heroNote")
-        if hn then Note(hn) end
+        if hn then Note(ns.HeroText(hn)) end
         local shown, cur = 0, mine and ns.CurrentTalentString()
         for i, b in ipairs(ns.GetTalents(spec)) do
             if not b.context or b.context == ctx or b.context == "all" then
                 shown = shown + 1
                 local label = b.label
-                if b.kind then label = ctxText .. ": " .. L(b.kind) .. (b.hero and (" — «" .. L(b.hero) .. "»") or "") end
+                if b.kind then label = ctxText .. ": " .. L(b.kind) .. (b.hero and (" — «" .. ns.HeroName(b.hero) .. "»") or "") end
                 if not label or label == "" then label = L("Сборка ") .. i end
                 if cur and ns.SameTalents(cur, b.string) then label = label .. "  |cff4ddb66" .. L("стоит сейчас") .. "|r" end
                 Text(label, b.custom and { 0.6, 0.8, 1 } or nil)
@@ -658,8 +668,8 @@ function BUILD.guide(spec, ctx)
         local rot = ns.GetInfo(spec, "rotation")
         if rot and #rot > 0 then
             for _, sec in ipairs(rot) do
-                Text(sec.title, { 1, 0.82, 0.3 })
-                for _, line in ipairs(sec.lines) do Text(Tokens(line), nil, 10) end
+                Text(ns.HeroText(sec.title), { 1, 0.82, 0.3 })
+                for _, line in ipairs(sec.lines) do Text(Tokens(ns.HeroText(line)), nil, 10) end
                 Gap(4)
             end
         end
@@ -1254,9 +1264,8 @@ end
 local CRAFT_STAT = { crit = "Критический удар", haste = "Скорость", mastery = "Искусность", vers = "Универсальность" }
 
 -- два лучших вторичных параметра по весам специализации
-local function TopTwoStats(spec)
-    local w = ns.GetInfo(spec, "statWeights")
-    if type(w) ~= "table" then return nil end
+local function TopTwoStats(spec, ctx)
+    local w = ns.StatWeights(spec, ctx)
     local arr = {}
     for k, v in pairs(w) do if CRAFT_STAT[k] and type(v) == "number" then arr[#arr + 1] = { k = k, v = v } end end
     table.sort(arr, function(a, b) if a.v ~= b.v then return a.v > b.v end return a.k < b.k end)
@@ -1271,9 +1280,9 @@ local EMBELLISHMENTS = {
     { 273059, "Оружие (кузнечное дело). Ставь на оружие; бонус охоты не работает в подземельях." },
 }
 
-function BUILD.crafts(spec)
+function BUILD.crafts(spec, ctx)
     if Header("craftguide", L("Как крафтить")) then
-        local a, b = TopTwoStats(spec)
+        local a, b = TopTwoStats(spec, ctx)
         Text(L("1. Материалы: Искра приливов (Spark of Tides) ×2, для двуручного оружия ×4, и 80 Мистических гербов Героя или Мифа (Hero / Myth Mistcrest), плюс обычные материалы рецепта."), nil, 10)
         Text(L("2. Уровень предмета: только Искра — до 305; с гербами Героя (Hero Mistcrest) — до 318; с гербами Мифа (Myth Mistcrest) — до ") .. ns.CRAFT_ILVL .. L(". Нужно высшее качество крафта."), nil, 10)
         if a and b then
@@ -1291,7 +1300,7 @@ function BUILD.crafts(spec)
         end
         Gap(6)
     end
-    local a, b = TopTwoStats(spec)
+    local a, b = TopTwoStats(spec, ctx)
     if Header("crafts", L("Крафт и украшения")) then
         local list = ns.GetList(spec, "crafts")
         for i, e in ipairs(list) do

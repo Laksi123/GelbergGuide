@@ -9,21 +9,21 @@ ns.ITEM_KIND = {}
 for _, id in ipairs({ 237828, 237834, 237837, 237840, 237850, 239648, 239649, 239656, 240949, 244569, 244572, 244573, 244576, 244577, 244581, 244584, 245769, 251513 }) do ns.ITEM_KIND[id] = "craft" end
 for _, id in ipairs({ 271454, 271455, 271456, 271457, 271459, 271463, 271464, 271465, 271466, 271468, 271472, 271473, 271474, 271475, 271477, 271481, 271482, 271483, 271484, 271486, 271490, 271491, 271492, 271493, 271495, 271499, 271500, 271501, 271502, 271504, 271508, 271509, 271510, 271511, 271513, 271517, 271518, 271519, 271520, 271522, 271526, 271527, 271528, 271529, 271531, 271535, 271536, 271537, 271538, 271540, 271544, 271545, 271547, 271549, 271554, 271555, 271556, 271558, 271562, 271563, 271564, 271565, 271567, 281236, 281238 }) do ns.ITEM_KIND[id] = "catalyst" end
 
-local function Set(spec, talents, trinkets, bis)
+local function Set(spec, talents, trinkets, bis, order)
     local d = ns.BASE[spec]
     if not d then return end
-    d.talents, d.trinkets, d.bis = talents, trinkets, bis
+    d.talents, d.trinkets, d.bis, d.order = talents, trinkets, bis, order
 end
 
 -- blood-death-knight
 Set(250, {
-    { context = "raid", kind = "Одна цель", hero = "Сан'лейн", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZGmxMzMMLzMz0MLGzMzMGAAAAwMzMzMzMDzYMDAMzMzAAAYgBmxiGLLAWGwGgZMDAAYmBwA" },
-    { context = "mplus", kind = "Основная", hero = "Сан'лейн", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZYGjBAjZmZGAAADMwMW0YZBwyA2AMjZAAAzMwwA" },
-    { context = "delves", kind = "Основная", hero = "Вестник смерти", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMDzYMAYMzMzAAAMmtBGwCYbYCMsAYGzAAwMDAMA" },
-    { context = "raid", kind = "Защитная", hero = "Сан'лейн", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZ8AzYAAzMzMzAAAYgBmxiGLLAWGwGgZYAAAzMwwA" },
-    { context = "mplus", kind = "Защитная", hero = "Сан'лейн", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZ8AzYAAzMzMzAAAYgBmxiGLLAWGwGgZYAAAzMwwA" },
-    { context = "raid", kind = "Защитная", hero = "Вестник смерти", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMjHYGDAYmZmZGAAgxsNwAWAbDTghFAzwAAwMDAMA" },
-    { context = "mplus", kind = "Защитная", hero = "Вестник смерти", string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMjHYGDAYmZmZGAAgxsNwAWAbDTghFAzwAAwMDAMA" },
+    { context = "raid", kind = "Одна цель", hero = 31, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZGmxMzMMLzMz0MLGzMzMGAAAAwMzMzMzMDzYMDAMzMzAAAYgBmxiGLLAWGwGgZMDAAYmBwA" },
+    { context = "mplus", kind = "Основная", hero = 31, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZYGjBAjZmZGAAADMwMW0YZBwyA2AMjZAAAzMwwA" },
+    { context = "delves", kind = "Основная", hero = 33, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMDzYMAYMzMzAAAMmtBGwCYbYCMsAYGzAAwMDAMA" },
+    { context = "raid", kind = "Защитная", hero = 31, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZ8AzYAAzMzMzAAAYgBmxiGLLAWGwGgZYAAAzMwwA" },
+    { context = "mplus", kind = "Защитная", hero = 31, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmxMGAAAAwMmZmZmZ8AzYAAzMzMzAAAYgBmxiGLLAWGwGgZYAAAzMwwA" },
+    { context = "raid", kind = "Защитная", hero = 33, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMjHYGDAYmZmZGAAgxsNwAWAbDTghFAzwAAwMDAMA" },
+    { context = "mplus", kind = "Защитная", hero = 33, string = "CoPAAAAAAAAAAAAAAAAAAAAAAwMzyMzwMmZmhZZmZmmZxYmZmxAAAAAmxMzMzMjHYGDAYmZmZGAAgxsNwAWAbDTghFAzwAAwMDAMA" },
 }, {
     all = { S = { 270175, 158367, 281215 }, A = { 270165, 270164, 270173, 270163 }, B = { 274493, 250245, 250259, 250238, 273796, 193757, 250226 } },
     mplus = { S = { 270175, 158367, 281215 }, A = { 270165, 270164, 270173, 270163 }, B = { 274493, 250245, 250259, 250238, 273796, 193757, 250226 } },
@@ -32,7 +32,7 @@ Set(250, {
     all = { HEAD = 271474, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 268259, LEGS = 271878, FEET = 273777, FINGER1 = 281029, FINGER2 = 240949, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
     mplus = { HEAD = 271474, NECK = 251173, SHOULDER = 271472, BACK = 251190, CHEST = 271477, WRIST = 159409, HANDS = 251197, WAIST = 159442, LEGS = 271473, FEET = 273777, FINGER1 = 158366, FINGER2 = 159459, TRINKET1 = 158367, TRINKET2 = 250259, MAINHAND = 251181 },
     raid = { HEAD = 271474, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 268239, HANDS = 271475, WAIST = 268259, LEGS = 271878, FEET = 268260, FINGER1 = 268252, FINGER2 = 268249, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
-})
+}, { main = "str", stats = { all = "h>c>m>v", delves = "c>m=v>h" }, hero = { [31] = { all = "h>c>m>v" }, [33] = { all = "c>m=v>h" } } })
 
 -- frost-death-knight
 Set(251, {
@@ -45,7 +45,7 @@ Set(251, {
     all = { HEAD = 281239, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 268259, LEGS = 271473, FEET = 237828, FINGER1 = 273792, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 268202 },
     mplus = { HEAD = 271474, NECK = 251234, SHOULDER = 271472, BACK = 239656, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 159418, LEGS = 271473, FEET = 159412, FINGER1 = 273792, FINGER2 = 252258, TRINKET1 = 273797, TRINKET2 = 250228, MAINHAND = 158373, OFFHAND = 158373 },
     raid = { HEAD = 281239, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 268259, LEGS = 271473, FEET = 237828, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 268202 },
-})
+}, { main = "str", stats = { all = "c>h=m>v" } })
 
 -- unholy-death-knight
 Set(252, {
@@ -58,36 +58,36 @@ Set(252, {
     all = { HEAD = 281239, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 268259, LEGS = 271473, FEET = 237828, FINGER1 = 273792, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
     mplus = { HEAD = 271474, NECK = 251234, SHOULDER = 271472, BACK = 239656, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 159418, LEGS = 271473, FEET = 159412, FINGER1 = 273792, FINGER2 = 252258, TRINKET1 = 273797, TRINKET2 = 250228, MAINHAND = 251134 },
     raid = { HEAD = 281239, NECK = 268265, SHOULDER = 271472, BACK = 268253, CHEST = 271477, WRIST = 237834, HANDS = 271475, WAIST = 268259, LEGS = 271473, FEET = 237828, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
-})
+}, { main = "str", stats = { all = "c>m>h>v" } })
 
 -- devourer-demon-hunter
 Set(1480, {
-    { context = "raid", kind = "Одна цель", hero = "Опалённый Бездной", string = "CgcBAAAAAAAAAAAAAAAAAAAAAAAWMzMzMzMzMwMAAAAAAALPwY2GMDAAAAAAAAzYwYmZmZmZmhZWmhxmWWAAgBwYmZWmZmmtZ2mZGMjB" },
-    { context = "raid", kind = "Группы врагов", hero = "Аннигилятор", string = "CgcBAAAAAAAAAAAAAAAAAAAAAAA2mxMzMzYmxwMAAAAAAALGz2gZAAAAAAAAYGzwMzMzMzMzMMziZMWkFmZmZ2abmZGADDABegxMMmB" },
-    { context = "mplus", kind = "Группы врагов", hero = "Аннигилятор", string = "CgcBAAAAAAAAAAAAAAAAAAAAAAA2mxMzMzYmxwMAAAAAAALGz2gZAAAAAAAAYGzwMzMzMzMzMMziZMWkFmZmZ2abmZGADDABegxMMmB" },
-    { context = "delves", kind = "Основная", hero = "Опалённый Бездной", string = "CgcBAAAAAAAAAAAAAAAAAAAAAAAWMmZmZmZmxwMAAAAAAAmxAmBAAAAAAAgZMDjZmZmZmZGmZbmxYTbbAIgBwMzMz2Mz0sNzmZGjZMA" },
+    { context = "raid", kind = "Одна цель", hero = 126, string = "CgcBAAAAAAAAAAAAAAAAAAAAAAAWMzMzMzMzMwMAAAAAAALPwY2GMDAAAAAAAAzYwYmZmZmZmhZWmhxmWWAAgBwYmZWmZmmtZ2mZGMjB" },
+    { context = "raid", kind = "Группы врагов", hero = 124, string = "CgcBAAAAAAAAAAAAAAAAAAAAAAA2mxMzMzYmxwMAAAAAAALGz2gZAAAAAAAAYGzwMzMzMzMzMMziZMWkFmZmZ2abmZGADDABegxMMmB" },
+    { context = "mplus", kind = "Группы врагов", hero = 124, string = "CgcBAAAAAAAAAAAAAAAAAAAAAAA2mxMzMzYmxwMAAAAAAALGz2gZAAAAAAAAYGzwMzMzMzMzMMziZMWkFmZmZ2abmZGADDABegxMMmB" },
+    { context = "delves", kind = "Основная", hero = 126, string = "CgcBAAAAAAAAAAAAAAAAAAAAAAAWMmZmZmZmxwMAAAAAAAmxAmBAAAAAAAgZMDjZmZmZmZGmZbmxYTbbAIgBwMzMz2Mz0sNzmZGjZMA" },
 }, {
     all = { S = { 281215, 270164 }, A = { 250215, 270167, 270161, 250224, 273796, 193757, 270169 }, B = { 251792, 248583, 250259, 273649 }, C = { 270168, 270170, 251783, 251786, 273794 }, D = { 274497, 251784, 246304, 250214, 246305, 246306, 246307, 241340, 274493, 274496, 251787, 274495, 280123 } },
 }, {
     all = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 268256, LEGS = 271536, FEET = 244569, FINGER1 = 281029, FINGER2 = 158366, TRINKET1 = 281215, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 268211 },
     mplus = { HEAD = 271537, NECK = 251234, SHOULDER = 271535, BACK = 251132, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 159301, LEGS = 271536, FEET = 244569, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 250215, TRINKET2 = 193757, MAINHAND = 273778, OFFHAND = 273778 },
     raid = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 268256, LEGS = 271536, FEET = 244569, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 268211 },
-})
+}, { main = "int", stats = { all = "m>h>c>v" } })
 
 -- havoc-demon-hunter
 Set(577, {
-    { context = "raid", kind = "Одна цель", hero = "Алдрачийский разоритель", string = "CEkAAAAAAAAAAAAAAAAAAAAAAYgZmZMjZmZmxMZMzAAAAAAAmNjZbmxYmtZmxyMjZsMzwMLzsNDGGLbMhxMjhFAAAAAAAwMDwAAAAwA" },
-    { context = "raid", kind = "Группы врагов", hero = "Опалённый Скверной", string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMz2MmZmxYmMmZAAAAAAAzixsNDzMwMWmZmZYmBzyAbzmZMMbMNmZGzYDAAAYAAAAMzgBAAAgB" },
-    { context = "mplus", kind = "Группы врагов", hero = "Опалённый Скверной", string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMz2MmZmxYmMmZAAAAAAAzixsNDzMwMWmZmZYmBzyAbzmZMMbMNmZGzYDAAAYAAAAMzgBAAAgB" },
-    { context = "mplus", kind = "Высокие ключи", hero = "Алдрачийский разоритель", string = "CEkAAAAAAAAAAAAAAAAAAAAAAYgZmZ2mxMzMGzkxMDAAAAAAYWMmtZYmZ2mZGLzMmxyMDzsMz2MYYssxEGzMmxCAAAAAAAYmBYAAAAYA" },
-    { context = "delves", kind = "Основная", hero = "Опалённый Скверной", string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMjZMzMjxMhZGAAAAAAwsYmhZMzAzYZmZmxyMDmlB2mNzYY2YaMzMzM2AAAAAAAAYmBDAAAAD" },
+    { context = "raid", kind = "Одна цель", hero = 35, string = "CEkAAAAAAAAAAAAAAAAAAAAAAYgZmZMjZmZmxMZMzAAAAAAAmNjZbmxYmtZmxyMjZsMzwMLzsNDGGLbMhxMjhFAAAAAAAwMDwAAAAwA" },
+    { context = "raid", kind = "Группы врагов", hero = 34, string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMz2MmZmxYmMmZAAAAAAAzixsNDzMwMWmZmZYmBzyAbzmZMMbMNmZGzYDAAAYAAAAMzgBAAAgB" },
+    { context = "mplus", kind = "Группы врагов", hero = 34, string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMz2MmZmxYmMmZAAAAAAAzixsNDzMwMWmZmZYmBzyAbzmZMMbMNmZGzYDAAAYAAAAMzgBAAAgB" },
+    { context = "mplus", kind = "Высокие ключи", hero = 35, string = "CEkAAAAAAAAAAAAAAAAAAAAAAYgZmZ2mxMzMGzkxMDAAAAAAYWMmtZYmZ2mZGLzMmxyMDzsMz2MYYssxEGzMmxCAAAAAAAYmBYAAAAYA" },
+    { context = "delves", kind = "Основная", hero = 34, string = "CEkAAAAAAAAAAAAAAAAAAAAAAYmZGzMjZMzMjxMhZGAAAAAAwsYmhZMzAzYZmZmxyMDmlB2mNzYY2YaMzMzM2AAAAAAAAYmBDAAAAD" },
 }, {
     all = { S = { 270173, 268209, 270168, 270175, 281215 }, A = { 250225, 273796, 270165, 270166 }, B = { 270164, 250228, 250215, 159617, 248583, 250214, 250259, 251792 }, C = { 265657, 158374, 251785, 274493 }, D = { 274497, 251784, 246304, 246305, 246306, 246307, 241340, 251783, 274496 } },
 }, {
     all = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 268256, LEGS = 271536, FEET = 159327, FINGER1 = 268249, FINGER2 = 158366, TRINKET1 = 270168, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 237840 },
     mplus = { HEAD = 271537, NECK = 251234, SHOULDER = 271535, BACK = 251132, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 159301, LEGS = 271536, FEET = 159327, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 250225, TRINKET2 = 250228, MAINHAND = 251186, OFFHAND = 237840 },
     raid = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 268256, LEGS = 271536, FEET = 268261, FINGER1 = 268249, FINGER2 = 268252, TRINKET1 = 270168, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 237840 },
-})
+}, { main = "agi", stats = { all = "c>m>h>v" } })
 
 -- vengeance-demon-hunter
 Set(581, {
@@ -100,69 +100,69 @@ Set(581, {
     all = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 244573, LEGS = 271536, FEET = 268247, FINGER1 = 281029, FINGER2 = 268266, TRINKET1 = 270165, TRINKET2 = 281215, MAINHAND = 268209, OFFHAND = 270930 },
     mplus = { HEAD = 271537, NECK = 251173, SHOULDER = 271535, BACK = 193763, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 244573, LEGS = 271536, FEET = 251153, FINGER1 = 251148, FINGER2 = 273792, TRINKET1 = 250215, TRINKET2 = 250228, MAINHAND = 251143, OFFHAND = 251143 },
     raid = { HEAD = 271537, NECK = 268265, SHOULDER = 271535, BACK = 268253, CHEST = 271540, WRIST = 244576, HANDS = 271538, WAIST = 244573, LEGS = 271536, FEET = 268247, FINGER1 = 281029, FINGER2 = 268266, TRINKET1 = 270165, TRINKET2 = 281215, MAINHAND = 268209, OFFHAND = 270930 },
-})
+}, { main = "agi", stats = { all = "h>m=v=c" } })
 
 -- balance-druid
 Set(102, {
-    { context = "raid", kind = "Одна цель", hero = "Избранник Элуны", string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZGGzYhlZWmZMmZDDAGbLzMYMbDgJAAAALMzMzgNjZMmBAwMDWGA" },
-    { context = "raid", kind = "Группы врагов", hero = "Избранник Элуны", string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZmFzMjFWmZZMmZsgBAjttZGMmtBwEAAAgFmZmZwmxMGzAAYmBGA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Избранник Элуны", string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZmFzMjFWmZZMmZsgBAjttZGMmtBwEAAAgFmZmZwmxMGzAAYmBGA" },
-    { context = "delves", kind = "Основная", hero = "Хранитель рощи", string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmlZmZmZDgZZmtZWmxMzGLzYMGzshBADw22YBTzMbDAAAA2MzMzMYzYGjBgZGAYA" },
-    { context = "raid", kind = "Несколько целей", hero = "Хранитель рощи", string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMDMmlZmZmBMDjZWmZZGzYhlZMmZmxCGAMALbjFMNzsMAAAAYjZmZGsZgxMAmZAgBA" },
+    { context = "raid", kind = "Одна цель", hero = 24, string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZGGzYhlZWmZMmZDDAGbLzMYMbDgJAAAALMzMzgNjZMmBAwMDWGA" },
+    { context = "raid", kind = "Группы врагов", hero = 24, string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZmFzMjFWmZZMmZsgBAjttZGMmtBwEAAAgFmZmZwmxMGzAAYmBGA" },
+    { context = "mplus", kind = "Группы врагов", hero = 24, string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmFzMzMLMMMmZZmFzMjFWmZZMmZsgBAjttZGMmtBwEAAAgFmZmZwmxMGzAAYmBGA" },
+    { context = "delves", kind = "Основная", hero = 23, string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMD8AmlZmZmZDgZZmtZWmxMzGLzYMGzshBADw22YBTzMbDAAAA2MzMzMYzYGjBgZGAYA" },
+    { context = "raid", kind = "Несколько целей", hero = 23, string = "CYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWoMbNjxMDMmlZmZmBMDjZWmZZGzYhlZMmZmxCGAMALbjFMNzsMAAAAYjZmZGsZgxMAmZAgBA" },
 }, {
     all = { S = { 281215, 273796, 270167 }, A = { 270164, 250215, 270169 }, B = { 270170, 250259, 250224, 250214, 270161 }, C = { 193757, 273794, 273649, 158368, 270168 } },
 }, {
     all = { HEAD = 271528, NECK = 268265, SHOULDER = 268246, BACK = 268253, CHEST = 271531, WRIST = 268240, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 281029, FINGER2 = 158366, TRINKET1 = 273796, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271528, NECK = 251234, SHOULDER = 251223, BACK = 251132, CHEST = 271531, WRIST = 251183, HANDS = 271529, WAIST = 159301, LEGS = 271527, FEET = 244569, FINGER1 = 252258, FINGER2 = 158366, TRINKET1 = 273796, TRINKET2 = 250224, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271528, NECK = 268265, SHOULDER = 268246, BACK = 268253, CHEST = 271531, WRIST = 268240, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 281029, FINGER2 = 158366, TRINKET1 = 270169, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "m>h>c>v", delves = "m>c>h>v" }, hero = { [24] = { all = "m>h>c>v" }, [23] = { all = "m>c>h>v" } } })
 
 -- feral-druid
 Set(103, {
-    { context = "raid", kind = "Несколько целей", hero = "Дикий ловчий", string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZMzGzMzMGz2yYZsNjZmHYmBAAAgtgZzwYmRNjZZmZmZMmxAAAAAAwADAAAAAwsNzSzyMLbgZeAgFzgBAwMDAGA" },
-    { context = "mplus", kind = "Основная", hero = "Друид Когтя", string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZ2YmZmxY2M2mZbGzMmZAAAAYLY2M8AmZUzYWMzMzsMmxAAAAAAwADAAAgmZZWmZmBAsAzMDwCDGAAAzshB" },
-    { context = "raid", kind = "Одна цель", hero = "Дикий ловчий", string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAwYMjxYmZMmtFWGbzMzYmZAAAAYLY2MMmZUzYWmZmZGjZMAAAAAAMwAAAAAAMbzs0sMzyGYmHAYxMYAAMzAgB" },
-    { context = "delves", kind = "Основная", hero = "Друид Когтя", string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjZYmxMzMzsZsNz2MmZegZGAAAA2CmNDPgZG1MmlxMzMLjZYAAAAAAMwAAAAoZWmlZmZAALwMzAswgBAAwMbYA" },
+    { context = "raid", kind = "Несколько целей", hero = 22, string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZMzGzMzMGz2yYZsNjZmHYmBAAAgtgZzwYmRNjZZmZmZMmxAAAAAAwADAAAAAwsNzSzyMLbgZeAgFzgBAwMDAGA" },
+    { context = "mplus", kind = "Основная", hero = 21, string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZ2YmZmxY2M2mZbGzMmZAAAAYLY2M8AmZUzYWMzMzsMmxAAAAAAwADAAAgmZZWmZmBAsAzMDwCDGAAAzshB" },
+    { context = "raid", kind = "Одна цель", hero = 22, string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAwYMjxYmZMmtFWGbzMzYmZAAAAYLY2MMmZUzYWmZmZGjZMAAAAAAMwAAAAAAMbzs0sMzyGYmHAYxMYAAMzAgB" },
+    { context = "delves", kind = "Основная", hero = 21, string = "CcGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjZYmxMzMzsZsNz2MmZegZGAAAA2CmNDPgZG1MmlxMzMLjZYAAAAAAMwAAAAoZWmlZmZAALwMzAswgBAAwMbYA" },
 }, {
     all = { S = { 270175, 270173, 281215 }, A = { 270164, 270165, 159617, 273796, 250228 }, B = { 250225, 250214, 270166, 248583, 250215, 241288, 265657, 251792 }, C = { 270168, 250259, 274493, 158374, 251785 }, D = { 273797, 246304, 246305, 246306, 246307, 241340, 251783, 274496, 274497 } },
 }, {
     all = { HEAD = 271528, NECK = 268265, SHOULDER = 271526, BACK = 268253, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
     mplus = { HEAD = 271528, NECK = 251142, SHOULDER = 271526, BACK = 251190, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 159317, LEGS = 271527, FEET = 244569, FINGER1 = 252258, FINGER2 = 158366, TRINKET1 = 159617, TRINKET2 = 250228, MAINHAND = 251149 },
     raid = { HEAD = 271528, NECK = 268265, SHOULDER = 271526, BACK = 268253, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
-})
+}, { main = "agi", stats = { all = "m>h=c>v", mplus = "m>c>h>v", delves = "m>c>h>v" } })
 
 -- guardian-druid
 Set(104, {
-    { context = "raid", kind = "Одна цель", hero = "Друид Когтя", string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmxsMPwYMzmZZGMLLDMbwoJamZWmZmZGjZMDAAAAAYGLzAAAAgmZZWmZmBAwCmZAWMDGwmFDAmZDG" },
-    { context = "raid", kind = "Группы врагов", hero = "Избранник Элуны", string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZml5BmZMziZxwMLLDMbGGNRmZWmZmZmlxMGAAAAAgZsYAbbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Избранник Элуны", string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZml5BmZMziZxwMLLDMbGGNRmZWmZmZmlxMGAAAAAgZsYAbbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
-    { context = "delves", kind = "Основная", hero = "Избранник Элуны", string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmxsMPwMjZWMLGmZZZgZzwoJyMzyMzMzsMmxAAAAAAMjlZALbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
+    { context = "raid", kind = "Одна цель", hero = 21, string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmxsMPwYMzmZZGMLLDMbwoJamZWmZmZGjZMDAAAAAYGLzAAAAgmZZWmZmBAwCmZAWMDGwmFDAmZDG" },
+    { context = "raid", kind = "Группы врагов", hero = 24, string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZml5BmZMziZxwMLLDMbGGNRmZWmZmZmlxMGAAAAAgZsYAbbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
+    { context = "mplus", kind = "Группы врагов", hero = 24, string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmZml5BmZMziZxwMLLDMbGGNRmZWmZmZmlxMGAAAAAgZsYAbbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
+    { context = "delves", kind = "Основная", hero = 24, string = "CgGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgZmxsMPwMjZWMLGmZZZgZzwoJyMzyMzMzsMmxAAAAAAMjlZALbzMYMLDgJAAAgNMzAsYGMgNLAMzAYA" },
 }, {
     all = { S = { 270175, 270173, 270168, 270164, 273796, 250245, 270165 }, A = { 159617, 270166, 270160, 273797 }, B = { 250244, 250215, 250243, 250228, 250259, 250214, 270174, 250225 }, C = { 159618, 193757 }, D = { 158374 } },
 }, {
     all = { HEAD = 271875, NECK = 268265, SHOULDER = 271526, BACK = 268253, CHEST = 281236, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 268261, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
     mplus = { HEAD = 271528, NECK = 251173, SHOULDER = 271526, BACK = 193763, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 244573, LEGS = 271527, FEET = 251153, FINGER1 = 159459, FINGER2 = 252258, TRINKET1 = 273796, TRINKET2 = 250228, MAINHAND = 158370 },
     raid = { HEAD = 271875, NECK = 268265, SHOULDER = 271526, BACK = 268253, CHEST = 281236, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 268261, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
-})
+}, { main = "agi", stats = { all = "h>v>m>c" }, damage = { all = "h>v>c=m" } })
 
 -- restoration-druid
 Set(105, {
-    { context = "raid", kind = "Основная", hero = "Дикий ловчий", string = "CkGAAAAAAAAAAAAAAAAAAAAAAYMmZZmZMzMmthBzsZsNmBAAAAAAAAAAbDa2YMNzY4BMLzMzMDDzAAAAAAAAAAIAAgZbmlmtZ2sxYmZwMwoZAAmZAYA" },
-    { context = "mplus", kind = "Основная", hero = "Дикий ловчий", string = "CkGAAAAAAAAAAAAAAAAAAAAAAMMmZZMjZmxsNMMmlZsZbGAAAAAAAAAAsMoZzw0MjZwsYmZmZZGegZAAAAAAAwAAQAAAz2MbNbzsYjxMDMzCoZAAmZAYA" },
-    { context = "delves", kind = "Основная", hero = "Дикий ловчий", string = "CkGAAAAAAAAAAAAAAAAAAAAAAMMmxYGzMjZbmZYYhZx2MAAAAAAAAAAYbQzmhpZMzYMLmZmZWmhxAAAAAAAYMAAEAAwsMzWzyML2gZeAMjFQzAAMzAwA" },
+    { context = "raid", kind = "Основная", hero = 22, string = "CkGAAAAAAAAAAAAAAAAAAAAAAYMmZZmZMzMmthBzsZsNmBAAAAAAAAAAbDa2YMNzY4BMLzMzMDDzAAAAAAAAAAIAAgZbmlmtZ2sxYmZwMwoZAAmZAYA" },
+    { context = "mplus", kind = "Основная", hero = 22, string = "CkGAAAAAAAAAAAAAAAAAAAAAAMMmZZMjZmxsNMMmlZsZbGAAAAAAAAAAsMoZzw0MjZwsYmZmZZGegZAAAAAAAwAAQAAAz2MbNbzsYjxMDMzCoZAAmZAYA" },
+    { context = "delves", kind = "Основная", hero = 22, string = "CkGAAAAAAAAAAAAAAAAAAAAAAMMmxYGzMjZbmZYYhZx2MAAAAAAAAAAYbQzmhpZMzYMLmZmZWmhxAAAAAAAYMAAEAAwsMzWzyML2gZeAMjFQzAAMzAwA" },
 }, {
     all = { S = { 270162, 270167, 270164 }, A = { 270169, 280835, 250214, 248583, 251792 }, B = { 193757, 273649, 250248, 250255, 270171 }, C = { 250254, 273796 }, D = { 264507, 264701, 193748 } },
 }, {
     all = { HEAD = 271528, NECK = 268265, SHOULDER = 244572, BACK = 268253, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 281029, FINGER2 = 252258, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 271092, OFFHAND = 268197 },
     mplus = { HEAD = 271528, NECK = 251142, SHOULDER = 271526, BACK = 251190, CHEST = 271531, WRIST = 251183, HANDS = 271529, WAIST = 159317, LEGS = 271527, FEET = 159304, FINGER1 = 159459, FINGER2 = 252258, TRINKET1 = 193757, TRINKET2 = 250214, MAINHAND = 159636 },
     raid = { HEAD = 271528, NECK = 268265, SHOULDER = 244572, BACK = 268253, CHEST = 271531, WRIST = 244576, HANDS = 271529, WAIST = 268256, LEGS = 271527, FEET = 244569, FINGER1 = 240949, FINGER2 = 281029, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 271092, OFFHAND = 268197 },
-})
+}, { main = "int", stats = { all = "h=m>v>c", mplus = "m=h>v>c", delves = "m=h>v>c" } })
 
 -- augmentation-evoker
 Set(1473, {
-    { context = "raid", kind = "Основная", hero = "Хранитель времени", string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzMbzMzgZYmZZGzMjZ2AAAAAAAAYmhxMYM1YmZGAAAAMjZMmZWGzMwMMwYGLsADMDDNwCGjZGAYA" },
-    { context = "mplus", kind = "Основная", hero = "Хранитель времени", string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzYbmZmZWGMzsMjxMmBAAAAAAAAzMMzAjpGzMzAAAAgZMjxMzyYmBmZzAjZswCMwMM0ALYMzMDAM" },
-    { context = "delves", kind = "Основная", hero = "Хранитель времени", string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzYbmZmZWGMzsMjxMmBAAAAAAAAzMMzAjpGzMzAAAAgZMjxMzyYmBmZzAjZswCMwMM0ALYMzMDAM" },
+    { context = "raid", kind = "Основная", hero = 38, string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzMbzMzgZYmZZGzMjZ2AAAAAAAAYmhxMYM1YmZGAAAAMjZMmZWGzMwMMwYGLsADMDDNwCGjZGAYA" },
+    { context = "mplus", kind = "Основная", hero = 38, string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzYbmZmZWGMzsMjxMmBAAAAAAAAzMMzAjpGzMzAAAAgZMjxMzyYmBmZzAjZswCMwMM0ALYMzMDAM" },
+    { context = "delves", kind = "Основная", hero = 38, string = "CEcBAAAAAAAAAAAAAAAAAAAAAMMzYbmZmZWGMzsMjxMmBAAAAAAAAzMMzAjpGzMzAAAAgZMjxMzyYmBmZzAjZswCMwMM0ALYMzMDAM" },
 }, {
     all = { S = { 270161, 281215 }, A = { 270168, 250224, 270167, 270164, 250214, 250215, 249346, 270170, 270169 }, B = { 248583, 273794, 273796, 193757 }, C = { 250259, 251792, 249809, 245829 }, D = { 273649, 251786, 245855, 245846, 245750 } },
     mplus = { S = { 270161, 281215 }, A = { 270168, 250224, 270167, 270164, 250214, 250215, 249346, 270170, 270169 }, B = { 248583, 273794, 273796, 193757 }, C = { 250259, 251792, 249809, 245829 }, D = { 273649, 251786, 245855, 245846, 245750 } },
@@ -171,104 +171,104 @@ Set(1473, {
     all = { HEAD = 271501, NECK = 268251, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 244581, LEGS = 271500, FEET = 268233, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270168, MAINHAND = 271092, OFFHAND = 268197 },
     mplus = { HEAD = 271501, NECK = 251142, SHOULDER = 271499, BACK = 251132, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 244581, LEGS = 271500, FEET = 159388, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 250224, TRINKET2 = 250214, MAINHAND = 273778, OFFHAND = 271681 },
     raid = { HEAD = 271501, NECK = 268251, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 244581, LEGS = 271500, FEET = 268233, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270168, MAINHAND = 271092, OFFHAND = 268197 },
-})
+}, { main = "int", stats = { all = "m>c=h>v" } })
 
 -- devastation-evoker
 Set(1467, {
-    { context = "raid", kind = "Основная", hero = "Командир чешуи", string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwMDzwMgBjZaMzMNzM2mZmZmZmZmZGwMmZGzMbzMDMwYwGsMGN2GQmJAbYgZGMjHA" },
-    { context = "delves", kind = "Основная", hero = "Командир чешуи", string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwMDzwMgBjZaMzMNzM2mZmZmZmZmZGwMmZGzMbzMDMwYwGsMGN2GQmJAbYgZGMjHA" },
-    { context = "mplus", kind = "Основная", hero = "Командир чешуи", string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwgZGmBGYMTjZmpZmZ2mZmZmZmZmZGwMzMzYmZbmZgBGD2glxox2AyMBYDzgZGM8AA" },
+    { context = "raid", kind = "Основная", hero = 36, string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwMDzwMgBjZaMzMNzM2mZmZmZmZmZGwMmZGzMbzMDMwYwGsMGN2GQmJAbYgZGMjHA" },
+    { context = "delves", kind = "Основная", hero = 36, string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwMDzwMgBjZaMzMNzM2mZmZmZmZmZGwMmZGzMbzMDMwYwGsMGN2GQmJAbYgZGMjHA" },
+    { context = "mplus", kind = "Основная", hero = 36, string = "CsbBPJc41CfcseY0baneJ1IHrBAAAAAAAAAAAjZwgZGmBGYMTjZmpZmZ2mZmZmZmZmZGwMzMzYmZbmZgBGD2glxox2AyMBYDzgZGM8AA" },
 }, {
     all = { S = { 281215, 270168, 270164, 270167 }, A = { 250215, 250224, 273796 }, B = { 270169, 273794 } },
 }, {
     all = { HEAD = 271501, NECK = 268265, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 268254, LEGS = 271500, FEET = 268233, FINGER1 = 281029, FINGER2 = 268252, TRINKET1 = 270164, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271501, NECK = 273781, SHOULDER = 271499, BACK = 251132, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 251155, LEGS = 271500, FEET = 159388, FINGER1 = 158366, FINGER2 = 273792, TRINKET1 = 250215, TRINKET2 = 250214, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271501, NECK = 268265, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 244584, HANDS = 271502, WAIST = 268254, LEGS = 271500, FEET = 268233, FINGER1 = 281029, FINGER2 = 268252, TRINKET1 = 270164, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "c>h=m>v" } })
 
 -- preservation-evoker
 Set(1468, {
-    { context = "raid", kind = "Основная", hero = "Формирователь пламени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMDmZMYGzmhZmZbAAAMjZMYGzIzMDAAAwMzMZmZmxsNzMAYGzALgFwMMB2MsZYAMzMGA" },
-    { context = "mplus", kind = "Основная", hero = "Формирователь пламени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZ2WmZGDjxsZGw2wAAAzYGzMjhZiZmBAAAMzMTGzMjxMzAAjZgFwCYGmAbM2MMAmZGD" },
-    { context = "delves", kind = "Основная", hero = "Формирователь пламени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZ2WmZGDjxsZGw2wAAAzYGzMjhZiZmBAAAMzMTGzMjxMzAAjZgFwCYGmAbM2MMAmZGD" },
-    { context = "raid", kind = "Основная", hero = "Хранитель времени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZwMjBzY2MMzMbYAAgZMjBzYGZmZAAAAmZmJzYmxsNzMAYgxM2YBGYGGawYBGzMAjB" },
-    { context = "mplus", kind = "Основная", hero = "Хранитель времени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMz2yAzYmxsZGjx2wAAAzYGzghZyMzMAAAw2MzMNjZmZGjZAAYMjFWgBmhhGGWgxMDAD" },
-    { context = "delves", kind = "Основная", hero = "Хранитель времени", string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMz2yAzYmxsZGjx2wAAAzYGzghZyMzMAAAw2MzMNjZmZGjZAAYMjFWgBmhhGGWgxMDAD" },
+    { context = "raid", kind = "Основная", hero = 37, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMDmZMYGzmhZmZbAAAMjZMYGzIzMDAAAwMzMZmZmxsNzMAYGzALgFwMMB2MsZYAMzMGA" },
+    { context = "mplus", kind = "Основная", hero = 37, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZ2WmZGDjxsZGw2wAAAzYGzMjhZiZmBAAAMzMTGzMjxMzAAjZgFwCYGmAbM2MMAmZGD" },
+    { context = "delves", kind = "Основная", hero = 37, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZ2WmZGDjxsZGw2wAAAzYGzMjhZiZmBAAAMzMTGzMjxMzAAjZgFwCYGmAbM2MMAmZGD" },
+    { context = "raid", kind = "Основная", hero = 38, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAmZmZwMjBzY2MMzMbYAAgZMjBzYGZmZAAAAmZmJzYmxsNzMAYgxM2YBGYGGawYBGzMAjB" },
+    { context = "mplus", kind = "Основная", hero = 38, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMz2yAzYmxsZGjx2wAAAzYGzghZyMzMAAAw2MzMNjZmZGjZAAYMjFWgBmhhGGWgxMDAD" },
+    { context = "delves", kind = "Основная", hero = 38, string = "CwbBAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMz2yAzYmxsZGjx2wAAAzYGzghZyMzMAAAw2MzMNjZmZGjZAAYMjFWgBmhhGGWgxMDAD" },
 }, {
     all = { S = { 270162, 270164 }, A = { 270167, 250214, 248583, 193757, 250215, 270169 }, B = { 249343, 249811, 251792, 274493, 273796 }, C = { 250248, 250255, 268292, 264507 }, D = { 250254, 270171, 264701 } },
 }, {
     all = { HEAD = 271501, NECK = 268265, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 268217, HANDS = 271502, WAIST = 268254, LEGS = 271500, FEET = 268233, FINGER1 = 281029, FINGER2 = 268249, TRINKET1 = 270162, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 251191 },
     mplus = { HEAD = 271501, NECK = 251142, SHOULDER = 271499, BACK = 251190, CHEST = 271504, WRIST = 273775, HANDS = 271502, WAIST = 251155, LEGS = 271500, FEET = 159388, FINGER1 = 251136, FINGER2 = 252258, TRINKET1 = 250214, TRINKET2 = 250215, MAINHAND = 160216, OFFHAND = 251191 },
     raid = { HEAD = 271501, NECK = 268265, SHOULDER = 271499, BACK = 268253, CHEST = 271504, WRIST = 268217, HANDS = 271502, WAIST = 268254, LEGS = 271500, FEET = 268233, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270162, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 268197 },
-})
+}, { main = "int", stats = { all = "m>c>h>v" } })
 
 -- beast-mastery-hunter
 Set(253, {
-    { context = "raid", kind = "Одна цель", hero = "Вожак стаи", string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwwMsBAgZYMzyMDzYmhhZGjZGzMjZMziZmxMmBjpZAAAAAzAAAwYmZAmZjxGMLgtBgB" },
-    { context = "raid", kind = "Несколько целей", hero = "Вожак стаи", string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGmZmlZGzMzMjZGMzYmhZGzYmFzMjZMDGTzAAAAAAAAgxMzAMzGZDmFw2AwA" },
-    { context = "mplus", kind = "Основная", hero = "Вожак стаи", string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGzMzs8AzYmZmZMzgZGzMMzYmZGbzMjZMDLjpZAAAAAAAAgHYMGwMbEwsA2GAA" },
-    { context = "delves", kind = "Основная", hero = "Вожак стаи", string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGzMzs8AzYmZmZMzgZGzMMzYmZGMGzYmhx0AAAAAAAAAzMGDYmNCWmZBsNAA" },
+    { context = "raid", kind = "Одна цель", hero = 43, string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwwMsBAgZYMzyMDzYmhhZGjZGzMjZMziZmxMmBjpZAAAAAzAAAwYmZAmZjxGMLgtBgB" },
+    { context = "raid", kind = "Несколько целей", hero = 43, string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGmZmlZGzMzMjZGMzYmhZGzYmFzMjZMDGTzAAAAAAAAgxMzAMzGZDmFw2AwA" },
+    { context = "mplus", kind = "Основная", hero = 43, string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGzMzs8AzYmZmZMzgZGzMMzYmZGbzMjZMDLjpZAAAAAAAAgHYMGwMbEwsA2GAA" },
+    { context = "delves", kind = "Основная", hero = 43, string = "C0PAAAAAAAAAAAAAAAAAAAAAAAMmxwCsAzwQDbAAYGzMzs8AzYmZmZMzgZGzMMzYmZGMGzYmhx0AAAAAAAAAzMGDYmNCWmZBsNAA" },
 }, {
     all = { S = { 270175, 281215, 159617 }, A = { 270165, 270173, 250215, 273796, 270164, 250225 }, B = { 273797, 250214, 250228, 270166, 246304, 241340 }, C = { 158374, 250259, 193757, 270168 } },
 }, {
     all = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 159388, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270175, MAINHAND = 268207 },
     mplus = { HEAD = 271492, NECK = 251234, SHOULDER = 271490, BACK = 251132, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 159388, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 159617, TRINKET2 = 250214, MAINHAND = 271680 },
     raid = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 268258, FINGER1 = 281029, FINGER2 = 268252, TRINKET1 = 281215, TRINKET2 = 270175, MAINHAND = 268207 },
-})
+}, { main = "agi", stats = { all = "m>h>c>v", mplus = "m>c>v>h" } })
 
 -- marksmanship-hunter
 Set(254, {
-    { context = "raid", kind = "Одна цель", hero = "Часовой", string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGzYZAjZwGAAAAAAAAYGzYmFzYmZMDGTzYwYbZmZmZmZmZWYmlBzAAAGzMjBwM22gBYjZ2mxAA" },
-    { context = "raid", kind = "Несколько целей", hero = "Часовой", string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBz222MzMzMzMzswMLDzAAAMmZGAMjtNYA2YmtZMA" },
-    { context = "mplus", kind = "Основная", hero = "Часовой", string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMzMjtZMzMmhlx0MGMLbbzMzMzMzMzCzsMMDAAgHYMGAmxGYA2YmtZMA" },
-    { context = "delves", kind = "Основная", hero = "Часовой", string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGzYZAjZwGAAAAAAAAYGzMzgxMzYmhx0wgZZbbmZmZmZmZWwsNMDAAwMjxAwM2wyMAbMz2MG" },
+    { context = "raid", kind = "Одна цель", hero = 42, string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGzYZAjZwGAAAAAAAAYGzYmFzYmZMDGTzYwYbZmZmZmZmZWYmlBzAAAGzMjBwM22gBYjZ2mxAA" },
+    { context = "raid", kind = "Несколько целей", hero = 42, string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMjZWMjZmxMYMNjBz222MzMzMzMzswMLDzAAAMmZGAMjtNYA2YmtZMA" },
+    { context = "mplus", kind = "Основная", hero = 42, string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGNWGQmBbAAAAAAAAgZMzMjtZMzMmhlx0MGMLbbzMzMzMzMzCzsMMDAAgHYMGAmxGYA2YmtZMA" },
+    { context = "delves", kind = "Основная", hero = 42, string = "C4PAAAAAAAAAAAAAAAAAAAAAAwCMwMGzYZAjZwGAAAAAAAAYGzMzgxMzYmhx0wgZZbbmZmZmZmZWwsNMDAAwMjxAwM2wyMAbMz2MG" },
 }, {
     all = { S = { 270175, 270168 }, A = { 281215, 270173 }, B = { 159617, 270165, 273796, 270164 }, C = { 250225, 270166, 250214, 250228, 158374, 193757, 246304, 250259 }, D = { 250215, 273797, 241340 } },
 }, {
     all = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 268258, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270168, MAINHAND = 268207 },
     mplus = { HEAD = 271492, NECK = 251234, SHOULDER = 271490, BACK = 251132, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 159388, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 159617, TRINKET2 = 250228, MAINHAND = 271680 },
     raid = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 268258, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270168, MAINHAND = 268207 },
-})
+}, { main = "agi", stats = { all = "c>m>v>h" } })
 
 -- survival-hunter
 Set(255, {
-    { context = "raid", kind = "Одна цель", hero = "Часовой", string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxoxyAYmgtZMzMGzyAAAAAAwMmxMLmxYGzgx0MAAAADAmZ2WmZmFMzMjZmBAzYZDGDjNDAA" },
-    { context = "raid", kind = "Несколько целей", hero = "Часовой", string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxoxyAYmgNjZmxwyAAAAAAwMmxMLmxYGzgx0MAAAADAmZWWmZegFmZmZMzMAYGLbwYMzsZAAA" },
-    { context = "mplus", kind = "Основная", hero = "Часовой", string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxYGLDgZGYbmZmZMmt5BAAAAAAMjZmZsNjxMmhlx0MAAAADAMzyyMjFMzMegxYAYGbgxYmZzAAA" },
-    { context = "delves", kind = "Основная", hero = "Часовой", string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxYGLDgZGYbmZmZMmt5BAAAAAAMjZmZwYMjZGGTDAAAAAwMLLzMWwMzMzYMAMjNsMjxMzmBAAA" },
+    { context = "raid", kind = "Одна цель", hero = 42, string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxoxyAYmgtZMzMGzyAAAAAAwMmxMLmxYGzgx0MAAAADAmZ2WmZmFMzMjZmBAzYZDGDjNDAA" },
+    { context = "raid", kind = "Несколько целей", hero = 42, string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxoxyAYmgNjZmxwyAAAAAAwMmxMLmxYGzgx0MAAAADAmZWWmZegFmZmZMzMAYGLbwYMzsZAAA" },
+    { context = "mplus", kind = "Основная", hero = 42, string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxYGLDgZGYbmZmZMmt5BAAAAAAMjZmZsNjxMmhlx0MAAAADAMzyyMjFMzMegxYAYGbgxYmZzAAA" },
+    { context = "delves", kind = "Основная", hero = 42, string = "C8PAAAAAAAAAAAAAAAAAAAAAAMWgBmxYGLDgZGYbmZmZMmt5BAAAAAAMjZmZwYMjZGGTDAAAAAwMLLzMWwMzMzYMAMjNsMjxMzmBAAA" },
 }, {
     all = { S = { 270175, 270173 }, A = { 250215, 273797 }, B = { 159617, 273796, 281215, 250225, 270165 }, C = { 270164 }, D = { 250214, 250228, 246304, 193757, 250259, 270166, 241340, 270168, 158374 } },
 }, {
     all = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 268233, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
     mplus = { HEAD = 271492, NECK = 251142, SHOULDER = 271490, BACK = 251190, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 159388, FINGER1 = 252258, FINGER2 = 251136, TRINKET1 = 250214, TRINKET2 = 250215, MAINHAND = 275070, OFFHAND = 275070 },
     raid = { HEAD = 271492, NECK = 268265, SHOULDER = 271490, BACK = 268253, CHEST = 271495, WRIST = 244584, HANDS = 271493, WAIST = 244581, LEGS = 271491, FEET = 268233, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268213 },
-})
+}, { main = "agi", stats = { all = "m>c>h>v" } })
 
 -- arcane-mage
 Set(62, {
-    { context = "raid", kind = "Основная", hero = "Солнечная ярость", string = "C4DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzswMDamZGAAAGAwMz0sssMDAgNAAAzMDbWmxMLzYMzMzMsxMmZmBAYAAAGgZGwMAYYmZA" },
-    { context = "mplus", kind = "Основная", hero = "Солнечная ярость", string = "C4DAAAAAAAAAAAAAAAAAAAAAAMzwYZmZmFMzQzMzAAAwAAmZmmlllZAAsBAwGMzMsZZGzsMjxMzMzwGzYGzAAMAAADwMDMzAghZmB" },
-    { context = "delves", kind = "Основная", hero = "Солнечная ярость", string = "C4DAAAAAAAAAAAAAAAAAAAAAAMzwYZGzsYzMDNzYGAAADAYmZaWWWmBAwGAAbwMzwmlZMzyMGzMzMDbMjZMDAwAAAMAzMwMDAGmZG" },
+    { context = "raid", kind = "Основная", hero = 39, string = "C4DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzswMDamZGAAAGAwMz0sssMDAgNAAAzMDbWmxMLzYMzMzMsxMmZmBAYAAAGgZGwMAYYmZA" },
+    { context = "mplus", kind = "Основная", hero = 39, string = "C4DAAAAAAAAAAAAAAAAAAAAAAMzwYZmZmFMzQzMzAAAwAAmZmmlllZAAsBAwGMzMsZZGzsMjxMzMzwGzYGzAAMAAADwMDMzAghZmB" },
+    { context = "delves", kind = "Основная", hero = 39, string = "C4DAAAAAAAAAAAAAAAAAAAAAAMzwYZGzsYzMDNzYGAAADAYmZaWWWmBAwGAAbwMzwmlZMzyMGzMzMDbMjZMDAwAAAMAzMwMDAGmZG" },
 }, {
     all = { S = { 250215, 281215, 270164 }, A = { 270170, 273796, 250214, 270167 }, B = { 270169, 250259, 250224 }, C = { 270161, 273649, 273794 }, D = { 158368, 193757, 270168 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 268257, LEGS = 271563, FEET = 268255, FINGER1 = 268266, FINGER2 = 251148, TRINKET1 = 250215, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271564, NECK = 251142, SHOULDER = 271562, BACK = 251190, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 239649, LEGS = 271563, FEET = 251137, FINGER1 = 252258, FINGER2 = 251148, TRINKET1 = 250215, TRINKET2 = 250214, MAINHAND = 273778, OFFHAND = 159667 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 268257, LEGS = 271563, FEET = 268255, FINGER1 = 268266, FINGER2 = 268252, TRINKET1 = 270170, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "h>c>m>v" } })
 
 -- fire-mage
 Set(63, {
-    { context = "raid", kind = "Основная", hero = "Солнечная ярость", string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzswMDZmZGAAAGAwMz0sstMDAwmZmx2MzMzYDAAAAAbmZMzAAgZMmZmZMzsMAMzAMGwMMGA" },
-    { context = "mplus", kind = "Основная", hero = "Солнечная ярость", string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzsgZGZmZGAAAAAmZmmltlZAA2MzM2mZmZGbAAAAAYzMjZGAAMjxMzMjZmlBgZGMjxAmhxA" },
-    { context = "delves", kind = "Основная", hero = "Солнечная ярость", string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzsgZGZmZGAAAAAmZmmltlZAA2MzM2mZmZGbAAAAAYzMjZGAAMjxMzMjZmlBgZGMjxAmhxA" },
+    { context = "raid", kind = "Основная", hero = 39, string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzswMDZmZGAAAGAwMz0sstMDAwmZmx2MzMzYDAAAAAbmZMzAAgZMmZmZMzsMAMzAMGwMMGA" },
+    { context = "mplus", kind = "Основная", hero = 39, string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzsgZGZmZGAAAAAmZmmltlZAA2MzM2mZmZGbAAAAAYzMjZGAAMjxMzMjZmlBgZGMjxAmhxA" },
+    { context = "delves", kind = "Основная", hero = 39, string = "C8DAAAAAAAAAAAAAAAAAAAAAAYGGLzMzsgZGZmZGAAAAAmZmmltlZAA2MzM2mZmZGbAAAAAYzMjZGAAMjxMzMjZmlBgZGMjxAmhxA" },
 }, {
     all = { S = { 273796, 270164 }, A = { 281215, 270170, 250214, 270167 }, B = { 270169, 250259, 250224 }, C = { 270161, 273649, 273794 }, D = { 250215, 158368, 193757, 270168 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 268257, LEGS = 271563, FEET = 268255, FINGER1 = 268266, FINGER2 = 159459, TRINKET1 = 273796, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271564, NECK = 251142, SHOULDER = 271562, BACK = 251190, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 239649, LEGS = 271563, FEET = 251137, FINGER1 = 252258, FINGER2 = 159459, TRINKET1 = 273796, TRINKET2 = 250214, MAINHAND = 273778, OFFHAND = 159667 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 239648, HANDS = 271565, WAIST = 268257, LEGS = 271563, FEET = 268255, FINGER1 = 268266, FINGER2 = 268252, TRINKET1 = 270170, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "h>m>v>c" } })
 
 -- frost-mage
 Set(64, {
@@ -282,289 +282,289 @@ Set(64, {
     all = { HEAD = 271564, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 251154, HANDS = 271565, WAIST = 239649, LEGS = 159234, FEET = 268255, FINGER1 = 158366, FINGER2 = 268249, TRINKET1 = 270164, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271564, NECK = 251234, SHOULDER = 271562, BACK = 251190, CHEST = 271567, WRIST = 251154, HANDS = 271565, WAIST = 239649, LEGS = 193750, FEET = 251137, FINGER1 = 252258, FINGER2 = 158366, TRINKET1 = 273794, TRINKET2 = 250215, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271564, NECK = 268265, SHOULDER = 271562, BACK = 268253, CHEST = 271567, WRIST = 268228, HANDS = 271565, WAIST = 239649, LEGS = 268236, FEET = 268255, FINGER1 = 268252, FINGER2 = 268249, TRINKET1 = 270164, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "m=c>h>v" } })
 
 -- brewmaster-monk
 Set(268, {
-    { context = "raid", kind = "Защитная", hero = "Мастер гармонии", string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAgZbzYGPwYWM2mxMDAAAAAAALLYEmBmhxmZMmZmZMzywMmZZYZzy2sNMLAAwysMtMbzsMAAAAzwGYmBMNGAAwA" },
-    { context = "mplus", kind = "Основная", hero = "Шадо-Пан", string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAwMLbGDzwyM2MmZMAAAAAAALLgYmBmhBzgZmZGzsNMjZWGW2stNbzYWAAgNAAAwsNLNzMzGDbAMzw0YADAYA" },
-    { context = "delves", kind = "Основная", hero = "Мастер гармонии", string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAgZZzYGzwyM2MmZMAAAAAAALLgYmBmhBzgZmZGzsNMjZWGW2ssNbzYWAAglZZaZ2mZZAAAAMsBmZATjBMAgB" },
+    { context = "raid", kind = "Защитная", hero = 66, string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAgZbzYGPwYWM2mxMDAAAAAAALLYEmBmhxmZMmZmZMzywMmZZYZzy2sNMLAAwysMtMbzsMAAAAzwGYmBMNGAAwA" },
+    { context = "mplus", kind = "Основная", hero = 65, string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAwMLbGDzwyM2MmZMAAAAAAALLgYmBmhBzgZmZGzsNMjZWGW2stNbzYWAAgNAAAwsNLNzMzGDbAMzw0YADAYA" },
+    { context = "delves", kind = "Основная", hero = 66, string = "CwQAAAAAAAAAAAAAAAAAAAAAAAAAAgZZzYGzwyM2MmZMAAAAAAALLgYmBmhBzgZmZGzsNMjZWGW2ssNbzYWAAglZZaZ2mZZAAAAMsBmZATjBMAgB" },
 }, {
     all = { S = { 270175, 270168, 281215, 250245, 270173, 268209 }, A = { 159617, 158374, 250215, 270164, 250228, 270166, 250259, 250214, 248583, 270165, 270160, 265657, 280617 }, B = { 273796, 251785, 159618, 274493, 250225, 193757, 273797, 250243, 251792, 250244, 246307, 245873, 241340 }, C = { 274498, 251790, 251783, 246306, 274499, 274497, 270174 }, D = { 274496, 246304, 264694, 246305 } },
 }, {
     all = { HEAD = 271519, NECK = 268265, SHOULDER = 271517, BACK = 268253, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 268256, LEGS = 271518, FEET = 272240, FINGER1 = 251148, FINGER2 = 251513, TRINKET1 = 270175, TRINKET2 = 281215, MAINHAND = 268215 },
     mplus = { HEAD = 271519, NECK = 251234, SHOULDER = 271517, BACK = 251132, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 251189, LEGS = 271518, FEET = 159304, FINGER1 = 251148, FINGER2 = 251513, TRINKET1 = 250245, TRINKET2 = 158374, MAINHAND = 251192 },
     raid = { HEAD = 271519, NECK = 268265, SHOULDER = 271517, BACK = 268253, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 268256, LEGS = 271518, FEET = 268261, FINGER1 = 268249, FINGER2 = 251513, TRINKET1 = 270175, TRINKET2 = 281215, MAINHAND = 268215 },
-})
+}, { main = "agi", stats = { all = "c=v=m>h" }, damage = { all = "c=m>v>h" } })
 
 -- mistweaver-monk
 Set(270, {
-    { context = "raid", kind = "Основная", hero = "Проводник Небожителей", string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghx2YZYzixMzyyM2wYGmZZbbmxCzoZMDYwAsMzMzwsBDWmJAAAAAAYxyMLzyMDAAMgBYGwYYsMZMDA" },
-    { context = "mplus", kind = "Основная", hero = "Проводник Небожителей", string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghxyMLjZx2MmZsZstsNjZ2Mz22yMjFmRzYGwgBDmZmZY2GmhZ5BmAAAAAAgFLzsMLzMAAwAAMDYMwiMmBA" },
-    { context = "delves", kind = "Основная", hero = "Проводник Небожителей", string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghxyMLjZx2MzMz2G2sNjZ2Mz22yMjFmZaGzYBDGglZmZGmNYwyMBAAAAAALWmZZWmZAAAYAYGwAsMZMDA" },
+    { context = "raid", kind = "Основная", hero = 64, string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghx2YZYzixMzyyM2wYGmZZbbmxCzoZMDYwAsMzMzwsBDWmJAAAAAAYxyMLzyMDAAMgBYGwYYsMZMDA" },
+    { context = "mplus", kind = "Основная", hero = 64, string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghxyMLjZx2MmZsZstsNjZ2Mz22yMjFmRzYGwgBDmZmZY2GmhZ5BmAAAAAAgFLzsMLzMAAwAAMDYMwiMmBA" },
+    { context = "delves", kind = "Основная", hero = 64, string = "C4QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAghxyMLjZx2MzMz2G2sNjZ2Mz22yMjFmZaGzYBDGglZmZGmNYwyMBAAAAAALWmZZWmZAAAYAYGwAsMZMDA" },
 }, {
     all = { S = { 270162 }, A = { 270167, 281215, 280835, 270164, 270169 }, B = { 250215, 273649, 250248, 193757 }, C = { 250214, 248583, 251792 } },
 }, {
     all = { HEAD = 271875, NECK = 268265, SHOULDER = 271517, BACK = 239656, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 159301, LEGS = 271518, FEET = 268247, FINGER1 = 159459, FINGER2 = 268266, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 268211, OFFHAND = 273779 },
     mplus = { HEAD = 273791, NECK = 251173, SHOULDER = 271517, BACK = 239656, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 159301, LEGS = 271518, FEET = 251153, FINGER1 = 159459, FINGER2 = 273792, TRINKET1 = 273649, TRINKET2 = 250215, MAINHAND = 251156 },
     raid = { HEAD = 271875, NECK = 268265, SHOULDER = 271517, BACK = 239656, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 268256, LEGS = 271518, FEET = 268247, FINGER1 = 268252, FINGER2 = 268266, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 268211, OFFHAND = 268263 },
-})
+}, { main = "int", stats = { all = "h>m>c>v", raid = "h>c>v>m" } })
 
 -- windwalker-monk
 Set(269, {
-    { context = "raid", kind = "Основная", hero = "Шадо-Пан", string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYM2GmhlZGbzAAAAAAAAAAAAsMMCzwwAmZGmZmZY2GmhZZmAAWMz2MjZmZmBAwGAMLzSzMzsAgBmZAYsMAGwFA" },
-    { context = "mplus", kind = "Основная", hero = "Проводник Небожителей", string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmZ2mBAAAAAAAAAAAYZYEmhhBMjhZmZGmNMDzyMBAswsxMmZmZAAsYmlZZMBAAmZGAzAMWGDYmZ2M" },
-    { context = "delves", kind = "Основная", hero = "Проводник Небожителей", string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmZ2mBAAAAAAAAAAAYZYEmhhBMjhZmZGmNMDzyMBAswsxMmZmZAAsYmlZZMBAAmZGAzAMWGDYmZ2M" },
+    { context = "raid", kind = "Основная", hero = 65, string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYM2GmhlZGbzAAAAAAAAAAAAsMMCzwwAmZGmZmZY2GmhZZmAAWMz2MjZmZmBAwGAMLzSzMzsAgBmZAYsMAGwFA" },
+    { context = "mplus", kind = "Основная", hero = 64, string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmZ2mBAAAAAAAAAAAYZYEmhhBMjhZmZGmNMDzyMBAswsxMmZmZAAsYmlZZMBAAmZGAzAMWGDYmZ2M" },
+    { context = "delves", kind = "Основная", hero = 64, string = "C0QAAAAAAAAAAAAAAAAAAAAAAMzYMgxYZmZ2mBAAAAAAAAAAAYZYEmhhBMjhZmZGmNMDzyMBAswsxMmZmZAAsYmlZZMBAAmZGAzAMWGDYmZ2M" },
 }, {
     all = { S = { 270175, 270173 }, A = { 250215, 273796, 250225, 270164, 270165, 281215 }, B = { 250259, 270168, 159617 }, D = { 250214, 241340, 273797, 270166 } },
 }, {
     all = { HEAD = 271519, NECK = 268265, SHOULDER = 271517, BACK = 268253, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 268256, LEGS = 271518, FEET = 244569, FINGER1 = 158366, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
     mplus = { HEAD = 271519, NECK = 251142, SHOULDER = 271517, BACK = 239656, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 159301, LEGS = 271518, FEET = 251153, FINGER1 = 158366, FINGER2 = 252258, TRINKET1 = 273796, TRINKET2 = 250214, MAINHAND = 273783 },
     raid = { HEAD = 271519, NECK = 268265, SHOULDER = 271517, BACK = 268253, CHEST = 271522, WRIST = 244576, HANDS = 271520, WAIST = 268256, LEGS = 271518, FEET = 244569, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268215 },
-})
+}, { main = "agi", stats = { all = "h=c=m>v" } })
 
 -- holy-paladin
 Set(65, {
-    { context = "raid", kind = "Основная", hero = "Вестник солнца", string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAw2MzMjZMzYxYmZYZwMLmpJGzYmZYMbZAYADbgNWmxMLz2Mzs1AAAAsAAbGGzYGmBAwMDzghB" },
-    { context = "mplus", kind = "Основная", hero = "Вестник солнца", string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAgZBAmBAA2GzMzMjZmZBmZYZsZmFjmYWmxMzwY2yAwAwGYjlZmZWmtZmZrBAAAYBMD2AGGMDAgZGmxYYA" },
-    { context = "delves", kind = "Основная", hero = "Вестник солнца", string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAgZBAmBAA2GzMzMjZmZBmZYZsZmFjmYWmxMzwY2yAwAwGYjlZmZWmtZmZrBAAAYBMD2AGGMDAgZGmxYYA" },
-    { context = "mplus", kind = "Основная", hero = "Кузнец Света", string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAwyAmZWmZmlZMjhFzmZWMTTMmxMzMGzWGAGA2AbsYmBAAAmZWWWsMzwGbjZwGwMGAgZGAmxY0A" },
-    { context = "delves", kind = "Основная", hero = "Кузнец Света", string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAwyAmZWmZmlZMjhFzmZWMTTMmxMzMGzWGAGA2AbsYmBAAAmZWWWsMzwGbjZwGwMGAgZGAmxY0A" },
+    { context = "raid", kind = "Основная", hero = 50, string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAw2MzMjZMzYxYmZYZwMLmpJGzYmZYMbZAYADbgNWmxMLz2Mzs1AAAAsAAbGGzYGmBAwMDzghB" },
+    { context = "mplus", kind = "Основная", hero = 50, string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAgZBAmBAA2GzMzMjZmZBmZYZsZmFjmYWmxMzwY2yAwAwGYjlZmZWmtZmZrBAAAYBMD2AGGMDAgZGmxYYA" },
+    { context = "delves", kind = "Основная", hero = 50, string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAgZBAmBAA2GzMzMjZmZBmZYZsZmFjmYWmxMzwY2yAwAwGYjlZmZWmtZmZrBAAAYBMD2AGGMDAgZGmxYYA" },
+    { context = "mplus", kind = "Основная", hero = 49, string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAwyAmZWmZmlZMjhFzmZWMTTMmxMzMGzWGAGA2AbsYmBAAAmZWWWsMzwGbjZwGwMGAgZGAmxY0A" },
+    { context = "delves", kind = "Основная", hero = 49, string = "CEEAAAAAAAAAAAAAAAAAAAAAAAAAALAwMAAwyAmZWmZmlZMjhFzmZWMTTMmxMzMGzWGAGA2AbsYmBAAAmZWWWsMzwGbjZwGwMGAgZGAmxY0A" },
 }, {
     all = { S = { 270162, 281215 }, A = { 270164, 270167, 250214, 248583, 193757, 270169 }, B = { 274493, 251792, 273796, 249343 }, C = { 250254, 250248, 250255 }, D = { 270171, 264507, 264701 } },
 }, {
     all = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 268239, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 159412, FINGER1 = 281029, FINGER2 = 268249, TRINKET1 = 270162, TRINKET2 = 270164, MAINHAND = 268211, OFFHAND = 268262 },
     mplus = { HEAD = 271465, NECK = 251142, SHOULDER = 271463, BACK = 251190, CHEST = 271468, WRIST = 251133, HANDS = 271466, WAIST = 159418, LEGS = 271464, FEET = 159412, FINGER1 = 158366, FINGER2 = 252258, TRINKET1 = 250214, TRINKET2 = 250215, MAINHAND = 160216, OFFHAND = 251150 },
     raid = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 268239, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 268260, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270162, TRINKET2 = 270164, MAINHAND = 268211, OFFHAND = 268262 },
-})
+}, { main = "int", stats = { all = "m>h>c>v" }, hero = { [49] = { raid = "m>c>h>v", delves = "m>c>h>v" } } })
 
 -- protection-paladin
 Set(66, {
-    { context = "raid", kind = "Одна цель", hero = "Кузнец Света", string = "CIEAAAAAAAAAAAAAAAAAAAAAAsNDzyYGzMzMz2yYMLzilZMAADAAAAAAaamhZMzwY2aDADMgZw2AAAAgZmltlWmZsYZDDAGzwYAwMDAmZAjF" },
-    { context = "mplus", kind = "Еженедельные ключи", hero = "Кузнец Света", string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZsMLjZMzMzMLbjxsMmlZMAADAAAAAAaamhZMzwY2aDADMgZw2AAAAgZmltlWmZsYZBDAGzwYAwMDAmZAjF" },
-    { context = "mplus", kind = "Высокие ключи", hero = "Кузнец Света", string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZsNLjZMzMzMLLjxYWmlZMAAAAAAAAQTzMMjZGGzWbAYgBMD2GAAYmptZmlZAA2ssgBAjZYMAALzAmZGwYB" },
-    { context = "delves", kind = "Основная", hero = "Храмовник", string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZYWGzYmZmZW2GjZZWmlZMAAAAAAAAQTzMMjZGGzWbAYgBMD2GAAYmptZmlZAA2ssgBAjZYMAALzAmZGwYB" },
+    { context = "raid", kind = "Одна цель", hero = 49, string = "CIEAAAAAAAAAAAAAAAAAAAAAAsNDzyYGzMzMz2yYMLzilZMAADAAAAAAaamhZMzwY2aDADMgZw2AAAAgZmltlWmZsYZDDAGzwYAwMDAmZAjF" },
+    { context = "mplus", kind = "Еженедельные ключи", hero = 49, string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZsMLjZMzMzMLbjxsMmlZMAADAAAAAAaamhZMzwY2aDADMgZw2AAAAgZmltlWmZsYZBDAGzwYAwMDAmZAjF" },
+    { context = "mplus", kind = "Высокие ключи", hero = 49, string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZsNLjZMzMzMLLjxYWmlZMAAAAAAAAQTzMMjZGGzWbAYgBMD2GAAYmptZmlZAA2ssgBAjZYMAALzAmZGwYB" },
+    { context = "delves", kind = "Основная", hero = 48, string = "CIEAAAAAAAAAAAAAAAAAAAAAAsZYWGzYmZmZW2GjZZWmlZMAAAAAAAAQTzMMjZGGzWbAYgBMD2GAAYmptZmlZAA2ssgBAjZYMAALzAmZGwYB" },
 }, {
     all = { S = { 270173, 270175 }, A = { 270168, 270164, 281215 }, B = { 270602, 273796, 158367, 250259 }, DEF = { 270160, 250245, 270174 } },
 }, {
     all = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 237828, FINGER1 = 273792, FINGER2 = 252258, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 268196 },
     mplus = { HEAD = 271465, NECK = 273781, SHOULDER = 271463, BACK = 251190, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 159418, LEGS = 271464, FEET = 237828, FINGER1 = 273792, FINGER2 = 159459, TRINKET1 = 250259, TRINKET2 = 250245, MAINHAND = 251218, OFFHAND = 251150 },
     raid = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 237828, FINGER1 = 268252, FINGER2 = 268249, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 268196 },
-})
+}, { main = "str", stats = { all = "h>v=m>c" }, damage = { all = "h>c>v=m" } })
 
 -- retribution-paladin
 Set(70, {
-    { context = "raid", kind = "Одна цель", hero = "Вестник солнца", string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAANbbzMzywMDAAAAAAzUGzwMjtxsNMz2MGjxwMWYbAYWmtZmZrBBAAsAYAwYGmBzYmZDYmZYMjBD" },
-    { context = "raid", kind = "Группы врагов", hero = "Вестник солнца", string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGzMzAAAAAAYmyYGmZsNmthZ2mxYMGmxCbAYWmtZmZrBBAAsAYAwYGGYGzMbAzMDjZMYA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Вестник солнца", string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGzMzAAAAAAYmyYGmZsNmthZ2mxYMGmxCbAYWmtZmZrBBAAsAYAwYGGYGzMbAzMDjZMYA" },
-    { context = "delves", kind = "Основная", hero = "Храмовник", string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGjZmBAAAAAYmyYGMjtZmthZ2mxYMzwM2YDAAgZm2mZ2mBAsBYAAzwAzYGbYZGMmxMGMA" },
+    { context = "raid", kind = "Одна цель", hero = 50, string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAANbbzMzywMDAAAAAAzUGzwMjtxsNMz2MGjxwMWYbAYWmtZmZrBBAAsAYAwYGmBzYmZDYmZYMjBD" },
+    { context = "raid", kind = "Группы врагов", hero = 50, string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGzMzAAAAAAYmyYGmZsNmthZ2mxYMGmxCbAYWmtZmZrBBAAsAYAwYGGYGzMbAzMDjZMYA" },
+    { context = "mplus", kind = "Группы врагов", hero = 50, string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGzMzAAAAAAYmyYGmZsNmthZ2mxYMGmxCbAYWmtZmZrBBAAsAYAwYGGYGzMbAzMDjZMYA" },
+    { context = "delves", kind = "Основная", hero = 48, string = "CYEAAAAAAAAAAAAAAAAAAAAAAAAAAAwoZbbmZWGjZmBAAAAAYmyYGMjtZmthZ2mxYMzwM2YDAAgZm2mZ2mBAsBYAAzwAzYGbYZGMmxMGMA" },
 }, {
     all = { S = { 270173, 268213, 270175 }, B = { 270164, 270165, 273796, 193762, 270168, 281215 }, C = { 250259, 250228, 270163, 158367, 250229, 273797, 250245 }, D = { 250238, 273795, 193757 } },
 }, {
     all = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 268245, FINGER1 = 281029, FINGER2 = 251513, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213 },
     mplus = { HEAD = 271465, NECK = 251234, SHOULDER = 271463, BACK = 251132, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 159418, LEGS = 271464, FEET = 273777, FINGER1 = 252258, FINGER2 = 251513, TRINKET1 = 193762, TRINKET2 = 273796, MAINHAND = 193755 },
     raid = { HEAD = 271465, NECK = 268265, SHOULDER = 271463, BACK = 268253, CHEST = 271468, WRIST = 237834, HANDS = 271466, WAIST = 268259, LEGS = 271464, FEET = 268245, FINGER1 = 281029, FINGER2 = 251513, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213 },
-})
+}, { main = "str", stats = { all = "m>h=c>v" } })
 
 -- discipline-priest
 Set(256, {
-    { context = "raid", kind = "Основная", hero = "Ткач Бездны", string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMmxyYmBzgZbmtZmZmZmBAAAAAAAAAgZYZGMzMDzYmBMNTzMYmBAAY2mtFwYzAAwYMzYwMYmBjgB" },
-    { context = "mplus", kind = "Основная", hero = "Оракул", string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMDWmZMmBmZbmtZmZmxMDAAAAAAAAAgZYZGMzMzwYmBbmmJGgZWwQYMLDwYwCAAMmZmxgZAmZGBzA" },
-    { context = "delves", kind = "Основная", hero = "Оракул", string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMDWmZMmBmZbmtZmZmxMDAAAAAAAAAgZYZGMzMzwYmBbmmJGgZWwQYMLDwYwCAAMmZmxgZAmZGBzA" },
+    { context = "raid", kind = "Основная", hero = 18, string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMmxyYmBzgZbmtZmZmZmBAAAAAAAAAgZYZGMzMDzYmBMNTzMYmBAAY2mtFwYzAAwYMzYwMYmBjgB" },
+    { context = "mplus", kind = "Основная", hero = 20, string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMDWmZMmBmZbmtZmZmxMDAAAAAAAAAgZYZGMzMzwYmBbmmJGgZWwQYMLDwYwCAAMmZmxgZAmZGBzA" },
+    { context = "delves", kind = "Основная", hero = 20, string = "CAQAAAAAAAAAAAAAAAAAAAAAAADsMDWmZMmBmZbmtZmZmxMDAAAAAAAAAgZYZGMzMzwYmBbmmJGgZWwQYMLDwYwCAAMmZmxgZAmZGBzA" },
 }, {
     all = { S = { 270167, 270162, 280835, 270164, 270169, 281215 }, A = { 251792, 248583, 193757, 250214 }, B = { 270603, 273649, 249343, 249341, 273796, 250256, 250215 }, C = { 250248, 268292, 250255, 250254, 193718 }, D = { 250224, 270161, 270170, 273794, 250259, 158368, 270171 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271553, BACK = 268253, CHEST = 271558, WRIST = 239648, HANDS = 271556, WAIST = 239649, LEGS = 271554, FEET = 268255, FINGER1 = 268266, FINGER2 = 252258, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 271092, OFFHAND = 159667 },
     mplus = { HEAD = 251232, NECK = 251173, SHOULDER = 271553, BACK = 251190, CHEST = 271558, WRIST = 251127, HANDS = 271556, WAIST = 193691, LEGS = 271554, FEET = 251219, FINGER1 = 273792, FINGER2 = 252258, TRINKET1 = 250214, TRINKET2 = 250215, MAINHAND = 159636 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271553, BACK = 268253, CHEST = 271558, WRIST = 268228, HANDS = 271556, WAIST = 268257, LEGS = 271554, FEET = 268255, FINGER1 = 268266, FINGER2 = 268252, TRINKET1 = 270167, TRINKET2 = 270162, MAINHAND = 271092, OFFHAND = 268197 },
-})
+}, { main = "int", stats = { all = "h>m>c>v", raid = "h:r1800>m>c>v" }, hero = { [18] = { all = "h:r1800>m>c>v" }, [20] = { all = "h>m>c>v" } } })
 
 -- holy-priest
 Set(257, {
-    { context = "raid", kind = "Простая", hero = "Оракул", string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAYBmZWGzMmZMMDzsMzYGAAAAzYWmBzMzwMMjBMTBwMLYIMmtBYMwiZmZBgZMzYMMzAMzMgB" },
-    { context = "raid", kind = "Основная", hero = "Архонт", string = "CEQAAAAAAAAAAAAAAAAAAAAAAwYAAAAAAAgZmlxYMzMDzMzYZGmBAAAwwsMDzMzMMDzYAzUAgZWMDziBAGD2MzMLAaGzMGDzMbLDwAGA" },
-    { context = "mplus", kind = "Основная", hero = "Оракул", string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAgZmxsMMjZGDzwYZmZmBAAAwYmlZwMzM2MmZMgZKAmZBDhxsNAjBWMzMLAMjZGjBzAMzMgB" },
-    { context = "delves", kind = "Основная", hero = "Оракул", string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAgZmxsMMjZGDzwYZmZmBAAAwYmlZwMzM2MmZMgZKAmZBDhxsNAjBWMzMLAMjZGjBzAMzMgB" },
+    { context = "raid", kind = "Простая", hero = 20, string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAYBmZWGzMmZMMDzsMzYGAAAAzYWmBzMzwMMjBMTBwMLYIMmtBYMwiZmZBgZMzYMMzAMzMgB" },
+    { context = "raid", kind = "Основная", hero = 19, string = "CEQAAAAAAAAAAAAAAAAAAAAAAwYAAAAAAAgZmlxYMzMDzMzYZGmBAAAwwsMDzMzMMDzYAzUAgZWMDziBAGD2MzMLAaGzMGDzMbLDwAGA" },
+    { context = "mplus", kind = "Основная", hero = 20, string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAgZmxsMMjZGDzwYZmZmBAAAwYmlZwMzM2MmZMgZKAmZBDhxsNAjBWMzMLAMjZGjBzAMzMgB" },
+    { context = "delves", kind = "Основная", hero = 20, string = "CEQAAAAAAAAAAAAAAAAAAAAAAADAAAAAAgZmxsMMjZGDzwYZmZmBAAAwYmlZwMzM2MmZMgZKAmZBDhxsNAjBWMzMLAMjZGjBzAMzMgB" },
 }, {
     all = { S = { 270162 }, A = { 270164 }, B = { 193757, 250214, 270167, 280835, 270169 }, C = { 250215, 273796, 264507, 250248, 249809, 251792, 248583 }, D = { 273649, 250254, 250255 } },
 }, {
     all = { HEAD = 271555, NECK = 268265, SHOULDER = 271553, BACK = 268253, CHEST = 271558, WRIST = 239648, HANDS = 271556, WAIST = 239649, LEGS = 271554, FEET = 268255, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 270164, TRINKET2 = 270162, MAINHAND = 271092, OFFHAND = 268263 },
     mplus = { HEAD = 271555, NECK = 251234, SHOULDER = 271553, BACK = 251132, CHEST = 271558, WRIST = 159263, HANDS = 271556, WAIST = 251222, LEGS = 271554, FEET = 159259, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 250214, TRINKET2 = 250215, MAINHAND = 193761 },
     raid = { HEAD = 271555, NECK = 268265, SHOULDER = 271553, BACK = 268253, CHEST = 271558, WRIST = 268228, HANDS = 271556, WAIST = 268232, LEGS = 271554, FEET = 268218, FINGER1 = 268249, FINGER2 = 268252, TRINKET1 = 270162, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 268263 },
-})
+}, { main = "int", stats = { all = "c>v=h>m", raid = "c>m=v>h" } })
 
 -- shadow-priest
 Set(258, {
-    { context = "raid", kind = "Основная", hero = "Архонт", string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZY2MAkxYBAzMgxMzMmNmZbZAmBDA" },
-    { context = "raid", kind = "Группы врагов", hero = "Ткач Бездны", string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYG2mZGzMzYDZGLmpBYmZGAIAz2stAmNGAYwYmZGzGzgZGMDGA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Ткач Бездны", string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYG2mZGzMzYDZGLmpBYmZGAIAz2stAmNGAYwYmZGzGzgZGMDGA" },
-    { context = "delves", kind = "Основная", hero = "Ткач Бездны", string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYmx2MYmZmZDZGLb0AMzMDAEgZb2WAzGDAMwMzMzMbMDmZwMYA" },
+    { context = "raid", kind = "Основная", hero = 19, string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZY2MAkxYBAzMgxMzMmNmZbZAmBDA" },
+    { context = "raid", kind = "Группы врагов", hero = 18, string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYG2mZGzMzYDZGLmpBYmZGAIAz2stAmNGAYwYmZGzGzgZGMDGA" },
+    { context = "mplus", kind = "Группы врагов", hero = 18, string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYG2mZGzMzYDZGLmpBYmZGAIAz2stAmNGAYwYmZGzGzgZGMDGA" },
+    { context = "delves", kind = "Основная", hero = 18, string = "CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMzyMzYmx2MYmZmZDZGLb0AMzMDAEgZb2WAzGDAMwMzMzMbMDmZwMYA" },
 }, {
     all = { S = { 281215 }, A = { 270164, 270169, 270167, 250215 }, B = { 273796, 250214, 250224, 270170, 273649 }, C = { 270161, 248583, 251792, 250144, 273794, 250259, 193757, 250256, 251786, 251785, 246304 } },
 }, {
     all = { HEAD = 271555, NECK = 268265, SHOULDER = 239045, BACK = 268253, CHEST = 271558, WRIST = 239648, HANDS = 271556, WAIST = 239649, LEGS = 271554, FEET = 268255, FINGER1 = 281029, FINGER2 = 268249, TRINKET1 = 281215, TRINKET2 = 250215, MAINHAND = 271092, OFFHAND = 268197 },
     mplus = { HEAD = 271555, NECK = 251142, SHOULDER = 239045, BACK = 251190, CHEST = 271558, WRIST = 251127, HANDS = 271556, WAIST = 251185, LEGS = 271554, FEET = 251137, FINGER1 = 252258, FINGER2 = 273792, TRINKET1 = 250215, TRINKET2 = 250224, MAINHAND = 273778, OFFHAND = 251191 },
     raid = { HEAD = 271555, NECK = 268265, SHOULDER = 271553, BACK = 268253, CHEST = 271558, WRIST = 268228, HANDS = 271556, WAIST = 268257, LEGS = 271554, FEET = 268255, FINGER1 = 281029, FINGER2 = 268249, TRINKET1 = 270169, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 268197 },
-})
+}, { main = "int", stats = { all = "h>m>c>v" } })
 
 -- assassination-rogue
 Set(259, {
-    { context = "raid", kind = "Одна цель", hero = "Связанный судьбой", string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlxsNDGAAAAAY2GsNDAAAAAIbzMzMzMjxyMzMbzsMzMzYGzYMmZMMAGYBmxoxsBYbAbGAMzMGD" },
-    { context = "raid", kind = "Несколько целей", hero = "Связанный судьбой", string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlxsZwAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AjxMjxYmZmxAYgFYGjGzGgtBsZAwMzgB" },
-    { context = "mplus", kind = "Основная", hero = "Связанный судьбой", string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlZmFDAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AmxMjxwMjxAYgFYGjGzCgtBsZAwMzMMA" },
-    { context = "delves", kind = "Основная", hero = "Связанный судьбой", string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlZmFDAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AmxMjxwMjxAYgFYGjGzCgtBsZAwMzMMA" },
+    { context = "raid", kind = "Одна цель", hero = 52, string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlxsNDGAAAAAY2GsNDAAAAAIbzMzMzMjxyMzMbzsMzMzYGzYMmZMMAGYBmxoxsBYbAbGAMzMGD" },
+    { context = "raid", kind = "Несколько целей", hero = 52, string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlxsZwAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AjxMjxYmZmxAYgFYGjGzGgtBsZAwMzgB" },
+    { context = "mplus", kind = "Основная", hero = 52, string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlZmFDAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AmxMjxwMjxAYgFYGjGzCgtBsZAwMzMMA" },
+    { context = "delves", kind = "Основная", hero = 52, string = "CMQAAAAAAAAAAAAAAAAAAAAAAYmlZmFDAAAAAAzygtZAAAAAAttNzMzMzMGLzMzsNzyMz8AmxMjxwMjxAYgFYGjGzCgtBsZAwMzMMA" },
 }, {
     all = { S = { 270175, 281215, 270168 }, A = { 270165, 270173, 270164 }, B = { 159617, 250228, 250215, 273796, 270166, 250225, 250259 }, C = { 193757, 273797, 250214 }, D = { 158374, 250245 } },
 }, {
     all = { HEAD = 271875, NECK = 268265, SHOULDER = 271508, BACK = 268253, CHEST = 271513, WRIST = 244576, HANDS = 271511, WAIST = 268256, LEGS = 271509, FEET = 251153, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270175, MAINHAND = 271093, OFFHAND = 237837 },
     mplus = { HEAD = 273791, NECK = 273781, SHOULDER = 271508, BACK = 193763, CHEST = 271513, WRIST = 244576, HANDS = 271511, WAIST = 159301, LEGS = 271509, FEET = 251153, FINGER1 = 273792, FINGER2 = 251136, TRINKET1 = 250259, TRINKET2 = 159617, MAINHAND = 275070, OFFHAND = 237837 },
     raid = { HEAD = 271875, NECK = 268265, SHOULDER = 271508, BACK = 268253, CHEST = 271513, WRIST = 244576, HANDS = 271511, WAIST = 268256, LEGS = 271509, FEET = 268261, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270175, MAINHAND = 271093, OFFHAND = 237837 },
-})
+}, { main = "agi", stats = { all = "c=h>m>v" } })
 
 -- outlaw-rogue
 Set(260, {
-    { context = "raid", kind = "Одна цель", hero = "Обманщик", string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMmZmtZmZmZMmF4BmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
-    { context = "raid", kind = "Группы врагов", hero = "Обманщик", string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
-    { context = "mplus", kind = "Группы врагов", hero = "Обманщик", string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
-    { context = "delves", kind = "Основная", hero = "Обманщик", string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
+    { context = "raid", kind = "Одна цель", hero = 51, string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMmZmtZmZmZMmF4BmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
+    { context = "raid", kind = "Группы врагов", hero = 51, string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
+    { context = "mplus", kind = "Группы врагов", hero = 51, string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
+    { context = "delves", kind = "Основная", hero = 51, string = "CQQAAAAAAAAAAAAAAAAAAAAAAAgx2MMzMjZmtZmZMzMzsAmZbaZw2MAAAAAALLzMzwMzMziZmZbAAAAYmBAjZxwADMLsQLsxAMzgBG" },
 }, {
     all = { S = { 270175, 270173, 281215 }, A = { 270164, 270165, 250259, 159617, 273796, 250214, 250215, 250225 }, B = { 273797, 250228, 158374 }, C = { 270166, 193757, 250245 }, D = { 270168 } },
 }, {
     all = { HEAD = 271875, NECK = 268265, SHOULDER = 271508, BACK = 268248, CHEST = 271513, WRIST = 268240, HANDS = 271511, WAIST = 244573, LEGS = 271509, FEET = 244569, FINGER1 = 268266, FINGER2 = 268252, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268209, OFFHAND = 275070 },
     mplus = { HEAD = 273791, NECK = 273781, SHOULDER = 271508, BACK = 193763, CHEST = 271513, WRIST = 251135, HANDS = 271511, WAIST = 244573, LEGS = 271509, FEET = 244569, FINGER1 = 159459, FINGER2 = 251148, TRINKET1 = 250259, TRINKET2 = 159617, MAINHAND = 193767, OFFHAND = 275070 },
     raid = { HEAD = 271875, NECK = 268265, SHOULDER = 271508, BACK = 268248, CHEST = 271513, WRIST = 268240, HANDS = 271511, WAIST = 244573, LEGS = 271509, FEET = 244569, FINGER1 = 268266, FINGER2 = 268252, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268209, OFFHAND = 268204 },
-})
+}, { main = "agi", stats = { all = "c:40>h:25>v>m" } })
 
 -- subtlety-rogue
 Set(261, {
-    { context = "raid", kind = "Одна цель", hero = "Ловец смерти", string = "CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTMbbjxMDDzMzMzw8AbzYGbbzMzMzMjBjZ2GAAAAGMmFzyADYBsMMBmFMDzMAzYA" },
-    { context = "mplus", kind = "Еженедельные ключи", hero = "Обманщик", string = "CUQA5HmDzx68KWyrW/8Y781L7Dgx2MAAAAAwsMGLTMbLjxMMjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMGwY2MMwAziWoFbYGwMDmxA" },
-    { context = "mplus", kind = "Высокие ключи", hero = "Ловец смерти", string = "CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTMbLjxMDjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMmFzyADYBsMMBmFMDzMAzYA" },
-    { context = "delves", kind = "Основная", hero = "Обманщик", string = "CUQA5HmDzx68KWyrW/8Y781L7Dgx2MAAAAAwsMGLTMbLjxMMjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMGwY2MMwAziWoFbYGwMDmxA" },
+    { context = "raid", kind = "Одна цель", hero = 53, string = "CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTMbbjxMDDzMzMzw8AbzYGbbzMzMzMjBjZ2GAAAAGMmFzyADYBsMMBmFMDzMAzYA" },
+    { context = "mplus", kind = "Еженедельные ключи", hero = 51, string = "CUQA5HmDzx68KWyrW/8Y781L7Dgx2MAAAAAwsMGLTMbLjxMMjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMGwY2MMwAziWoFbYGwMDmxA" },
+    { context = "mplus", kind = "Высокие ключи", hero = 53, string = "CUQAAAAAAAAAAAAAAAAAAAAAAAgx2MAAAAAwsMGLTMbLjxMDjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMmFzyADYBsMMBmFMDzMAzYA" },
+    { context = "delves", kind = "Основная", hero = 51, string = "CUQA5HmDzx68KWyrW/8Y781L7Dgx2MAAAAAwsMGLTMbLjxMMjZmZmZGGbzYGbbzMzMzMjBjZ2GAAAAGMGwY2MMwAziWoFbYGwMDmxA" },
 }, {
     all = { S = { 270175, 270173, 270165, 281215 }, A = { 250215, 270164, 270168, 274493, 248583 }, B = { 265657, 250259, 270166, 250228, 250214, 159617, 273796 }, C = { 250225, 158374, 241340, 193757 }, D = { 251785, 251783, 274496, 274497, 273797, 246307, 246304, 246305, 246306 } },
 }, {
     all = { HEAD = 271510, NECK = 268265, SHOULDER = 271508, BACK = 268253, CHEST = 271513, WRIST = 244576, HANDS = 271511, WAIST = 268256, LEGS = 271509, FEET = 251153, FINGER1 = 251194, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 271093, OFFHAND = 237837 },
     mplus = { HEAD = 271510, NECK = 251142, SHOULDER = 271508, BACK = 251190, CHEST = 271513, WRIST = 251135, HANDS = 271511, WAIST = 159317, LEGS = 271509, FEET = 251153, FINGER1 = 251194, FINGER2 = 252258, TRINKET1 = 250215, TRINKET2 = 250259, MAINHAND = 275070, OFFHAND = 275070 },
     raid = { HEAD = 271510, NECK = 268265, SHOULDER = 271508, BACK = 268253, CHEST = 271513, WRIST = 268240, HANDS = 271511, WAIST = 268256, LEGS = 271509, FEET = 268261, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 271093, OFFHAND = 268264 },
-})
+}, { main = "agi", stats = { all = "m>h:r700>v>c" } })
 
 -- elemental-shaman
 Set(262, {
-    { context = "raid", kind = "Одна цель", hero = "Провидец", string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMmZmZZZZMMjBAAAAsYmNYADY2YCMLAwsNzMjZ2WmJMzsxyMzMjZwyMWMzwMLDAYAgZGDDD" },
-    { context = "mplus", kind = "Основная", hero = "Провидец", string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMGjZZZZMmhBAAAAsYmNYADY2YCMLAwsNzMjx2iJMzsNWmZmZMjFLzMmZGzMLAADAMzYYYA" },
-    { context = "delves", kind = "Основная", hero = "Провидец", string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMGjZZZZMmhBAAAAsYmNYADY2YCMLAwsNzMjZ2WmJMzYsYmZGzYxyMjZmxMzCAwAAzMGGGA" },
+    { context = "raid", kind = "Одна цель", hero = 56, string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMmZmZZZZMMjBAAAAsYmNYADY2YCMLAwsNzMjZ2WmJMzsxyMzMjZwyMWMzwMLDAYAgZGDDD" },
+    { context = "mplus", kind = "Основная", hero = 56, string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMGjZZZZMmhBAAAAsYmNYADY2YCMLAwsNzMjx2iJMzsNWmZmZMjFLzMmZGzMLAADAMzYYYA" },
+    { context = "delves", kind = "Основная", hero = 56, string = "CYQAAAAAAAAAAAAAAAAAAAAAAAAAAAzMbLzMGjZZZZMmhBAAAAsYmNYADY2YCMLAwsNzMjZ2WmJMzYsYmZGzYxyMjZmxMzCAwAAzMGGGA" },
 }, {
     all = { S = { 281215, 270164, 250215, 270167, 273796 }, A = { 270161, 270170, 250214, 273649 }, B = { 270169, 251792, 248583, 273794, 245752 }, C = { 193757, 270168, 250259, 250224 } },
 }, {
     all = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268253, CHEST = 271486, WRIST = 244584, HANDS = 281238, WAIST = 268254, LEGS = 271482, FEET = 268233, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 273796, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 271483, NECK = 251142, SHOULDER = 271481, BACK = 251190, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 251228, LEGS = 271482, FEET = 159388, FINGER1 = 252258, FINGER2 = 158366, TRINKET1 = 273794, TRINKET2 = 273796, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268253, CHEST = 271486, WRIST = 244584, HANDS = 281238, WAIST = 268254, LEGS = 271482, FEET = 268233, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 281215, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "m>h=c>v" } })
 
 -- enhancement-shaman
 Set(263, {
-    { context = "raid", kind = "Одна цель", hero = "Вестник бури", string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAA2AsZGDbwCMDDNYBgZZGzMjllZgZmNWmZmZYYMDAwMMmZMzEYmBDGDA" },
-    { context = "raid", kind = "Группы врагов", hero = "Вестник бури", string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAAsBYzMG2gFYGGawCAzyMmxYZxYjZmtxyMzMzYswMAAzwYmhRgZGMYMA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Вестник бури", string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAAsBYzMG2gFYGGawCAzyMmxYZxYjZmtxyMzMzYswMAAzwYmhRgZGMYMA" },
-    { context = "delves", kind = "Основная", hero = "Тотемный", string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMjZmZmZmZmZmZGzAAAAAAAAAALwGMjFN2GAzA2AYWmxMGLLzAzMGLmZmZMWYGAADMGzMxMDAMGA" },
+    { context = "raid", kind = "Одна цель", hero = 55, string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAA2AsZGDbwCMDDNYBgZZGzMjllZgZmNWmZmZYYMDAwMMmZMzEYmBDGDA" },
+    { context = "raid", kind = "Группы врагов", hero = 55, string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAAsBYzMG2gFYGGawCAzyMmxYZxYjZmtxyMzMzYswMAAzwYmhRgZGMYMA" },
+    { context = "mplus", kind = "Группы врагов", hero = 55, string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMzgZmZmZmhZmZAAAAAAAAAsBYzMG2gFYGGawCAzyMmxYZxYjZmtxyMzMzYswMAAzwYmhRgZGMYMA" },
+    { context = "delves", kind = "Основная", hero = 54, string = "CcQAAAAAAAAAAAAAAAAAAAAAAMzMjZmZmZmZmZmZGzAAAAAAAAAALwGMjFN2GAzA2AYWmxMGLLzAzMGLmZmZMWYGAADMGzMxMDAMGA" },
 }, {
     all = { S = { 270175, 270173, 268209, 281215 }, A = { 273796, 241288, 270165, 270164, 250225, 250228 }, B = { 159617, 250215, 250214, 248583, 251792, 270166 }, C = { 270168, 265657, 250259, 274493, 158374, 251785, 273797 }, D = { 274496, 274497, 246304, 246305, 246306, 246307, 241340, 251784, 251783 } },
 }, {
     all = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268253, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 268254, LEGS = 271482, FEET = 268258, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 237850 },
     mplus = { HEAD = 271483, NECK = 251234, SHOULDER = 271481, BACK = 251190, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 251155, LEGS = 271482, FEET = 159388, FINGER1 = 252258, FINGER2 = 273792, TRINKET1 = 273796, TRINKET2 = 250228, MAINHAND = 251224, OFFHAND = 237850 },
     raid = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268253, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 268254, LEGS = 271482, FEET = 268258, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270175, TRINKET2 = 270173, MAINHAND = 268209, OFFHAND = 237850 },
-})
+}, { main = "agi", stats = { all = "c=m=h>v", delves = "m=h>c>v" }, hero = { [55] = { all = "c=m=h>v" }, [54] = { all = "m=h>c>v" } } })
 
 -- restoration-shaman
 Set(264, {
-    { context = "mplus", kind = "Основная", hero = "Тотемный", string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsstMmZmZmZGjZMsBbwMW0YbAMDshxMMLzMGNLLzMbmxsxixMjhlZZAAAAzMYmBgxgZA" },
-    { context = "raid", kind = "Основная", hero = "Тотемный", string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsssNjZGjZGzMYsBbwMW0YbAMDsZGmBbjZmpZbZmhZMbsMzMzYwsMAAAwMzgZGAYwM" },
-    { context = "delves", kind = "Основная", hero = "Провидец", string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsssNzMzMzMzYmhxiZWgBMgZhJwYhBY2mZMa2WmZ2MzMLsYmZGDmlBAAAYGAMzgZwM" },
+    { context = "mplus", kind = "Основная", hero = 54, string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsstMmZmZmZGjZMsBbwMW0YbAMDshxMMLzMGNLLzMbmxsxixMjhlZZAAAAzMYmBgxgZA" },
+    { context = "raid", kind = "Основная", hero = 54, string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsssNjZGjZGzMYsBbwMW0YbAMDsZGmBbjZmpZbZmhZMbsMzMzYwsMAAAwMzgZGAYwM" },
+    { context = "delves", kind = "Основная", hero = 56, string = "CgQAAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAzMzsssNzMzMzMzYmhxiZWgBMgZhJwYhBY2mZMa2WmZ2MzMLsYmZGDmlBAAAYGAMzgZwM" },
 }, {
     all = { S = { 281215, 270164, 270162, 270167, 270169 }, A = { 193757, 250215, 248583, 251792 }, B = { 250214, 273796, 250255, 250254 }, C = { 250248, 273649, 241291, 251788, 251789 } },
 }, {
     all = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268248, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 268216, LEGS = 271482, FEET = 244577, FINGER1 = 251136, FINGER2 = 268252, TRINKET1 = 281215, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 251196 },
     mplus = { HEAD = 271483, NECK = 273781, SHOULDER = 271481, BACK = 251132, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 251155, LEGS = 271482, FEET = 244577, FINGER1 = 251136, FINGER2 = 251148, TRINKET1 = 193757, TRINKET2 = 250215, MAINHAND = 273780, OFFHAND = 251196 },
     raid = { HEAD = 271483, NECK = 268265, SHOULDER = 271481, BACK = 268248, CHEST = 271486, WRIST = 244584, HANDS = 271484, WAIST = 268216, LEGS = 271482, FEET = 244577, FINGER1 = 268249, FINGER2 = 268252, TRINKET1 = 281215, TRINKET2 = 270164, MAINHAND = 271092, OFFHAND = 268196 },
-})
+}, { main = "int", stats = { all = "c>v=h>m" } })
 
 -- affliction-warlock
 Set(265, {
-    { context = "raid", kind = "Одна цель", hero = "Жнец душ", string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMzMzoZhhZmZmlBAAYmZZ2mZmlxAAjllBGwEMDbBG2GAAAmBAAwMDzMjBzwMzMzMGMzMzAAmBG" },
-    { context = "raid", kind = "Группы врагов", hero = "Жнец душ", string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgx2yADYCmhtADbDAAAzAAAYmZMzwsxwYmZmZYYmZmBAMDMA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Жнец душ", string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgx2yADYCmhtADbDAAAzAAAYmZMzwsxwYmZmZYYmZmBAMDMA" },
-    { context = "delves", kind = "Основная", hero = "Жнец душ", string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgxyyADYAzwWghtBAAgZAAAMzMmZY2GjZwMzMMMzMzAAmBG" },
+    { context = "raid", kind = "Одна цель", hero = 57, string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMzMzoZhhZmZmlBAAYmZZ2mZmlxAAjllBGwEMDbBG2GAAAmBAAwMDzMjBzwMzMzMGMzMzAAmBG" },
+    { context = "raid", kind = "Группы врагов", hero = 57, string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgx2yADYCmhtADbDAAAzAAAYmZMzwsxwYmZmZYYmZmBAMDMA" },
+    { context = "mplus", kind = "Группы врагов", hero = 57, string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgx2yADYCmhtADbDAAAzAAAYmZMzwsxwYmZmZYYmZmBAMDMA" },
+    { context = "delves", kind = "Основная", hero = 57, string = "CkQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxyMzYWGAAwMzsMLzMzyYAgxyyADYAzwWghtBAAgZAAAMzMmZY2GjZwMzMMMzMzAAmBG" },
 }, {
     all = { S = { 273649, 281215 }, A = { 270168, 270170, 270167, 270164, 250214, 250224 }, B = { 270161, 273796, 250215, 273794 }, C = { 270169, 250259, 193757, 158368 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 268255, FINGER1 = 273792, FINGER2 = 268252, TRINKET1 = 273649, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 251199, NECK = 251234, SHOULDER = 271544, BACK = 251132, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 251137, FINGER1 = 273792, FINGER2 = 251136, TRINKET1 = 273649, TRINKET2 = 250224, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 268257, LEGS = 271545, FEET = 268255, FINGER1 = 268249, FINGER2 = 268252, TRINKET1 = 270170, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "h=c>m>v" } })
 
 -- demonology-warlock
 Set(266, {
-    { context = "raid", kind = "Одна цель", hero = "Жнец душ", string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMzMzoZjhZmxsMAAAAAAAjtlBGwAmhtQGbmhZ2mlZmZMDAYMzMzAMzMmxMDAAwMzMzMjZYZAYA" },
-    { context = "raid", kind = "Группы врагов", hero = "Демонопоклонник", string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzyAAAAAAAAGzYYBGYb0CNsYMzYZ2mZmxMAwMjZGzMDwYmxMbAAgxMzMzww2MGwA" },
-    { context = "mplus", kind = "Группы врагов", hero = "Демонопоклонник", string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzyAAAAAAAAGzYYBGYb0CNsYMzYZ2mZmxMAwMjZGzMDwYmxMbAAgxMzMzww2MGwA" },
-    { context = "delves", kind = "Основная", hero = "Жнец душ", string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxiZGzyAAAAAAAMWWGYADYG2CM2MmZsMmxMzMAwMzMGDwMzYmxMbAAgxMzMzYw2MDwA" },
+    { context = "raid", kind = "Одна цель", hero = 57, string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMzMzoZjhZmxsMAAAAAAAjtlBGwAmhtQGbmhZ2mlZmZMDAYMzMzAMzMmxMDAAwMzMzMjZYZAYA" },
+    { context = "raid", kind = "Группы врагов", hero = 59, string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzyAAAAAAAAGzYYBGYb0CNsYMzYZ2mZmxMAwMjZGzMDwYmxMbAAgxMzMzww2MGwA" },
+    { context = "mplus", kind = "Группы врагов", hero = 59, string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzyAAAAAAAAGzYYBGYb0CNsYMzYZ2mZmxMAwMjZGzMDwYmxMbAAgxMzMzww2MGwA" },
+    { context = "delves", kind = "Основная", hero = 57, string = "CoQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxiZGzyAAAAAAAMWWGYADYG2CM2MmZsMmxMzMAwMzMGDwMzYmxMbAAgxMzMzYw2MDwA" },
 }, {
     all = { S = { 273649, 281215 }, A = { 273796, 270167, 270164, 270169, 270170 }, B = { 250224, 250214, 250215, 270168 }, C = { 273794, 270161, 250259, 193757, 158368 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 268255, FINGER1 = 158366, FINGER2 = 281029, TRINKET1 = 273649, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 251199, NECK = 251234, SHOULDER = 271544, BACK = 251132, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 251137, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 273649, TRINKET2 = 250224, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 268257, LEGS = 271545, FEET = 268255, FINGER1 = 268249, FINGER2 = 281029, TRINKET1 = 270170, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "h:22>c>m>h>v" } })
 
 -- destruction-warlock
 Set(267, {
-    { context = "raid", kind = "Одна цель", hero = "Адский призыватель", string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMmZGNLMzmZmZWmFzMzsYMWMDAAmZGzMziNYgZxoxMAmtYjBAAGDM2AAmZwYGzYDAAwMzMAAMGG" },
-    { context = "raid", kind = "Группы врагов", hero = "Демонопоклонник", string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysNzYmFzYZZMAAYGjZmZBMmxwCMw2wCNWYAAgxMMsBgZGgxMjZ2AAAMzMzAAYMM" },
-    { context = "mplus", kind = "Группы врагов", hero = "Демонопоклонник", string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysNzYmFzYZZMAAYGjZmZBMmxwCMw2wCNWYAAgxMMsBgZGgxMjZ2AAAMzMzAAYMM" },
-    { context = "delves", kind = "Основная", hero = "Адский призыватель", string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysZGzsYYZZmBAAzMjZmZxCMwsY0YGAzG2YAAgxMAAAzMYMzMmNAAAzMzMAAMDD" },
+    { context = "raid", kind = "Одна цель", hero = 58, string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMmZGNLMzmZmZWmFzMzsYMWMDAAmZGzMziNYgZxoxMAmtYjBAAGDM2AAmZwYGzYDAAwMzMAAMGG" },
+    { context = "raid", kind = "Группы врагов", hero = 59, string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysNzYmFzYZZMAAYGjZmZBMmxwCMw2wCNWYAAgxMMsBgZGgxMjZ2AAAMzMzAAYMM" },
+    { context = "mplus", kind = "Группы врагов", hero = 59, string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysNzYmFzYZZMAAYGjZmZBMmxwCMw2wCNWYAAgxMMsBgZGgxMjZ2AAAMzMzAAYMM" },
+    { context = "delves", kind = "Основная", hero = 58, string = "CsQAAAAAAAAAAAAAAAAAAAAAAwMjZGNLmxmZGzysZGzsYYZZmBAAzMjZmZxCMwsY0YGAzG2YAAgxMAAAzMYMzMmNAAAzMzMAAMDD" },
 }, {
     all = { S = { 250215, 281215 }, A = { 270164, 270167, 270168, 270170, 273649 }, B = { 270169, 273796, 250214, 250224 }, C = { 250259, 270161, 273794, 193757, 158368 } },
 }, {
     all = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 268255, FINGER1 = 158366, FINGER2 = 268252, TRINKET1 = 250215, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
     mplus = { HEAD = 251199, NECK = 251234, SHOULDER = 271544, BACK = 251132, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 251222, LEGS = 271545, FEET = 251137, FINGER1 = 158366, FINGER2 = 251136, TRINKET1 = 250215, TRINKET2 = 250224, MAINHAND = 273778, OFFHAND = 245769 },
     raid = { HEAD = 271874, NECK = 268265, SHOULDER = 271544, BACK = 268253, CHEST = 271549, WRIST = 239648, HANDS = 271547, WAIST = 268257, LEGS = 271545, FEET = 268255, FINGER1 = 268249, FINGER2 = 268252, TRINKET1 = 270170, TRINKET2 = 281215, MAINHAND = 271092, OFFHAND = 245769 },
-})
+}, { main = "int", stats = { all = "h:22>c>m>h>v" } })
 
 -- arms-warrior
 Set(71, {
-    { context = "raid", kind = "Одна цель", hero = "Убийца", string = "CcEAAAAAAAAAAAAAAAAAAAAAAAzMzsMzMmZGAAAghphxYmZzMzMzgxMDAAAAgZWmZAhxyyALgBMDTgZwGYmx2YbglZWGgZGAMDDA" },
-    { context = "raid", kind = "Несколько целей", hero = "Убийца", string = "CcEAAAAAAAAAAAAAAAAAAAAAAAzMzsMzYmZGAAAghphxYmxyMzMzgxMDAAAAgZWmZgJMW2GYBMgZYCZGsBmZsN2GYZmtBYmBAzwA" },
-    { context = "mplus", kind = "Основная", hero = "Убийца", string = "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphxYmZzMzMzYmxMDAAAAgxyMDMhxy2ALgBMDTgZwGYmhhBzyMbDwMDAmhBA" },
-    { context = "delves", kind = "Основная", hero = "Убийца", string = "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphxYmZzMzMzYmxMDAAAAgxyMDMhxy2ALgBMDTgZwGYmhhBzyMbDwMDAmhBA" },
+    { context = "raid", kind = "Одна цель", hero = 60, string = "CcEAAAAAAAAAAAAAAAAAAAAAAAzMzsMzMmZGAAAghphxYmZzMzMzgxMDAAAAgZWmZAhxyyALgBMDTgZwGYmx2YbglZWGgZGAMDDA" },
+    { context = "raid", kind = "Несколько целей", hero = 60, string = "CcEAAAAAAAAAAAAAAAAAAAAAAAzMzsMzYmZGAAAghphxYmxyMzMzgxMDAAAAgZWmZgJMW2GYBMgZYCZGsBmZsN2GYZmtBYmBAzwA" },
+    { context = "mplus", kind = "Основная", hero = 60, string = "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphxYmZzMzMzYmxMDAAAAgxyMDMhxy2ALgBMDTgZwGYmhhBzyMbDwMDAmhBA" },
+    { context = "delves", kind = "Основная", hero = 60, string = "CcEAAAAAAAAAAAAAAAAAAAAAAgZmZmFzYmZGAAAghphxYmZzMzMzYmxMDAAAAgxyMDMhxy2ALgBMDTgZwGYmhhBzyMbDwMDAmhBA" },
 }, {
     all = { S = { 270173, 270175, 270164 }, A = { 273796, 250229, 270165, 250238, 250259 }, B = { 193757, 250228, 193762, 270168 }, C = { 273797, 270163, 273795, 158367 } },
 }, {
     all = { HEAD = 271456, NECK = 268265, SHOULDER = 271454, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 268259, LEGS = 271878, FEET = 237828, FINGER1 = 281029, FINGER2 = 273792, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213 },
     mplus = { HEAD = 271456, NECK = 273781, SHOULDER = 271454, BACK = 193763, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 159418, LEGS = 271455, FEET = 237828, FINGER1 = 251136, FINGER2 = 273792, TRINKET1 = 273796, TRINKET2 = 250229, MAINHAND = 273782 },
     raid = { HEAD = 271456, NECK = 268265, SHOULDER = 271444, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 268259, LEGS = 271455, FEET = 237828, FINGER1 = 281029, FINGER2 = 268252, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213 },
-})
+}, { main = "str", stats = { all = "c>h>m>v" } })
 
 -- fury-warrior
 Set(72, {
-    { context = "raid", kind = "Одна цель", hero = "Убийца", string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDzMmZ2MzMzMDjZmZGzYmlZmxMzMbmZmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM" },
-    { context = "raid", kind = "Несколько целей", hero = "Убийца", string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjxMzmZmZmZmZMzMzMzYmlZMmZMbmZmBAAixy2ALgJYGmAzwGwMzmBAAYmhxsMwgxA" },
-    { context = "mplus", kind = "Основная", hero = "Горный тан", string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjZMz2yMzMjZmxMzMzMjZWmZmZmxsZmZGAAIMwGssY0YGQmFMjFAzgBAMzAwwiZAGD" },
-    { context = "delves", kind = "Основная", hero = "Горный тан", string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjZMz2yMzMjZmxMzMzMjZWmZmZmxsZmZGAAIMwGssY0YGQmFMjFAzgBAMzAwwiZAGD" },
+    { context = "raid", kind = "Одна цель", hero = 60, string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDzMmZ2MzMzMDjZmZGzYmlZmxMzMbmZmBAAixy2ALgJYGmAzwGwMDjNAAYmhxYYMYM" },
+    { context = "raid", kind = "Несколько целей", hero = 60, string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjxMzmZmZmZmZMzMzMzYmlZMmZMbmZmBAAixy2ALgJYGmAzwGwMzmBAAYmhxsMwgxA" },
+    { context = "mplus", kind = "Основная", hero = 61, string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjZMz2yMzMjZmxMzMzMjZWmZmZmxsZmZGAAIMwGssY0YGQmFMjFAzgBAMzAwwiZAGD" },
+    { context = "delves", kind = "Основная", hero = 61, string = "CgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgGDjZMz2yMzMjZmxMzMzMjZWmZmZmxsZmZGAAIMwGssY0YGQmFMjFAzgBAMzAwwiZAGD" },
 }, {
     all = { S = { 270173, 270175, 270164 }, A = { 273796, 250229, 270165, 250238, 250259 }, B = { 193757, 250228, 193762, 270168 }, C = { 273797, 270163, 273795, 158367 } },
 }, {
     all = { HEAD = 271456, NECK = 268265, SHOULDER = 271454, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 268259, LEGS = 271878, FEET = 237828, FINGER1 = 281029, FINGER2 = 252258, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213, OFFHAND = 280799 },
     mplus = { HEAD = 271456, NECK = 273781, SHOULDER = 271454, BACK = 193763, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 159442, LEGS = 271455, FEET = 237828, FINGER1 = 251136, FINGER2 = 252258, TRINKET1 = 273796, TRINKET2 = 250229, MAINHAND = 273782, OFFHAND = 251230 },
     raid = { HEAD = 271456, NECK = 268265, SHOULDER = 271444, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 268259, LEGS = 271455, FEET = 237828, FINGER1 = 281029, FINGER2 = 268252, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268213, OFFHAND = 280799 },
-})
+}, { main = "str", stats = { all = "m>h>v>c" } })
 
 -- protection-warrior
 Set(73, {
-    { context = "raid", kind = "Одна цель", hero = "Колосс", string = "CkEAAAAAAAAAAAAAAAAAAAAAA02AAAzMDzMzMzMzmxsMMGz0wYYZmZmZwYmBAAAALDAzYAgFzYYDGYGWoxMLMmxMDmNAAzMAgZgxA" },
-    { context = "raid", kind = "Группы врагов", hero = "Горный тан", string = "CkEAAAAAAAAAAAAAAAAAAAAAA0yAAAjZYmZmZGziZmlZMGz0YGDLmZmZMDzMAAAAYZAYGDwAbw2iRjZAMLYmNYmZmhxCAMzAAwAGD" },
-    { context = "mplus", kind = "Группы врагов", hero = "Горный тан", string = "CkEAAAAAAAAAAAAAAAAAAAAAA0yAAAjZYmZmZGziZmlZMGz0YGDLmZmZMDzMAAAAYZAYGDwAbw2iRjZAMLYmNYmZmhxCAMzAAwAGD" },
-    { context = "delves", kind = "Основная", hero = "Горный тан", string = "CkEAAAAAAAAAAAAAAAAAAAAAAkBAAGzYmZmZmxsYmZZGjxMNmxwiZmZGzwMDAAAAWGAmxAMwGstY0YGAzCmZDmZmZYsAAzMAAMgxA" },
+    { context = "raid", kind = "Одна цель", hero = 62, string = "CkEAAAAAAAAAAAAAAAAAAAAAA02AAAzMDzMzMzMzmxsMMGz0wYYZmZmZwYmBAAAALDAzYAgFzYYDGYGWoxMLMmxMDmNAAzMAgZgxA" },
+    { context = "raid", kind = "Группы врагов", hero = 61, string = "CkEAAAAAAAAAAAAAAAAAAAAAA0yAAAjZYmZmZGziZmlZMGz0YGDLmZmZMDzMAAAAYZAYGDwAbw2iRjZAMLYmNYmZmhxCAMzAAwAGD" },
+    { context = "mplus", kind = "Группы врагов", hero = 61, string = "CkEAAAAAAAAAAAAAAAAAAAAAA0yAAAjZYmZmZGziZmlZMGz0YGDLmZmZMDzMAAAAYZAYGDwAbw2iRjZAMLYmNYmZmhxCAMzAAwAGD" },
+    { context = "delves", kind = "Основная", hero = 61, string = "CkEAAAAAAAAAAAAAAAAAAAAAAkBAAGzYmZmZmxsYmZZGjxMNmxwiZmZGzwMDAAAAWGAmxAMwGstY0YGAzCmZDmZmZYsAAzMAAMgxA" },
 }, {
     all = { S = { 270175, 281215, 270173 }, A = { 270165, 250245, 273795, 273796, 270164 }, B = { 250229, 270163, 270174, 250228, 250238, 193757, 158367 }, DEF = { 270160, 159618 } },
     mplus = { S = { 270175, 281215, 270173 }, A = { 270165, 250245, 273795, 273796, 270164 }, B = { 250229, 270163, 270174, 250228, 250238, 193757, 158367 }, DEF = { 270160, 159618 } },
@@ -573,4 +573,4 @@ Set(73, {
     all = { HEAD = 271456, NECK = 268265, SHOULDER = 271454, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 251214, WAIST = 268259, LEGS = 271455, FEET = 237828, FINGER1 = 273792, FINGER2 = 281029, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268209, OFFHAND = 268196 },
     mplus = { HEAD = 271456, NECK = 251173, SHOULDER = 271454, BACK = 239656, CHEST = 271459, WRIST = 237834, HANDS = 251214, WAIST = 159418, LEGS = 271455, FEET = 273777, FINGER1 = 273792, FINGER2 = 252258, TRINKET1 = 250245, TRINKET2 = 273796, MAINHAND = 251195, OFFHAND = 251150 },
     raid = { HEAD = 271456, NECK = 268265, SHOULDER = 271454, BACK = 268253, CHEST = 271459, WRIST = 237834, HANDS = 271457, WAIST = 268259, LEGS = 271455, FEET = 237828, FINGER1 = 268252, FINGER2 = 281029, TRINKET1 = 270173, TRINKET2 = 270175, MAINHAND = 268209, OFFHAND = 268196 },
-})
+}, { main = "str", stats = { all = "h>c=v>m" } })

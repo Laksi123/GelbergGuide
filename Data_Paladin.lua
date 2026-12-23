@@ -8,8 +8,6 @@ ns.BASE[65] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Универсальность > Искусность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Кузнеца Света».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -60,7 +58,6 @@ ns.BASE[65] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 26, haste = 26, mastery = 41, vers = 12 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.4, vers = 0.7 },
 }
 
 -- Paladin Protection
@@ -68,8 +65,6 @@ ns.BASE[66] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Критический удар > Скорость > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-танки берут «Кузнеца Света».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -120,7 +115,6 @@ ns.BASE[66] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 32, haste = 29, mastery = 30, vers = 4 },
-    statWeights = { crit = 1, haste = 0.85, mastery = 0.7, vers = 0.4 },
 }
 
 -- Paladin Retribution
@@ -128,8 +122,6 @@ ns.BASE[70] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Вестника солнца».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -182,12 +174,9 @@ ns.BASE[70] = {
         { label = "Кольцо (ювелирное дело)", item = 251513 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 31, haste = 21, mastery = 52, vers = 3 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Интеллект > Скорость > Критический удар > Универсальность > Искусность"] = "Intellect > Haste > Critical Strike > Versatility > Mastery"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Почти все топ-лекари берут «Кузнеца Света»."] = "Almost every top healer takes Lightsmith."
 E["Главное правило"] = "The main rule"
 E["Набирай и трать Силу Света как можно чаще — на этом держится весь урон и лечение."] = "Generate and spend Holy Power as often as possible - all your healing and damage relies on it."
@@ -223,7 +212,6 @@ E["Руна усиления"] = "Augment rune"
 E["Запястья (кузнечное дело)"] = "Wrists (blacksmithing)"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Сила > Критический удар > Скорость > Искусность > Универсальность"] = "Strength > Critical Strike > Haste > Mastery > Versatility"
 E["Почти все топ-танки берут «Кузнеца Света»."] = "Almost every top tank takes Lightsmith."
 E["{s:53600|Shield of the Righteous} должен висеть почти всегда — это твоя основная защита."] = "Keep {s:53600|Shield of the Righteous} up almost all the time - it is your main mitigation."
 E["{s:85673|Word of Glory} — главное лечение. Жми его, когда он бесплатный («Сияющий свет»), а Силу Света оставляй на {s:53600|Shield of the Righteous}."] = "{s:85673|Word of Glory} is your main heal. Cast it when it is free (Shining Light) and keep Holy Power for {s:53600|Shield of the Righteous}."
@@ -239,7 +227,6 @@ E["5. {s:20271|Judgment}, затем {s:432459|Holy Bulwark} при 2 заряд
 E["Скорость + крит"] = "Haste + crit"
 E["Крит + скорость"] = "Crit + haste"
 E["Ступни (кузнечное дело)"] = "Feet (blacksmithing)"
-E["Сила > Искусность > Критический удар > Скорость > Универсальность"] = "Strength > Mastery > Critical Strike > Haste > Versatility"
 E["Все топ-игроки в M+ берут «Вестника солнца»."] = "Every top M+ player takes Herald of the Sun."
 E["Генераторы важнее трат, но Силу Света не переполняй."] = "Generators come before spenders, but never cap Holy Power."
 E["Под {s:31884|Avenging Wrath} и {s:343527|Execution Sentence} трать как можно больше Силы Света."] = "During {s:31884|Avenging Wrath} and {s:343527|Execution Sentence} spend as much Holy Power as you can."

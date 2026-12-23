@@ -8,8 +8,6 @@ ns.BASE[577] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Критический удар > Искусность > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Алдрачийского разорителя».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -62,7 +60,6 @@ ns.BASE[577] = {
         { label = "Левая рука (кузнечное дело)", item = 237840 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 35, haste = 17, mastery = 77, vers = 2 },
-    statWeights = { crit = 1, haste = 0.7, mastery = 0.85, vers = 0.4 },
 }
 
 -- Demon Hunter Vengeance
@@ -70,8 +67,6 @@ ns.BASE[581] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-танки берут «Аннигилятора».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -120,7 +115,6 @@ ns.BASE[581] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 26, haste = 28, mastery = 69, vers = 7 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Demon Hunter Devourer
@@ -128,8 +122,6 @@ ns.BASE[1480] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Скорость > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Опалённого Бездной» (2 из 3), реже «Аннигилятора».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -180,12 +172,9 @@ ns.BASE[1480] = {
         { label = "Ступни (кожевничество)", item = 244569 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 21, haste = 23, mastery = 39, vers = 2 },
-    statWeights = { crit = 0.7, haste = 0.85, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Ловкость > Критический удар > Искусность > Скорость > Универсальность"] = "Agility > Critical Strike > Mastery > Haste > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Почти все топ-игроки в M+ берут «Алдрачийского разорителя»."] = "Almost every top M+ player takes Aldrachi Reaver."
 E["Главное правило"] = "The main rule"
 E["Ярость тратится на {s:162794|Chaos Strike} и {s:188499|Blade Dance}; в облике демона они становятся {s:201427|Annihilation} и {s:210152|Death Sweep}."] = "Spend Fury on {s:162794|Chaos Strike} and {s:188499|Blade Dance}; in demon form they become {s:201427|Annihilation} and {s:210152|Death Sweep}."
@@ -221,7 +210,6 @@ E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Ступни (кожевничество)"] = "Feet (leatherworking)"
 E["Левая рука (кузнечное дело)"] = "Off hand (blacksmithing)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Ловкость > Скорость > Критический удар > Искусность > Универсальность"] = "Agility > Haste > Critical Strike > Mastery > Versatility"
 E["Почти все топ-танки берут «Аннигилятора»."] = "Almost every top tank takes Annihilator."
 E["Стой рядом с врагами: защита держится на ресурсах, которые ты набираешь ударами."] = "Stay close to enemies: your defence depends on resources you build by hitting them."
 E["{s:258920|Immolation Aura} и {s:204596|Sigil of Flame} — на откате. {s:204021|Fiery Brand} и {s:162264|Metamorphosis} — и урон, и защита, жми как можно чаще. {s:203720|Demon Spikes} — когда их нет."] = "{s:258920|Immolation Aura} and {s:204596|Sigil of Flame} on cooldown. {s:204021|Fiery Brand} and {s:162264|Metamorphosis} are both damage and defence - use them as often as possible. {s:203720|Demon Spikes} when they are not available."
@@ -236,7 +224,6 @@ E["5. {s:228477|Soul Cleave} на 3 душах, {s:212084|Fel Devastation} по�
 E["Скорость + крит"] = "Haste + crit"
 E["Крит + универсальность"] = "Crit + versatility"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
-E["Интеллект > Искусность > Скорость > Критический удар > Универсальность"] = "Intellect > Mastery > Haste > Critical Strike > Versatility"
 E["Чаще берут «Опалённого Бездной» (2 из 3), реже «Аннигилятора»."] = "Most take Void-Scarred (2 of 3), the rest Annihilator."
 E["Осколки душ дают ярость и открывают {s:471306|Void Metamorphosis}. Собирай их, пробегая по ним, или {s:1226019|Reap}."] = "Soul Fragments give Fury and unlock {s:471306|Void Metamorphosis}. Collect them by running over them or with {s:1226019|Reap}."
 E["{s:473728|Void Ray} вне {s:471306|Void Metamorphosis} стоит 100 ярости, внутри — на откате. Канал доводи до конца. В {s:471306|Void Metamorphosis} жми {s:1221167|Collapsing Star} как можно чаще."] = "{s:473728|Void Ray} costs 100 Fury outside {s:471306|Void Metamorphosis} and has a cooldown inside it. Always finish the channel. Inside {s:471306|Void Metamorphosis} cast {s:1221167|Collapsing Star} as often as you can."

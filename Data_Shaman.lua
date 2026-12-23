@@ -8,8 +8,6 @@ ns.BASE[262] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Провидца».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[262] = {
         { label = "Ступни (кожевничество)", item = 244577 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 25, haste = 23, mastery = 65, vers = 3 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- Shaman Enhancement
@@ -69,8 +66,6 @@ ns.BASE[263] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Вестника бури».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -125,7 +120,6 @@ ns.BASE[263] = {
         { label = "Левая рука (кузнечное дело)", item = 237850 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 29, haste = 20, mastery = 74, vers = 2 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- Shaman Restoration
@@ -133,8 +127,6 @@ ns.BASE[264] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Критический удар > Универсальность > Скорость > Искусность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Тотемного».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -183,12 +175,9 @@ ns.BASE[264] = {
         { label = "Запястья (кожевничество)", item = 244584 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 32, haste = 15, mastery = 65, vers = 13 },
-    statWeights = { crit = 1, haste = 0.7, mastery = 0.4, vers = 0.85 },
 }
 
 -- English
-E["Интеллект > Искусность > Критический удар > Скорость > Универсальность"] = "Intellect > Mastery > Critical Strike > Haste > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Все топ-игроки в M+ берут «Провидца»."] = "Every top M+ player takes Farseer."
 E["Главное правило"] = "The main rule"
 E["Держи {s:188389|Flame Shock} на цели — тогда {s:51505|Lava Burst} всегда критует. С «Повелителем стихий» не кастуй два {s:51505|Lava Burst} подряд."] = "Keep {s:188389|Flame Shock} on the target so {s:51505|Lava Burst} always crits. With Master of the Elements do not cast two {s:51505|Lava Burst} in a row."
@@ -226,7 +215,6 @@ E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Пояс (кожевничество)"] = "Waist (leatherworking)"
 E["Ступни (кожевничество)"] = "Feet (leatherworking)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Ловкость > Искусность > Критический удар > Скорость > Универсальность"] = "Agility > Mastery > Critical Strike > Haste > Versatility"
 E["Все топ-игроки в M+ берут «Вестника бури»."] = "Every top M+ player takes Stormbringer."
 E["{s:187874|Crash Lightning}, {s:17364|Stormstrike} и {s:60103|Lava Lash} — на откате: «Темп стихий» сбрасывает их за потраченные заряды «Оружия Водоворота»."] = "{s:187874|Crash Lightning}, {s:17364|Stormstrike} and {s:60103|Lava Lash} on cooldown: Elemental Tempo refunds them for each Maelstrom Weapon stack you spend."
 E["Заряды «Оружия Водоворота» трать как можно позже, но не теряй. На 5 — только если больше нечего нажать."] = "Spend Maelstrom Weapon as late as you can without wasting stacks. At 5 only if there is nothing else to press."
@@ -238,7 +226,6 @@ E["От 2 целей вместо {s:318044|Lightning Bolt} — {s:188443|Chain 
 E["Скорость + крит"] = "Haste + crit"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
 E["Левая рука (кузнечное дело)"] = "Off hand (blacksmithing)"
-E["Интеллект > Критический удар > Универсальность > Скорость > Искусность"] = "Intellect > Critical Strike > Versatility > Haste > Mastery"
 E["Почти все топ-лекари берут «Тотемного»."] = "Almost every top healer takes Totemic."
 E["Лечение — по приоритету, а не по кругу. Кулдауны всегда в работе, но не накладывай их на кулдауны другого лекаря без нужды."] = "Healing follows a priority, not a fixed loop. Keep cooldowns rolling, but do not overlap them with another healer's without need."
 E["Ты единственный лекарь с прерыванием — {s:57994|Wind Shear}. Помогай группе кикать."] = "You are the only healer with an interrupt - {s:57994|Wind Shear}. Help your group kick."

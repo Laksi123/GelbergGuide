@@ -8,8 +8,6 @@ ns.BASE[102] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Скорость > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Избранника Элуны» (3 из 4), реже «Хранителя рощи».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -60,7 +58,6 @@ ns.BASE[102] = {
         { label = "Ступни (кожевничество)", item = 244569 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 19, haste = 24, mastery = 26, vers = 3 },
-    statWeights = { crit = 0.7, haste = 0.85, mastery = 1, vers = 0.4 },
 }
 
 -- Druid Feral
@@ -68,8 +65,6 @@ ns.BASE[103] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Искусность > Скорость > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Друида Когтя» (3 из 4), реже «Дикого ловчего».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -119,7 +114,6 @@ ns.BASE[103] = {
         { label = "Ступни (кожевничество)", item = 244569 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 27, haste = 20, mastery = 75, vers = 3 },
-    statWeights = { crit = 0.7, haste = 0.85, mastery = 1, vers = 0.4 },
 }
 
 -- Druid Guardian
@@ -127,8 +121,6 @@ ns.BASE[104] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-танки в M+ берут «Избранника Элуны».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -177,7 +169,6 @@ ns.BASE[104] = {
         { label = "Ступни (кожевничество)", item = 244569 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 29, haste = 28, mastery = 22, vers = 5 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Druid Restoration
@@ -185,8 +176,6 @@ ns.BASE[105] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Искусность > Универсальность > Критический удар" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Дикого ловчего» и играют с обликом кошки.",
     rotation = {
         { title = "Главное правило", lines = {
@@ -238,12 +227,9 @@ ns.BASE[105] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 10, haste = 32, mastery = 44, vers = 7 },
-    statWeights = { crit = 0.4, haste = 1, mastery = 0.85, vers = 0.7 },
 }
 
 -- English
-E["Интеллект > Искусность > Скорость > Критический удар > Универсальность"] = "Intellect > Mastery > Haste > Critical Strike > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Чаще берут «Избранника Элуны» (3 из 4), реже «Хранителя рощи»."] = "Most take Elune's Chosen (3 of 4), the rest Keeper of the Grove."
 E["Главное правило"] = "The main rule"
 E["Держи {s:93402|Sunfire} и {s:8921|Moonfire}; обновляй в последние 30% или в движении."] = "Keep {s:93402|Sunfire} and {s:8921|Moonfire} up; refresh in the last 30% or while moving."
@@ -279,7 +265,6 @@ E["Руна усиления"] = "Augment rune"
 E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Ступни (кожевничество)"] = "Feet (leatherworking)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Ловкость > Искусность > Скорость > Критический удар > Универсальность"] = "Agility > Mastery > Haste > Critical Strike > Versatility"
 E["Чаще берут «Друида Когтя» (3 из 4), реже «Дикого ловчего»."] = "Most take Druid of the Claw (3 of 4), the rest Wildstalker."
 E["Ограничение — энергия, а не глобальный кулдаун. Обновляй кровотечения в последние 30%, раньше — теряешь время."] = "Energy is your limit, not the global cooldown. Refresh bleeds in the last 30%; earlier wastes duration."
 E["{s:5217|Tiger's Fury} усиливает {s:1822|Rake} и {s:1079|Rip} на всё время действия. {s:1822|Rake} из {s:5215|Prowl} даёт «Удар из засады». {s:274837|Feral Frenzy} — только под {s:5217|Tiger's Fury}."] = "{s:5217|Tiger's Fury} snapshots {s:1822|Rake} and {s:1079|Rip}. {s:1822|Rake} from {s:5215|Prowl} gets Pouncing Strikes. {s:274837|Feral Frenzy} only during {s:5217|Tiger's Fury}."
@@ -292,7 +277,6 @@ E["Несколько целей"] = "Multiple targets"
 E["Вместо {s:1079|Rip} — {s:285381|Primal Wrath} (обновляй ниже 6,5 секунды), {s:1243807|Frantic Frenzy} на откате, {s:213764|Swipe} под {s:106951|Berserk} и на «Ясность мысли». {s:1822|Rake} раскидывай, если целей немного."] = "Use {s:285381|Primal Wrath} instead of {s:1079|Rip} (refresh below 6.5 seconds), {s:1243807|Frantic Frenzy} on cooldown, {s:213764|Swipe} during {s:106951|Berserk} and on Clearcasting. Spread {s:1822|Rake} when there are few targets."
 E["Искусность + скорость"] = "Mastery + haste"
 E["Крит + скорость"] = "Crit + haste"
-E["Ловкость > Скорость > Критический удар > Искусность > Универсальность"] = "Agility > Haste > Critical Strike > Mastery > Versatility"
 E["Все топ-танки в M+ берут «Избранника Элуны»."] = "Every top M+ tank takes Elune's Chosen."
 E["Держи хотя бы 1 заряд {s:192081|Ironfur} при физическом уроне. Не трать ярость впустую."] = "Keep at least 1 {s:192081|Ironfur} stack up while taking physical damage. Do not let rage cap."
 E["{s:22812|Barkskin} и {s:61336|Survival Instincts} не накладывай друг на друга. {s:22842|Frenzied Regeneration} — чуть до урона, {s:8936|Regrowth} — на прок «Сна Кенария»."] = "Do not overlap {s:22812|Barkskin} and {s:61336|Survival Instincts}. {s:22842|Frenzied Regeneration} slightly before damage, {s:8936|Regrowth} on Dream of Cenarius procs."
@@ -304,7 +288,6 @@ E["2. {s:77758|Thrash} до 3 зарядов, {s:204066|Lunar Beam}."] = "2. {s:
 E["4. {s:6807|Maul}, если ярости меньше 60 и {s:192081|Ironfur} не нужен."] = "4. {s:6807|Maul} if you have less than 60 rage and do not need {s:192081|Ironfur}."
 E["5. {s:8921|Moonfire} как заполнитель."] = "5. {s:8921|Moonfire} as filler."
 E["Скорость + крит"] = "Haste + crit"
-E["Интеллект > Скорость > Искусность > Универсальность > Критический удар"] = "Intellect > Haste > Mastery > Versatility > Critical Strike"
 E["Почти все топ-лекари берут «Дикого ловчего» и играют с обликом кошки."] = "Almost every top healer takes Wildstalker and weaves Cat Form."
 E["Держи {s:33763|Lifebloom} всегда (обычно на танке), обновляй в последние 4,5 секунды."] = "Keep {s:33763|Lifebloom} up at all times (usually on the tank), refresh in its last 4.5 seconds."
 E["Вешай лечение заранее, до урона. Когда спокойно — уходи в кошку и наноси урон."] = "Pre-apply HoTs before damage lands. When things are calm, go Cat Form and deal damage."

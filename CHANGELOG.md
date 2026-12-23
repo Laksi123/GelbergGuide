@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0
+- Stat priority: separate order for raid, Mythic+ and delves where the guides differ, for all 40 specs (source: Icy Veins, patch 12.1.7). Equal stats and caps are shown, e.g. "Haste (up to 22%)"
+- The order follows your hero talents for specs where it matters (Blood, Balance, Enhancement, Holy Paladin, Discipline); tanks see a survival order and a damage order
+- Gear analysis and crafting advice now use the order of the selected mode, including the one you typed yourself
+- Hero talent names for your class are taken from the game client
+
 ## 0.15.0
 - Talents: ready import strings for all 40 specs, separate for raid, Mythic+ and delves (source: Icy Veins, patch 12.1.7). Your own saved builds are shown next to them, the build you are using is marked
 - BiS: separate lists for raid and Mythic+, with a switch to the overall list; crafted and catalyst items are marked

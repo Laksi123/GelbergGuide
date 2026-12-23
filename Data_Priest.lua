@@ -8,8 +8,6 @@ ns.BASE[256] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Искусность > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще всего берут «Оракула», реже «Ткача Бездны».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -60,7 +58,6 @@ ns.BASE[256] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 21, haste = 32, mastery = 38, vers = 4 },
-    statWeights = { crit = 0.7, haste = 1, mastery = 0.85, vers = 0.4 },
 }
 
 -- Priest Holy
@@ -68,8 +65,6 @@ ns.BASE[257] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Оракула».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -119,7 +114,6 @@ ns.BASE[257] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 24, haste = 27, mastery = 21, vers = 10 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Priest Shadow
@@ -127,8 +121,6 @@ ns.BASE[258] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Скорость > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Архонта» (примерно 3 из 4), реже «Ткача Бездны».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -180,12 +172,9 @@ ns.BASE[258] = {
         { label = "Пояс (портняжное дело)", item = 239649 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 21, haste = 26, mastery = 18, vers = 2 },
-    statWeights = { crit = 0.7, haste = 0.85, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Интеллект > Скорость > Искусность > Критический удар > Универсальность"] = "Intellect > Haste > Mastery > Critical Strike > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Чаще всего берут «Оракула», реже «Ткача Бездны»."] = "Most take Oracle, some take Voidweaver."
 E["Главное правило"] = "The main rule"
 E["Искупление лечит раненых союзников от твоего урона. В M+ один {s:194509|Power Word: Radiance} накрывает всю группу."] = "Atonement heals injured allies from your damage. In M+ a single {s:194509|Power Word: Radiance} covers the whole group."
@@ -223,7 +212,6 @@ E["Запястья (портняжное дело)"] = "Wrists (tailoring)"
 E["Пояс (портняжное дело)"] = "Waist (tailoring)"
 E["Спина (портняжное дело)"] = "Back (tailoring)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Интеллект > Скорость > Критический удар > Искусность > Универсальность"] = "Intellect > Haste > Critical Strike > Mastery > Versatility"
 E["Почти все топ-лекари берут «Оракула»."] = "Almost every top healer takes Oracle."
 E["Основа лечения в M+ — {s:2050|Holy Word: Serenity}. После него следующая {s:2061|Flash Heal} становится «Благословением» — трать её быстро."] = "The core of M+ healing is {s:2050|Holy Word: Serenity}. After it your next {s:2061|Flash Heal} becomes Benediction - spend it quickly."
 E["Весь цикл простой: {s:2050|Holy Word: Serenity}, {s:33076|Prayer of Mending} и {s:2061|Flash Heal}."] = "The whole loop is simple: {s:2050|Holy Word: Serenity}, {s:33076|Prayer of Mending} and {s:2061|Flash Heal}."
@@ -237,7 +225,6 @@ E["{s:200183|Apotheosis} — главный кулдаун: жми как мож
 E["Крит + универсальность"] = "Crit + versatility"
 E["Универсальность + скорость"] = "Versatility + haste"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
-E["Интеллект > Искусность > Скорость > Критический удар > Универсальность"] = "Intellect > Mastery > Haste > Critical Strike > Versatility"
 E["Чаще берут «Архонта» (примерно 3 из 4), реже «Ткача Бездны»."] = "Most take Archon (about 3 of 4), the rest Voidweaver."
 E["Ставь периодические заклинания до {s:228260|Voidform}, чтобы не тратить на них время в окне."] = "Apply your DoTs before {s:228260|Voidform} so you do not waste time on them inside the window."
 E["Обновляй {s:34914|Vampiric Touch} и {s:589|Shadow Word: Pain} в последние 30% длительности. В движении — мгновенные: {s:335467|Shadow Word: Madness}, {s:589|Shadow Word: Pain}, {s:32379|Shadow Word: Death}, {s:1227280|Tentacle Slam}."] = "Refresh {s:34914|Vampiric Touch} and {s:589|Shadow Word: Pain} in the last 30% of their duration. While moving use instants: {s:335467|Shadow Word: Madness}, {s:589|Shadow Word: Pain}, {s:32379|Shadow Word: Death}, {s:1227280|Tentacle Slam}."

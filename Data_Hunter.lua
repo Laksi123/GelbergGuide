@@ -8,8 +8,6 @@ ns.BASE[253] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Вожака стаи».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[253] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 40, haste = 11, mastery = 77, vers = 4 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- Hunter Marksmanship
@@ -69,8 +66,6 @@ ns.BASE[254] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Критический удар > Искусность > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Часового».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -122,7 +117,6 @@ ns.BASE[254] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 45, haste = 11, mastery = 22, vers = 4 },
-    statWeights = { crit = 1, haste = 0.7, mastery = 0.85, vers = 0.4 },
 }
 
 -- Hunter Survival
@@ -130,8 +124,6 @@ ns.BASE[255] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Часового».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -184,12 +176,9 @@ ns.BASE[255] = {
         { label = "Кольцо (ювелирное дело)", item = 240949 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 34, haste = 21, mastery = 33, vers = 2 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Ловкость > Искусность > Критический удар > Скорость > Универсальность"] = "Agility > Mastery > Critical Strike > Haste > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Все топ-игроки в M+ берут «Вожака стаи»."] = "Every top M+ player takes Pack Leader."
 E["Главное правило"] = "The main rule"
 E["У {s:217200|Barbed Shot} и {s:34026|Kill Command} по 2 заряда — не давай им копиться."] = "{s:217200|Barbed Shot} and {s:34026|Kill Command} have 2 charges each - do not let them cap."
@@ -227,7 +216,6 @@ E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Пояс (кожевничество)"] = "Waist (leatherworking)"
 E["Спина (портняжное дело)"] = "Back (tailoring)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Ловкость > Критический удар > Искусность > Скорость > Универсальность"] = "Agility > Critical Strike > Mastery > Haste > Versatility"
 E["Почти все топ-игроки в M+ берут «Часового»."] = "Almost every top M+ player takes Sentinel."
 E["Кулдауны всегда в работе: {s:19434|Aimed Shot} никогда не должен стоять на 2 зарядах, {s:257044|Rapid Fire} — на откате."] = "Keep cooldowns rolling: {s:19434|Aimed Shot} should never sit at 2 charges, {s:257044|Rapid Fire} on cooldown."
 E["Не переполняй «Точные выстрелы». В движении стреляй {s:185358|Arcane Shot} или {s:56641|Steady Shot}."] = "Do not overcap Precise Shots. While moving use {s:185358|Arcane Shot} or {s:56641|Steady Shot}."

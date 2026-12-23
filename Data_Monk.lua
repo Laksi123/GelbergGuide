@@ -8,8 +8,6 @@ ns.BASE[268] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Критический удар > Универсальность > Искусность > Скорость" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-танки берут «Мастера гармонии».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[268] = {
         { label = "Кольцо (ювелирное дело)", item = 251513 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 36, haste = 7, mastery = 27, vers = 16 },
-    statWeights = { crit = 1, haste = 0.4, mastery = 0.7, vers = 0.85 },
 }
 
 -- Monk Mistweaver
@@ -69,8 +66,6 @@ ns.BASE[270] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Искусность > Критический удар > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Проводника Небожителей».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -123,12 +118,9 @@ ns.BASE[270] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 19, haste = 31, vers = 6 },
-    statWeights = { crit = 0.7, haste = 1, mastery = 0.85, vers = 0.4 },
 }
 
 -- English
-E["Ловкость > Критический удар > Универсальность > Искусность > Скорость"] = "Agility > Critical Strike > Versatility > Mastery > Haste"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Почти все топ-танки берут «Мастера гармонии»."] = "Almost every top tank takes Master of Harmony."
 E["Главное правило"] = "The main rule"
 E["Держи {s:322120|Shuffle} — он сильно усиливает пошатывание; его дают основные удары."] = "Keep {s:322120|Shuffle} up - it greatly improves Stagger; your core abilities provide it."
@@ -163,7 +155,6 @@ E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Ступни (кожевничество)"] = "Feet (leatherworking)"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Интеллект > Скорость > Искусность > Критический удар > Универсальность"] = "Intellect > Haste > Mastery > Critical Strike > Versatility"
 E["Почти все топ-лекари берут «Проводника Небожителей»."] = "Almost every top healer takes Conduit of the Celestials."
 E["Держи способности на откате весь бой, а большие кулдауны планируй под механики."] = "Keep abilities on cooldown all fight and plan big cooldowns around mechanics."
 E["Удары нужны, чтобы сбрасывать {s:107428|Rising Sun Kick} — он продлевает {s:115151|Renewing Mist}."] = "Your strikes reset {s:107428|Rising Sun Kick}, which keeps {s:115151|Renewing Mist} going."

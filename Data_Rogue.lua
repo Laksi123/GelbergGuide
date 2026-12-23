@@ -8,8 +8,6 @@ ns.BASE[259] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Критический удар > Скорость > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Топ-игроки делятся почти поровну: «Связанный судьбой» чуть чаще, чем «Ловец смерти».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -62,7 +60,6 @@ ns.BASE[259] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 41, haste = 26, mastery = 43, vers = 3 },
-    statWeights = { crit = 1, haste = 0.85, mastery = 0.7, vers = 0.4 },
 }
 
 -- Rogue Outlaw
@@ -70,8 +67,6 @@ ns.BASE[260] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Критический удар > Скорость > Универсальность > Искусность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Обманщика».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -125,7 +120,6 @@ ns.BASE[260] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 36, haste = 25, mastery = 15, vers = 11 },
-    statWeights = { crit = 1, haste = 0.85, mastery = 0.4, vers = 0.7 },
 }
 
 -- Rogue Subtlety
@@ -133,8 +127,6 @@ ns.BASE[261] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Ловкость > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Обманщика».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -185,12 +177,9 @@ ns.BASE[261] = {
         { label = "Левая рука (кузнечное дело)", item = 237837 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 32, haste = 23, mastery = 90, vers = 3 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Ловкость > Критический удар > Скорость > Искусность > Универсальность"] = "Agility > Critical Strike > Haste > Mastery > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Топ-игроки делятся почти поровну: «Связанный судьбой» чуть чаще, чем «Ловец смерти»."] = "Top players are split almost evenly: Fatebound slightly more often than Deathstalker."
 E["Главное правило"] = "The main rule"
 E["Держи {s:703|Garrote} и {s:1943|Rupture} на основной цели и как можно дольше бафф {s:32645|Envenom}."] = "Keep {s:703|Garrote} and {s:1943|Rupture} on your main target and keep the {s:32645|Envenom} buff up as much as possible."
@@ -229,7 +218,6 @@ E["Ступни (кожевничество)"] = "Feet (leatherworking)"
 E["Левая рука (кузнечное дело)"] = "Off hand (blacksmithing)"
 E["Спина (портняжное дело)"] = "Back (tailoring)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Ловкость > Критический удар > Скорость > Универсальность > Искусность"] = "Agility > Critical Strike > Haste > Versatility > Mastery"
 E["Почти все топ-игроки в M+ берут «Обманщика»."] = "Almost every top M+ player takes Trickster."
 E["Всегда что-то жми: чем чище игра, тем быстрее «Неугомонные клинки» откатывают кулдауны."] = "Always be pressing something: the cleaner you play, the faster Restless Blades brings cooldowns back."
 E["{s:13750|Adrenaline Rush} — главный кулдаун. {s:381989|Keep It Rolling} продлевает {s:315508|Roll the Bones} на 30 секунд. {s:1277933|Preparation} сбрасывает кулдауны — копи под сильные моменты."] = "{s:13750|Adrenaline Rush} is your main cooldown. {s:381989|Keep It Rolling} extends {s:315508|Roll the Bones} by 30 seconds. {s:1277933|Preparation} resets cooldowns - save it for damage windows."
@@ -244,7 +232,6 @@ E["Крит + универсальность"] = "Crit + versatility"
 E["Универсальность + крит"] = "Versatility + crit"
 E["Пояс (кожевничество)"] = "Waist (leatherworking)"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
-E["Ловкость > Искусность > Критический удар > Скорость > Универсальность"] = "Agility > Mastery > Critical Strike > Haste > Versatility"
 E["Все топ-игроки в M+ берут «Обманщика»."] = "Every top M+ player takes Trickster."
 E["Добивающие удары — от 6 приёмов. Оставайся в незаметности, когда можешь."] = "Use finishers at 6+ combo points. Stay in Stealth when you can."
 E["{s:121471|Shadow Blades} и {s:185313|Shadow Dance} — вместе; на каждое окно {s:121471|Shadow Blades} держи 2 заряда {s:185313|Shadow Dance}. Главные кулдауны: {s:280719|Secret Technique}, {s:185313|Shadow Dance}, {s:121471|Shadow Blades}."] = "Use {s:121471|Shadow Blades} and {s:185313|Shadow Dance} together; have 2 {s:185313|Shadow Dance} charges for each {s:121471|Shadow Blades} window. Your real cooldowns: {s:280719|Secret Technique}, {s:185313|Shadow Dance}, {s:121471|Shadow Blades}."

@@ -8,8 +8,6 @@ ns.BASE[250] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-танки берут «Сан'лейн».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -60,7 +58,6 @@ ns.BASE[250] = {
         { label = "Ступни (кузнечное дело)", item = 237828 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 27, haste = 29, mastery = 51, vers = 6 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Death Knight Frost
@@ -68,8 +65,6 @@ ns.BASE[251] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Все топ-игроки в M+ берут «Вестника смерти».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -122,7 +117,6 @@ ns.BASE[251] = {
         { label = "Кольцо (ювелирное дело)", item = 251513 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 30, haste = 21, mastery = 69, vers = 2 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- Death Knight Unholy
@@ -130,8 +124,6 @@ ns.BASE[252] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Сила > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Сан'лейн».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -183,12 +175,9 @@ ns.BASE[252] = {
         { label = "Кольцо (ювелирное дело)", item = 251513 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 31, haste = 19, mastery = 61, vers = 2 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Сила > Скорость > Критический удар > Искусность > Универсальность"] = "Strength > Haste > Critical Strike > Mastery > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Почти все топ-танки берут «Сан'лейн»."] = "Almost every top tank takes San'layn."
 E["Главное правило"] = "The main rule"
 E["{s:49998|Death Strike} — чтобы не умереть или когда силы рун больше 75. Держи не меньше 5 зарядов {s:195181|Bone Shield}."] = "{s:49998|Death Strike} to avoid dying or above 75 Runic Power. Keep at least 5 {s:195181|Bone Shield} charges."
@@ -225,7 +214,6 @@ E["Запястья (кузнечное дело)"] = "Wrists (blacksmithing)"
 E["Кисти рук (кузнечное дело)"] = "Hands (blacksmithing)"
 E["Ступни (кузнечное дело)"] = "Feet (blacksmithing)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Сила > Искусность > Критический удар > Скорость > Универсальность"] = "Strength > Mastery > Critical Strike > Haste > Versatility"
 E["Все топ-игроки в M+ берут «Вестника смерти»."] = "Every top M+ player takes Deathbringer."
 E["Руны трать на {s:49020|Obliterate} и {s:207230|Frostscythe} (их усиливает «Машина смерти»), силу рун — на {s:49143|Frost Strike} и {s:194913|Glacial Advance}."] = "Spend runes on {s:49020|Obliterate} and {s:207230|Frostscythe} (boosted by Killing Machine), Runic Power on {s:49143|Frost Strike} and {s:194913|Glacial Advance}."
 E["{s:49184|Howling Blast} — только с проком «Изморози». {s:51271|Pillar of Frost} — на откате, {s:279302|Frostwyrm's Fury} — сразу после него. Не забывай {s:439843|Reaper's Mark}."] = "{s:49184|Howling Blast} only with a Rime proc. {s:51271|Pillar of Frost} on cooldown, {s:279302|Frostwyrm's Fury} right after it. Do not forget {s:439843|Reaper's Mark}."

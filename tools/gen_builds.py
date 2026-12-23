@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Собирает Data_Builds.lua (таланты, BiS и аксессуары по режимам) из tools/builds/*.txt.
+"""Собирает Data_Builds.lua (таланты, BiS, аксессуары и порядок характеристик по режимам) из tools/builds/*.txt.
 tal.txt: ключ, код импорта ({n} = n букв A), контрольная сумма.  uq.txt: ID предметов.  bis.txt: наборы (двухбуквенные коды ID)."""
 import re, sys
 from pathlib import Path
@@ -51,6 +51,7 @@ PLAN = {
 'fury-warrior':[b('r',ST,"Убийца"),b('r',CL,"Убийца"),b('md',STD,"Горный тан")],
 'protection-warrior':[b('r',ST,"Колосс"),b('rm',AOE,"Горный тан"),b('d',STD,"Горный тан")],
 }
+HERO = {"Ткач Бездны": 18, "Архонт": 19, "Оракул": 20, "Друид Когтя": 21, "Дикий ловчий": 22, "Хранитель рощи": 23, "Избранник Элуны": 24, "Сан'лейн": 31, "Всадник Апокалипсиса": 32, "Вестник смерти": 33, "Опалённый Скверной": 34, "Алдрачийский разоритель": 35, "Командир чешуи": 36, "Формирователь пламени": 37, "Хранитель времени": 38, "Солнечная ярость": 39, "Заклинатель": 40, "Морозный огонь": 41, "Часовой": 42, "Вожак стаи": 43, "Тёмный следопыт": 44, "Храмовник": 48, "Кузнец Света": 49, "Вестник солнца": 50, "Обманщик": 51, "Связанный судьбой": 52, "Ловец смерти": 53, "Тотемный": 54, "Вестник бури": 55, "Провидец": 56, "Жнец душ": 57, "Адский призыватель": 58, "Демонопоклонник": 59, "Убийца": 60, "Горный тан": 61, "Колосс": 62, "Проводник Небожителей": 64, "Шадо-Пан": 65, "Мастер гармонии": 66, "Аннигилятор": 124, "Опалённый Бездной": 126}
 SLOTS = "HEAD NECK SHOULDER BACK CHEST WRIST HANDS WAIST LEGS FEET FINGER1 FINGER2 TRINKET1 TRINKET2 MAINHAND OFFHAND".split()
 CRAFT = "237828 237834 237837 237840 237850 239648 239649 239656 240949 244569 244572 244573 244576 244577 244581 244584 245769 251513".split()
 CAT = "271454 271455 271456 271457 271459 271463 271464 271465 271466 271468 271472 271473 271474 271475 271477 271481 271482 271483 271484 271486 271490 271491 271492 271493 271495 271499 271500 271501 271502 271504 271508 271509 271510 271511 271513 271517 271518 271519 271520 271522 271526 271527 271528 271529 271531 271535 271536 271537 271538 271540 271544 271545 271547 271549 271554 271555 271556 271558 271562 271563 271564 271565 271567 281236 281238".split()
@@ -58,6 +59,31 @@ def H(s):
     h = 0
     for c in s: h = (h * 31 + ord(c)) % 65521
     return format(h, 'x')
+# stats.txt: спек|режим=порядок ...|номер героя:...|dmg:...   c крит, h скорость, m искусность, v универсальность; h:22 — до 22%, h:r700 — до 700 рейтинга
+stats = {}
+def order(o):
+    ks = re.findall(r'[chmv]', re.sub(r':r?\d+', '', o))
+    if set(ks) != set('chmv') or not re.fullmatch(r'[chmv](:r?\d+)?([>=][chmv](:r?\d+)?)*', o): sys.exit("характеристики: " + o)
+    return o
+for l in (D / "stats.txt").read_text().splitlines():
+    n, *parts = l.split('|'); d = stats[n] = {}
+    for p in parts:
+        k, body = p.split(':', 1) if re.match(r'(\d+|dmg):', p) else ('main', p)
+        d[k] = {c: order(o) for c, o in (x.split('=', 1) for x in body.split())}
+if set(stats) != set(ID): sys.exit("характеристики есть не у всех спеков")
+def tbl(t): return '{ ' + ', '.join(f'{c} = "{o}"' for c, o in t.items()) + ' }'
+STR = 'paladin warrior death-knight'.split(); AGI = 'hunter rogue feral guardian enhancement brewmaster windwalker havoc vengeance'.split()
+def main_stat(n):
+    if n in ('holy-paladin', 'devourer-demon-hunter'): return 'int'
+    if any(x in n for x in STR): return 'str'
+    if any(x in n for x in AGI): return 'agi'
+    return 'int'
+def stat_lua(n, d):
+    o = [f'main = "{main_stat(n)}"', 'stats = ' + tbl(d['main'])]
+    if 'dmg' in d: o.append('damage = ' + tbl(d['dmg']))
+    h = [f'[{k}] = {tbl(v)}' for k, v in d.items() if k.isdigit()]
+    if h: o.append('hero = { ' + ', '.join(h) + ' }')
+    return '{ ' + ', '.join(o) + ' }'
 tal = {}
 for l in (D / "tal.txt").read_text().splitlines():
     k, c, h = l.split(); c = re.sub(r'\{(\d+)\}', lambda m: 'A' * int(m[1]), c)
@@ -73,8 +99,8 @@ out = [f'-- GelbergGuide: таланты, BiS и аксессуары по ре�
  'ns.ITEM_KIND = {}',
  'for _, id in ipairs({ ' + ', '.join(CRAFT) + ' }) do ns.ITEM_KIND[id] = "craft" end',
  'for _, id in ipairs({ ' + ', '.join(CAT) + ' }) do ns.ITEM_KIND[id] = "catalyst" end', '',
- 'local function Set(spec, talents, trinkets, bis)', '    local d = ns.BASE[spec]', '    if not d then return end',
- '    d.talents, d.trinkets, d.bis = talents, trinkets, bis', 'end', '']
+ 'local function Set(spec, talents, trinkets, bis, order)', '    local d = ns.BASE[spec]', '    if not d then return end',
+ '    d.talents, d.trinkets, d.bis, d.order = talents, trinkets, bis, order', 'end', '']
 for l in (D / "bis.txt").read_text().splitlines():
     n, a, m, r, t = l.rsplit(' #', 1)[0].split('|')
     a = [dec[x] for x in a.split()]
@@ -90,7 +116,7 @@ for l in (D / "bis.txt").read_text().splitlines():
     for c, p in zip(codes, plan):
         for x in p[0]:
             if (x, c) in seen: continue
-            seen.add((x, c)); hero = f', hero = "{p[2]}"' if len(p) > 2 else ''
+            seen.add((x, c)); hero = f', hero = {HERO[p[2]]}' if len(p) > 2 else ''
             out.append(f'    {{ context = "{CTX[x]}", kind = "{p[1]}"{hero}, string = "{c}" }},')
     out.append('}, {')
     tt = {}
@@ -105,6 +131,6 @@ for l in (D / "bis.txt").read_text().splitlines():
     out.append('}, {')
     for c in ('all', 'mplus', 'raid'):
         out.append(f'    {c} = {{ ' + ', '.join(f'{s} = {v}' for s, v in zip(SLOTS, sets[c]) if v) + ' },')
-    out.append('})'); out.append('')
+    out.append('}, ' + stat_lua(n, stats[n]) + ')'); out.append('')
 (R / "Data_Builds.lua").write_text('\n'.join(out), encoding='utf-8')
 print("ok", len(out))

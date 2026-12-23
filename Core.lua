@@ -97,14 +97,125 @@ function ns.GetPlayerSpecID()
     return (ns.API.GetSpecializationInfo(idx))
 end
 
-function ns.GetHeroName()
+-- Деревья героических талантов: номер -> запасное имя, если игра не отдала своё
+ns.HERO = {
+    [18] = L("Ткач Бездны"),
+    [19] = L("Архонт"),
+    [20] = L("Оракул"),
+    [21] = L("Друид Когтя"),
+    [22] = L("Дикий ловчий"),
+    [23] = L("Хранитель рощи"),
+    [24] = L("Избранник Элуны"),
+    [31] = L("Сан'лейн"),
+    [32] = L("Всадник Апокалипсиса"),
+    [33] = L("Вестник смерти"),
+    [34] = L("Опалённый Скверной"),
+    [35] = L("Алдрачийский разоритель"),
+    [36] = L("Командир чешуи"),
+    [37] = L("Формирователь пламени"),
+    [38] = L("Хранитель времени"),
+    [39] = L("Солнечная ярость"),
+    [40] = L("Заклинатель"),
+    [41] = L("Морозный огонь"),
+    [42] = L("Часовой"),
+    [43] = L("Вожак стаи"),
+    [44] = L("Тёмный следопыт"),
+    [48] = L("Храмовник"),
+    [49] = L("Кузнец Света"),
+    [50] = L("Вестник солнца"),
+    [51] = L("Обманщик"),
+    [52] = L("Связанный судьбой"),
+    [53] = L("Ловец смерти"),
+    [54] = L("Тотемный"),
+    [55] = L("Вестник бури"),
+    [56] = L("Провидец"),
+    [57] = L("Жнец душ"),
+    [58] = L("Адский призыватель"),
+    [59] = L("Демонопоклонник"),
+    [60] = L("Убийца"),
+    [61] = L("Горный тан"),
+    [62] = L("Колосс"),
+    [64] = L("Проводник Небожителей"),
+    [65] = L("Шадо-Пан"),
+    [66] = L("Мастер гармонии"),
+    [124] = L("Аннигилятор"),
+    [126] = L("Опалённый Бездной"),
+}
+-- те же имена в других падежах: встречаются в текстах гайда
+local HERO_FORMS = {
+    ["Вестника смерти"] = 33,
+    ["Алдрачийского разорителя"] = 35,
+    ["Аннигилятора"] = 124,
+    ["Опалённого Бездной"] = 126,
+    ["Избранника Элуны"] = 24,
+    ["Хранителя рощи"] = 23,
+    ["Друида Когтя"] = 21,
+    ["Дикого ловчего"] = 22,
+    ["Командира чешуи"] = 36,
+    ["Формирователя пламени"] = 37,
+    ["Хранителя времени"] = 38,
+    ["Вожака стаи"] = 43,
+    ["Часового"] = 42,
+    ["Солнечную ярость"] = 39,
+    ["Заклинателя"] = 40,
+    ["Мастера гармонии"] = 66,
+    ["Проводника Небожителей"] = 64,
+    ["Кузнеца Света"] = 49,
+    ["Вестника солнца"] = 50,
+    ["Оракула"] = 20,
+    ["Ткача Бездны"] = 18,
+    ["Архонта"] = 19,
+    ["Обманщика"] = 51,
+    ["Провидца"] = 56,
+    ["Вестника бури"] = 55,
+    ["Тотемного"] = 54,
+    ["Жнеца душ"] = 57,
+    ["Адского призывателя"] = 58,
+    ["Демонопоклонника"] = 59,
+    ["Демонопоклоннику"] = 59,
+    ["Убийцу"] = 60,
+    ["Горного тана"] = 61,
+    ["Горным таном"] = 61,
+}
+
+function ns.GetHeroID()
     if not (C_ClassTalents and C_ClassTalents.GetActiveHeroTalentSpec) then return nil end
-    local ok, subTreeID = pcall(C_ClassTalents.GetActiveHeroTalentSpec)
-    if not ok or not subTreeID then return nil end
-    local configID = C_ClassTalents.GetActiveConfigID and C_ClassTalents.GetActiveConfigID()
+    local ok, id = pcall(C_ClassTalents.GetActiveHeroTalentSpec)
+    return ok and id or nil
+end
+
+-- официальное имя на языке клиента
+local heroCache = {}
+local function OfficialHero(id)
+    if heroCache[id] then return heroCache[id] end
+    local configID = C_ClassTalents and C_ClassTalents.GetActiveConfigID and C_ClassTalents.GetActiveConfigID()
     if not configID or not (C_Traits and C_Traits.GetSubTreeInfo) then return nil end
-    local ok2, info = pcall(C_Traits.GetSubTreeInfo, configID, subTreeID)
-    if ok2 and info then return info.name end
+    local ok, info = pcall(C_Traits.GetSubTreeInfo, configID, id)
+    local name = ok and info and info.name
+    if name and name ~= "" then heroCache[id] = name return name end
+end
+
+function ns.HeroName(id)
+    return id and (OfficialHero(id) or ns.HERO[id])
+end
+
+function ns.GetHeroName() return ns.HeroName(ns.GetHeroID()) end
+
+-- в тексте гайда ставит имена из игры вместо переведённых вручную
+local heroByName
+function ns.HeroText(text)
+    if type(text) ~= "string" then return text end
+    if not heroByName then
+        heroByName = {}
+        for id, name in pairs(ns.HERO) do heroByName[name] = id end
+        for name, id in pairs(HERO_FORMS) do heroByName[name] = id end
+    end
+    return (text:gsub("«(.-)»", function(name)
+        local id = heroByName[name]
+        local real = id and OfficialHero(id)
+        -- имя совпало с игрой: оставляем как есть, с правильным падежом
+        if real and real ~= ns.HERO[id] then return "«" .. real .. "»" end
+    end))
 end
 
 ----------------------------------------------------------------------
@@ -143,11 +254,121 @@ local function ByContext(t, ctx)
     return t.all
 end
 
+-- Порядок характеристик. Код: c крит, h скорость, m искусность, v универсальность;
+-- «=» — равны, «h:22» — до 22%, «h:r700» — до 700 рейтинга.
+local STAT_OF = { c = "crit", h = "haste", m = "mastery", v = "vers" }
+local STAT_TEXT = { crit = L("Критический удар"), haste = L("Скорость"), mastery = L("Искусность"), vers = L("Универсальность") }
+local MAIN_TEXT = { str = L("Сила"), agi = L("Ловкость"), int = L("Интеллект") }
+
+-- код -> { { {k="haste", cap=22}, {k="crit"} }, ... }: группы равных по важности
+local function ParseOrder(code)
+    local groups = {}
+    for part in code:gmatch("[^>]+") do
+        local g = {}
+        for one in part:gmatch("[^=]+") do
+            local k, r, n = one:match("^(%a):?(r?)(%d*)$")
+            if k and STAT_OF[k] then
+                g[#g + 1] = { k = STAT_OF[k], cap = r == "" and tonumber(n) or nil, rating = r == "r" and tonumber(n) or nil }
+            end
+        end
+        if #g > 0 then groups[#groups + 1] = g end
+    end
+    return groups
+end
+
+-- порядок, который игрок вписал сам: ищем в тексте названия характеристик
+local function ParseText(text)
+    local groups, seen, n = {}, {}, 0
+    for part in text:gmatch("[^>]+") do
+        local g = {}
+        for one in part:gmatch("[^=]+") do
+            for k, name in pairs(STAT_TEXT) do
+                if not seen[k] and one:find(name, 1, true) then
+                    seen[k] = true
+                    n = n + 1
+                    g[#g + 1] = { k = k }
+                end
+            end
+        end
+        if #g > 0 then groups[#groups + 1] = g end
+    end
+    return n >= 2 and groups or nil
+end
+
+function ns.FormatOrder(specID, code)
+    local out = {}
+    local o = Base(specID).order
+    if o and MAIN_TEXT[o.main] then out[1] = MAIN_TEXT[o.main] end
+    for _, g in ipairs(ParseOrder(code)) do
+        local t = {}
+        for i, s in ipairs(g) do
+            t[i] = STAT_TEXT[s.k]
+            if s.cap then t[i] = t[i] .. string.format(L(" (до %d%%)"), s.cap) end
+            if s.rating then t[i] = t[i] .. string.format(L(" (до %d рейтинга)"), s.rating) end
+        end
+        out[#out + 1] = table.concat(t, " = ")
+    end
+    return table.concat(out, " > ")
+end
+
+-- встроенный код: сначала под твои героические таланты, потом под режим
+function ns.StatCode(specID, ctx)
+    local o = Base(specID).order
+    if not o then return nil end
+    if o.hero and specID == ns.GetPlayerSpecID() then
+        local id = ns.GetHeroID()
+        local v = id and ByContext(o.hero[id], ctx)
+        if v then return v, id end
+    end
+    return ByContext(o.stats, ctx)
+end
+
 function ns.GetStats(specID, ctx)
     local c = Custom(specID)
     local v = c and ByContext(c.stats, ctx)
     if v ~= nil then return v, true end
-    return ByContext(Base(specID).stats, ctx), false
+    local code, hero = ns.StatCode(specID, ctx)
+    return code and ns.FormatOrder(specID, code), false, hero
+end
+
+-- порядок для танков, если важнее урон
+function ns.GetDamageStats(specID, ctx)
+    local o = Base(specID).order
+    local code = o and ByContext(o.damage, ctx)
+    return code and ns.FormatOrder(specID, code)
+end
+
+-- вес характеристик по порядку: первая 1, вторая 0.85, третья 0.7, четвёртая 0.4; равные получают среднее
+local PLACE = { 1, 0.85, 0.7, 0.4 }
+function ns.StatWeights(specID, ctx, cur)
+    local c = Custom(specID)
+    local text = c and ByContext(c.stats, ctx)
+    local groups = text and ParseText(text)
+    if not groups then
+        local code = ns.StatCode(specID, ctx)
+        groups = code and ParseOrder(code)
+    end
+    if not groups then return { crit = 1, haste = 1, mastery = 1, vers = 0.5 } end
+    local w, place = {}, 0
+    local last = {}
+    for i, g in ipairs(groups) do for _, s in ipairs(g) do last[s.k] = i end end
+    for i, g in ipairs(groups) do
+        local take = {}
+        for _, s in ipairs(g) do
+            local full = s.cap and cur and cur[s.k] and cur[s.k] >= s.cap
+            -- порог набран: характеристика уходит на своё второе место в списке
+            if not w[s.k] and not (full and last[s.k] > i) then take[#take + 1] = { k = s.k, full = full } end
+        end
+        local sum = 0
+        for n = 1, #take do sum = sum + (PLACE[place + n] or 0.4) end
+        for _, t in ipairs(take) do
+            w[t.k] = sum / #take
+            if t.full then w[t.k] = w[t.k] * 0.6 end
+        end
+        place = place + #take
+    end
+    for k in pairs(STAT_TEXT) do w[k] = w[k] or 0.4 end
+    return w
 end
 
 function ns.SetStats(specID, ctx, text)

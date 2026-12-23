@@ -8,8 +8,6 @@ ns.BASE[1467] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Критический удар > Искусность > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-игроки в M+ берут «Командира чешуи».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -61,7 +59,6 @@ ns.BASE[1467] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 28, haste = 17, mastery = 48, vers = 3 },
-    statWeights = { crit = 1, haste = 0.7, mastery = 0.85, vers = 0.4 },
 }
 
 -- Evoker Preservation
@@ -69,8 +66,6 @@ ns.BASE[1468] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Скорость > Критический удар > Искусность > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Почти все топ-лекари берут «Формирователя пламени».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -122,7 +117,6 @@ ns.BASE[1468] = {
         { label = "Спина (портняжное дело)", item = 239656 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 23, haste = 23, mastery = 44, vers = 11 },
-    statWeights = { crit = 0.85, haste = 1, mastery = 0.7, vers = 0.4 },
 }
 
 -- Evoker Augmentation
@@ -130,8 +124,6 @@ ns.BASE[1473] = {
     source = "murlok.io, Method.gg",
     updated = "18.12.2026",
     patch = "12.1.7",
-    stats = { all = "Интеллект > Искусность > Критический удар > Скорость > Универсальность" },
-    statsNote = "Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots.",
     heroNote = "Чаще берут «Хранителя времени» (3 из 4), реже «Командира чешуи».",
     rotation = {
         { title = "Главное правило", lines = {
@@ -178,12 +170,9 @@ ns.BASE[1473] = {
         { label = "Пояс (кожевничество)", item = 244581 },
     },
     statTargets = { source = "murlok.io: топ-50 M+, сезон 2", crit = 22, haste = 12, mastery = 12, vers = 2 },
-    statWeights = { crit = 0.85, haste = 0.7, mastery = 1, vers = 0.4 },
 }
 
 -- English
-E["Интеллект > Критический удар > Искусность > Скорость > Универсальность"] = "Intellect > Critical Strike > Mastery > Haste > Versatility"
-E["Порядок — по данным 50 лучших игроков в M+. Разница между соседними характеристиками небольшая: для точного ответа просимулируй персонажа в Raidbots."] = "Order taken from the top 50 players in M+. Neighbouring stats are close: for an exact answer, sim your character on Raidbots."
 E["Почти все топ-игроки в M+ берут «Командира чешуи»."] = "Almost every top M+ player takes Scalecommander."
 E["Главное правило"] = "The main rule"
 E["{s:357208|Fire Breath} и {s:359073|Eternity Surge} — на откате, лучше под {s:375087|Dragonrage}. {s:375087|Dragonrage} и {s:357210|Deep Breath} — тоже на откате."] = "{s:357208|Fire Breath} and {s:359073|Eternity Surge} on cooldown, ideally during {s:375087|Dragonrage}. {s:375087|Dragonrage} and {s:357210|Deep Breath} on cooldown too."
@@ -220,7 +209,6 @@ E["Запястья (кожевничество)"] = "Wrists (leatherworking)"
 E["Пояс (кожевничество)"] = "Waist (leatherworking)"
 E["Спина (портняжное дело)"] = "Back (tailoring)"
 E["murlok.io: топ-50 M+, сезон 2"] = "murlok.io: top 50 M+, season 2"
-E["Интеллект > Скорость > Критический удар > Искусность > Универсальность"] = "Intellect > Haste > Critical Strike > Mastery > Versatility"
 E["Почти все топ-лекари берут «Формирователя пламени»."] = "Almost every top healer takes Flameshaper."
 E["Держи {s:366155|Reversion} на группе, двойной — на важных целях. Сначала готовься, потом лечи, когда урон пришёл."] = "Keep {s:366155|Reversion} on the group, double on important targets. Prepare first, then heal when the damage lands."
 E["{s:364343|Echo} копирует сильные заклинания — разгоняй его перед известным уроном."] = "{s:364343|Echo} duplicates strong spells - ramp it before known damage."
@@ -237,7 +225,6 @@ E["Универсальность + скорость"] = "Versatility + haste"
 E["Скорость + универсальность"] = "Haste + versatility"
 E["Зелье маны"] = "Mana potion"
 E["Кольцо (ювелирное дело)"] = "Ring (jewelcrafting)"
-E["Интеллект > Искусность > Критический удар > Скорость > Универсальность"] = "Intellect > Mastery > Critical Strike > Haste > Versatility"
 E["Чаще берут «Хранителя времени» (3 из 4), реже «Командира чешуи»."] = "Most take Chronowarden (3 of 4), the rest Scalecommander."
 E["{s:395152|Ebon Might} — главный источник урона: держи его на союзниках, обновляй за 4 секунды до конца. {s:395160|Eruption} продлевает его — трать сущность во время баффа."] = "{s:395152|Ebon Might} is your main damage source: keep it on allies and refresh with about 4 seconds left. {s:395160|Eruption} extends it - spend Essence during the buff."
 E["{s:403631|Breath of Eons} — на откате, совмещай с кулдаунами союзников."] = "{s:403631|Breath of Eons} on cooldown, lined up with your allies' cooldowns."
