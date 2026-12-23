@@ -76,7 +76,7 @@ function SC.Build()
     local _, raceToken = UnitRace("player")
     local specID = ns.GetPlayerSpecID()
     local specName = specID and SPEC_NAME[specID]
-    local role = ROLE[select(5, GetSpecializationInfo(GetSpecialization() or 1)) or ""] or "attack"
+    local role = ROLE[select(5, ns.API.GetSpecializationInfo(ns.API.GetSpecialization() or 1)) or ""] or "attack"
 
     lines[#lines + 1] = "# Created by GelbergGuide (alexgelberg)"
     lines[#lines + 1] = string.format('%s="%s"', Snake(classFile or "warrior"), name or "Character")

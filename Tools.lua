@@ -326,37 +326,32 @@ local function Parse(s, i, depth)
     error("bad data")
 end
 
-local SKIP = { errors = true, backup = true, alts = true, custom = true }
-
+-- строка одна и та же для /gg export и для вкладки «Полезно»
 function T.Export()
-    local copy = {}
-    for k, v in pairs(ns.db) do if not SKIP[k] then copy[k] = v end end
     local out = {}
-    Ser(copy, out, 0)
+    Ser(ns.Useful.Collect(), out, 0)
     local raw = table.concat(out)
-    return "GG1:" .. Checksum(raw) .. ":" .. Enc64(raw)
+    return "GG2:" .. Checksum(raw) .. ":" .. Enc64(raw)
 end
 
 function T.Import(text)
-    text = (text or ""):gsub("%s+", "")
-    if #text > 90000 then return false, L("строка слишком длинная") end
-    local sum, body = text:match("^GG1:(%x+):(.+)$")
+    text = text or ""
+    if #text > 300000 then return false, L("строка слишком длинная") end
+    if text:match("^%s*GG1|") then
+        local old = ns.Useful.ParseOld(text)
+        if not old then return false, L("строка повреждена: скопируй её целиком") end
+        return true, ns.Useful.Apply(old)
+    end
+    text = text:gsub("%s+", "")
+    local ver, sum, body = text:match("^GG([12]):(%x+):(.+)$")
     if not sum then return false, L("это не строка настроек GelbergGuide") end
     local raw = Dec64(body)
     if not raw or Checksum(raw) ~= sum then return false, L("строка повреждена: скопируй её целиком") end
     local ok, data = pcall(function() local v = Parse(raw, 1, 0) return v end)
     if not ok or type(data) ~= "table" then return false, L("не удалось прочитать строку") end
-    local applied = 0
-    for k, v in pairs(data) do
-        if type(k) == "string" and not SKIP[k] and k ~= "dbVersion" then
-            local cur = ns.db[k]
-            if cur == nil or type(cur) == type(v) then
-                ns.db[k] = v
-                applied = applied + 1
-            end
-        end
-    end
-    return true, applied
+    -- GG1: старая строка /gg export, в ней только настройки аккаунта одним списком
+    if ver == "1" then data = { a = data } end
+    return true, ns.Useful.Apply(data)
 end
 
 ----------------------------------------------------------------------

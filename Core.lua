@@ -69,7 +69,7 @@ function ns.GetAllSpecs()
     for classID = 1, numClasses do
         local className, classFile = GetClassInfo(classID)
         if className then
-            local n = GetNumSpecializationsForClassID(classID) or 0
+            local n = ns.API.GetNumSpecializationsForClassID(classID) or 0
             for i = 1, n do
                 local specID, specName, _, icon = GetSpecializationInfoForClassID(classID, i)
                 if specID then
@@ -92,9 +92,9 @@ function ns.GetSpecEntry(specID)
 end
 
 function ns.GetPlayerSpecID()
-    local idx = GetSpecialization and GetSpecialization()
+    local idx = ns.API.GetSpecialization and ns.API.GetSpecialization()
     if not idx then return nil end
-    return (GetSpecializationInfo(idx))
+    return (ns.API.GetSpecializationInfo(idx))
 end
 
 function ns.GetHeroName()

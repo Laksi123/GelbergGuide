@@ -1120,28 +1120,25 @@ function BUILD.premade()
     if Header("premade_rows", L("Строка группы в списке")) then
         Tog("Дополнительная информация в строке: ", "rows")
         if c.rows then
-            Tog("Уровень ключа из названия: ", "showKey")
             Tog("Рейтинг M+ лидера: ", "showRating")
             Tog("Лучший ключ лидера в этом подземелье: ", "showBest")
             Tog("Сервер лидера: ", "showRealm")
             Tog("Классы группы значками: ", "showClasses")
         end
-        Note(L("Те же настройки есть в панели справа от окна «Подземелья и рейды», когда открыт список групп."))
-        Note(L("Зелёный «лучш.» значит, что лидер прошёл этот ключ в срок, оранжевый: не уложился. Уровень ключа берётся из названия группы (+12), если лидер его там написал. Уровень предмета лидера игра аддонам не отдаёт."))
+        Note(L("Когда фильтр включён, те же настройки есть в панели справа от окна «Подземелья и рейды»."))
+        Note(L("Зелёный «лучш.» значит, что лидер прошёл этот ключ в срок, оранжевый: не уложился. Название группы и уровень предмета лидера игра аддонам не отдаёт."))
         Gap(6)
     end
     if Header("premade_filter", L("Фильтр групп")) then
         Tog("Фильтр: ", "filter")
         if c.filter then
             Input(L("Мин. рейтинг лидера (0 = не фильтровать). Enter"), function(t) P.SetNumber("minScore", t, 0, 5000) P.Refresh() ns.Render() end, tostring(c.minScore))
-            Input(L("Уровень ключа от (0 = любой). Enter"), function(t) P.SetNumber("keyMin", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.keyMin))
-            Input(L("Уровень ключа до (0 = любой). Enter"), function(t) P.SetNumber("keyMax", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.keyMax))
+            Input(L("Лучший ключ лидера в этом подземелье от (0 = любой). Enter"), function(t) P.SetNumber("bestMin", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.bestMin))
+            Input(L("Лучший ключ лидера в этом подземелье до (0 = любой). Enter"), function(t) P.SetNumber("bestMax", t, 0, 40) P.Refresh() ns.Render() end, tostring(c.bestMax))
             Tog("Только группы со свободным местом под мою роль: ", "needRole")
-            Tog("Скрывать группы, где уже есть мой класс: ", "noMyClass")
-            Input(L("Показывать только со словами (через запятую). Enter"), function(t) P.SetWords("wordsInc", t) P.Refresh() ns.Render() end, c.wordsInc or "")
-            Input(L("Скрывать группы со словами (через запятую). Enter"), function(t) P.SetWords("wordsExc", t) P.Refresh() ns.Render() end, c.wordsExc or "")
+            Tog("Затемнять группы, где уже есть мой класс: ", "noMyClass")
         end
-        Note(L("Фильтр прячет лишние группы в списке поиска. Группы, у которых в названии нет уровня ключа, под фильтр по ключу не попадают и остаются. Регистр слов не важен."))
+        Note(L("Неподходящие группы затемняются, а не исчезают: если убирать их из списка, ломается окно заявок в твою группу. Подземелья выбираются в панели справа от окна поиска."))
         Gap(6)
     end
 end
@@ -1207,9 +1204,9 @@ function BUILD.useful()
         Gap(6)
     end
     if Header("useful_backup", L("Перенос настроек")) then
-        Input(L("Твоя строка настроек: выдели всё (Ctrl+A) и скопируй (Ctrl+C)"), function() end, U.Export())
+        Input(L("Твоя строка настроек: выдели всё (Ctrl+A) и скопируй (Ctrl+C)"), function() end, ns.Tools.Export())
         Input(L("Вставь строку настроек и нажми Enter"), function(t)
-            local ok, res = U.Import(t)
+            local ok, res = ns.Tools.Import(t)
             if ok then
                 ns.Print(L("настройки загружены, разделов: ") .. res .. L(". Нажми «Перезагрузить интерфейс»."))
             else

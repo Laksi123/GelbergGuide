@@ -177,14 +177,7 @@ end
 ----------------------------------------------------------------------
 -- Фильтр чата
 ----------------------------------------------------------------------
--- нижний регистр с учётом кириллицы (UTF-8)
-local function Lower(s)
-    s = s:lower()
-    s = s:gsub("\208([\144-\159])", function(c) return "\208" .. string.char(c:byte() + 32) end)
-    s = s:gsub("\208([\160-\175])", function(c) return "\209" .. string.char(c:byte() - 32) end)
-    s = s:gsub("\208\129", "\209\145")
-    return s
-end
+local Lower = ns.Lower
 
 local words, wordsSrc = {}, nil
 local function Words()
@@ -220,10 +213,10 @@ local function ChatFilter(_, event, msg, ...)
 end
 
 local FILTER_EVENTS = { "CHAT_MSG_SYSTEM", "CHAT_MSG_CHANNEL", "CHAT_MSG_YELL", "CHAT_MSG_SAY", "CHAT_MSG_GUILD", "CHAT_MSG_LOOT" }
-if ChatFrame_AddMessageEventFilter then
+if ns.API.AddMessageEventFilter then
     local report = Guard("Filter", function(err) error(err, 0) end)
     for _, e in ipairs(FILTER_EVENTS) do
-        ChatFrame_AddMessageEventFilter(e, function(...)
+        ns.API.AddMessageEventFilter(e, function(...)
             local ok, res = pcall(ChatFilter, ...)
             if not ok then report(res) return false end
             return res
@@ -345,6 +338,12 @@ local function KnownPlayer(guid)
     return false
 end
 
+-- квест просит золото: такие сдаёт только игрок
+local function QuestWantsMoney()
+    local m = GetQuestMoneyToGet and plain(GetQuestMoneyToGet())
+    return type(m) == "number" and m > 0
+end
+
 local function OnQuestEvent(event)
     local c = U.Cfg()
     if IsShiftKeyDown and IsShiftKeyDown() then return end
@@ -353,9 +352,9 @@ local function OnQuestEvent(event)
     elseif event == "QUEST_ACCEPT_CONFIRM" then
         if c.quests then ConfirmAcceptQuest() end
     elseif event == "QUEST_PROGRESS" then
-        if c.questDone and IsQuestCompletable and IsQuestCompletable() then CompleteQuest() end
+        if c.questDone and not QuestWantsMoney() and IsQuestCompletable and IsQuestCompletable() then CompleteQuest() end
     elseif event == "QUEST_COMPLETE" then
-        if c.questDone and GetNumQuestChoices() <= 1 then GetQuestReward(1) end
+        if c.questDone and not QuestWantsMoney() and GetNumQuestChoices() <= 1 then GetQuestReward(1) end
     elseif event == "GOSSIP_SHOW" then
         if not (c.quests or c.questDone) or not C_GossipInfo then return end
         local opts = C_GossipInfo.GetOptions and C_GossipInfo.GetOptions() or {}
@@ -415,9 +414,16 @@ ev:SetScript("OnEvent", Guard("Event", function(_, event, ...)
     elseif event == "PLAYER_ENTERING_WORLD" or event == "UPDATE_INVENTORY_DURABILITY" then
         U.CheckWarn()
     elseif event == "PARTY_INVITE_REQUEST" then
-        if c.invite and KnownPlayer((select(8, ...))) then
+        -- приглашения с выбором роли (из поиска групп) оставляем игроку
+        local _, tank, healer, damage = ...
+        if c.invite and not (tank or healer or damage) and KnownPlayer((select(8, ...))) then
             AcceptGroup()
-            if StaticPopup_Hide then StaticPopup_Hide("PARTY_INVITE") end
+            -- без этой отметки окошко при закрытии само отправит отказ (DeclineGroup)
+            local dialog = StaticPopup_FindVisible and StaticPopup_FindVisible("PARTY_INVITE")
+            if dialog then
+                dialog.inviteAccepted = 1
+                StaticPopup_Hide("PARTY_INVITE")
+            end
         end
     elseif event == "RESURRECT_REQUEST" then
         if c.resurrect then
@@ -437,32 +443,21 @@ end))
 -- Перенос настроек: экспорт и импорт одной строкой
 ----------------------------------------------------------------------
 -- что переносим: account = ns.db, char = ns.char; позиции окон не переносим
-local ACCOUNT_KEYS = { "useful", "meter", "statMarks", "hintOff", "readyOff", "bagMarkOff", "lang", "custom" }
+local ACCOUNT_KEYS = { "useful", "premade", "meter", "statMarks", "hintOff", "readyOff", "bagMarkOff", "lang", "custom" }
 local CHAR_KEYS = { "rot", "sources" }
 local SKIP = { point = true, cdPoint = true, warnPoint = true, pos = true }
 
-local function Ser(v, depth)
-    local t = type(v)
-    if t == "boolean" then return v and "t" or "f" end
-    if t == "number" then return string.format("%.14g", v) end
-    if t == "string" then
-        return '"' .. v:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", "\\n") .. '"'
+-- копия без положений окон
+local function Strip(v, depth)
+    if type(v) ~= "table" then return v end
+    local t = {}
+    if (depth or 0) < 8 then
+        for k, x in pairs(v) do if not SKIP[k] then t[k] = Strip(x, (depth or 0) + 1) end end
     end
-    if t == "table" and (depth or 0) < 8 then
-        local out = {}
-        for k, val in pairs(v) do
-            local tk, tv = type(k), type(val)
-            if (tk == "string" or tk == "number") and not SKIP[k]
-                and (tv == "boolean" or tv == "number" or tv == "string" or tv == "table") then
-                out[#out + 1] = Ser(k) .. ":" .. Ser(val, (depth or 0) + 1)
-            end
-        end
-        table.sort(out)
-        return "{" .. table.concat(out, ",") .. "}"
-    end
-    return "f"
+    return t
 end
 
+-- разбор старых строк «GG1|...» (до 0.14.1); новые строки делает Tools.lua
 local function Parse(s)
     local pos = 1
     local function peek() return s:sub(pos, pos) end
@@ -518,12 +513,11 @@ local function Sum(s)
     return string.format("%04x", h)
 end
 
-function U.Export()
+function U.Collect()
     local data = { a = {}, c = {} }
-    for _, k in ipairs(ACCOUNT_KEYS) do if ns.db[k] ~= nil then data.a[k] = ns.db[k] end end
-    for _, k in ipairs(CHAR_KEYS) do if ns.char and ns.char[k] ~= nil then data.c[k] = ns.char[k] end end
-    local payload = Ser(data)
-    return "GG1|" .. payload .. "|" .. Sum(payload)
+    for _, k in ipairs(ACCOUNT_KEYS) do if ns.db[k] ~= nil then data.a[k] = Strip(ns.db[k]) end end
+    for _, k in ipairs(CHAR_KEYS) do if ns.char and ns.char[k] ~= nil then data.c[k] = Strip(ns.char[k]) end end
+    return data
 end
 
 local function KeepSkipped(new, old)
@@ -531,30 +525,33 @@ local function KeepSkipped(new, old)
     for k in pairs(SKIP) do if old[k] ~= nil then new[k] = old[k] end end
 end
 
--- возвращает true или false и текст ошибки
-function U.Import(text)
-    text = tostring(text or ""):gsub("^%s+", ""):gsub("%s+$", "")
-    local payload, sum = text:match("^GG1|(.*)|(%x+)$")
-    if not payload then return false, L("это не строка настроек") end
-    if Sum(payload) ~= sum then return false, L("строка повреждена: контрольная сумма не совпала") end
-    local ok, data = pcall(Parse, payload)
-    if not ok or type(data) ~= "table" then return false, L("не удалось разобрать строку") end
+-- data = { a = настройки аккаунта, c = настройки персонажа }; возвращает число разделов
+function U.Apply(data)
     local n = 0
-    for _, k in ipairs(ACCOUNT_KEYS) do
-        local v = type(data.a) == "table" and data.a[k]
-        if v ~= nil and type(v) == type(ns.db[k] == nil and v or ns.db[k]) then
-            KeepSkipped(v, ns.db[k])
-            ns.db[k] = v
-            n = n + 1
+    local function Load(keys, src, dst)
+        if type(src) ~= "table" or not dst then return end
+        for _, k in ipairs(keys) do
+            local v = src[k]
+            if v ~= nil and (dst[k] == nil or type(v) == type(dst[k])) then
+                KeepSkipped(v, dst[k])
+                dst[k] = v
+                n = n + 1
+            end
         end
     end
-    for _, k in ipairs(CHAR_KEYS) do
-        local v = type(data.c) == "table" and data.c[k]
-        if v ~= nil and ns.char and type(v) == type(ns.char[k] == nil and v or ns.char[k]) then
-            KeepSkipped(v, ns.char[k])
-            ns.char[k] = v
-            n = n + 1
+    Load(ACCOUNT_KEYS, data.a, ns.db)
+    Load(CHAR_KEYS, data.c, ns.char)
+    return n
+end
+
+-- старый формат; поле ввода игры удваивает «|», поэтому возвращаем его обратно
+function U.ParseOld(text)
+    text = tostring(text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    for _, try in ipairs({ text, (text:gsub("||", "|")) }) do
+        local payload, sum = try:match("^GG1|(.*)|(%x+)$")
+        if payload and Sum(payload) == sum then
+            local ok, data = pcall(Parse, payload)
+            if ok and type(data) == "table" then return data end
         end
     end
-    return true, n
 end

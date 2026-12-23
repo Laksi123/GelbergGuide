@@ -13,8 +13,6 @@ local L = ns.L
 local A = {}
 ns.Analyzer = A
 
-local IsSecret = issecretvalue or function() return false end
-
 local STAT_MOD = {
     crit = "ITEM_MOD_CRIT_RATING_SHORT",
     haste = "ITEM_MOD_HASTE_RATING_SHORT",
@@ -148,6 +146,14 @@ local function SetID(link)
     if ok then return setID end
 end
 
+-- Двуручное: обычное (17), лук (15), ружьё и арбалет (26, кроме жезлов)
+local function IsTwoHand(itemID, invType)
+    if invType == 17 or invType == 15 then return true end
+    if invType ~= 26 then return false end
+    local ok, sub = pcall(function() return select(7, C_Item.GetItemInfoInstant(itemID)) end)
+    return not (ok and sub == 19)
+end
+
 ----------------------------------------------------------------------
 -- 1. Экипировка
 ----------------------------------------------------------------------
@@ -170,6 +176,7 @@ function A.ScanGear()
             local enchant = link:match("item:%d+:(%d*)")
             e.enchanted = enchant ~= nil and enchant ~= "" and enchant ~= "0"
             e.invType = C_Item.GetItemInventoryTypeByID and C_Item.GetItemInventoryTypeByID(e.id)
+            e.twoHand = IsTwoHand(e.id, e.invType)
             e.setID = SetID(link)
             if TIER_SLOTS[slot] and e.setID then
                 setCount[e.setID] = (setCount[e.setID] or 0) + 1
@@ -188,13 +195,18 @@ end
 ----------------------------------------------------------------------
 -- 2. Слабые слоты и проблемы
 ----------------------------------------------------------------------
+-- левая рука пустая, потому что в правой двуручное (воин «Неистовство», 72, носит два двуручных)
+function A.OffhandNotNeeded(slot, gear, specID)
+    return slot == "OFFHAND" and specID ~= 72 and gear.MAINHAND ~= nil and gear.MAINHAND.twoHand == true
+end
+
 function A.Weakness(specID, ctx, gear, avg, tierSet, tierCount, w, ref)
     local weak = {}
     local bis = ns.GetBis(specID, ctx)
     for slot, e in pairs(gear) do
         local r = { weight = 0, reasons = {} }
         if not e.link then
-            if not (slot == "OFFHAND" and gear.MAINHAND and gear.MAINHAND.invType == 17) then
+            if not A.OffhandNotNeeded(slot, gear, specID) then
                 r.weight = 1
                 r.reasons[#r.reasons + 1] = L("пусто")
             end
@@ -213,7 +225,7 @@ function A.Weakness(specID, ctx, gear, avg, tierSet, tierCount, w, ref)
                 r.weight = r.weight + 0.4
                 r.reasons[#r.reasons + 1] = L("слабые характеристики (") .. A.TopStats(e.sec) .. ")"
             end
-            if TIER_SLOTS[slot] and tierCount < 4 and e.setID ~= tierSet then
+            if TIER_SLOTS[slot] and tierCount < 4 and not (tierSet and e.setID == tierSet) then
                 r.weight = r.weight + 0.5
                 r.reasons[#r.reasons + 1] = string.format(L("не часть комплекта (%d/4)"), tierCount)
             end
@@ -236,7 +248,7 @@ function A.Problems(gear)
     local list = {}
     for _, slot in ipairs(ENCHANT_SLOTS) do
         local e = gear[slot]
-        local isWeapon = slot ~= "OFFHAND" or (e and (e.invType == 13 or e.invType == 22))
+        local isWeapon = slot ~= "OFFHAND" or (e and (e.invType == 13 or e.invType == 22 or e.invType == 17))
         if e and e.link and isWeapon and not e.enchanted then
             list[#list + 1] = { slot = slot, text = L("нет чар") }
         end

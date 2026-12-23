@@ -37,6 +37,26 @@ function Safe.Same(a, b)
     return ok and eq == true
 end
 
+-- нижний регистр с учётом кириллицы (обычный lower меняет только латиницу)
+function ns.Lower(s)
+    s = s:lower()
+    s = s:gsub("\208([\144-\159])", function(c) return "\208" .. string.char(c:byte() + 32) end)
+    s = s:gsub("\208([\160-\175])", function(c) return "\209" .. string.char(c:byte() - 32) end)
+    s = s:gsub("\208\129", "\209\145")
+    return s
+end
+
+-- Старые глобальные функции Blizzard держит временно, поэтому сначала берём новые
+local CSI, CSB = C_SpecializationInfo or {}, C_SpellBook or {}
+ns.API = {
+    GetSpecialization = CSI.GetSpecialization or GetSpecialization,
+    GetSpecializationInfo = CSI.GetSpecializationInfo or GetSpecializationInfo,
+    GetNumSpecializationsForClassID = CSI.GetNumSpecializationsForClassID or GetNumSpecializationsForClassID,
+    IsPlayerSpell = CSB.IsSpellKnown or IsPlayerSpell,
+    IsSpellInBook = CSB.IsSpellInSpellBook or IsSpellKnown,
+    AddMessageEventFilter = (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter) or ChatFrame_AddMessageEventFilter,
+}
+
 -- вызов без риска: возвращает true и результаты или false и текст ошибки
 function Safe.Call(fn, ...)
     if type(fn) ~= "function" then return false, "not a function" end

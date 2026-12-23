@@ -73,6 +73,8 @@ end
 local BAR_CMD = {
     [0] = "ACTIONBUTTON", [1] = "ACTIONBUTTON", [2] = "MULTIACTIONBAR3BUTTON",
     [3] = "MULTIACTIONBAR4BUTTON", [4] = "MULTIACTIONBAR2BUTTON", [5] = "MULTIACTIONBAR1BUTTON",
+    -- страницы форм друида и незаметности: те же кнопки главной панели
+    [6] = "ACTIONBUTTON", [7] = "ACTIONBUTTON", [8] = "ACTIONBUTTON", [9] = "ACTIONBUTTON",
     [12] = "MULTIACTIONBAR5BUTTON", [13] = "MULTIACTIONBAR6BUTTON", [14] = "MULTIACTIONBAR7BUTTON",
 }
 
@@ -98,13 +100,28 @@ local function Slots(id)
     return out
 end
 
+-- страница главной панели, которая видна сейчас (в форме или незаметности она другая)
+local function MainPage()
+    local A = C_ActionBar
+    local bonus = A and A.GetBonusBarOffset and A.GetBonusBarOffset()
+    local page = A and A.GetActionBarPage and A.GetActionBarPage() or 1
+    if page == 1 and type(bonus) == "number" and bonus > 0 then return 5 + bonus end
+    return page - 1
+end
+
 local function FindKey(id)
-    for _, slot in ipairs(Slots(id)) do
+    local slots, page, other = Slots(id), MainPage(), nil
+    for _, slot in ipairs(slots) do
         local cmd = SlotCommand(slot)
         local k = cmd and GetBindingKey(cmd)
-        if k then return ShortKey(k) end
+        if k then
+            local bar = math.floor((slot - 1) / 12)
+            -- сначала кнопки, которые видны сейчас; остальные страницы главной панели запасные
+            if BAR_CMD[bar] ~= "ACTIONBUTTON" or bar == page then return ShortKey(k) end
+            other = other or ShortKey(k)
+        end
     end
-    return nil
+    return other
 end
 R.FindKey = FindKey
 
@@ -404,8 +421,9 @@ local function BaseCooldownMs(id)
 end
 
 local function KnownSpell(id)
-    if IsPlayerSpell and IsPlayerSpell(id) then return true end
-    if IsSpellKnown and IsSpellKnown(id) then return true end
+    local A = ns.API
+    if A.IsPlayerSpell and A.IsPlayerSpell(id) then return true end
+    if A.IsSpellInBook and A.IsSpellInBook(id) then return true end
     return false
 end
 
@@ -842,7 +860,7 @@ function R.SetEnabled(on)
     R.Apply()
 end
 
-function R.SetLocked(v) R.Cfg().locked = v and true or false end
+function R.SetLocked(v) R.Cfg().locked = v and true or false R.Apply() end
 function R.SetWhy(v) R.Cfg().why = v and true or false R.Apply() end
 function R.SetName(v) R.Cfg().nameOn = v and true or false R.Apply() end
 function R.SetKey(v) R.Cfg().key = v and true or false lastSpell = false R.Apply() end
@@ -872,6 +890,8 @@ ev:RegisterEvent("PLAYER_ENTERING_WORLD")
 ev:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
 ev:RegisterEvent("UPDATE_BINDINGS")
 ev:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
+ev:RegisterEvent("UPDATE_BONUS_ACTIONBAR")
+ev:RegisterEvent("ACTIONBAR_PAGE_CHANGED")
 ev:RegisterEvent("SPELLS_CHANGED")
 ev:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
 ev:RegisterEvent("PLAYER_REGEN_DISABLED")
@@ -882,7 +902,7 @@ ev:SetScript("OnEvent", Guard("Event", function(_, event, _, _, spellID)
     if event == "PLAYER_SPECIALIZATION_CHANGED" and frame then BuildExplain() lastSpell = false end
     if event == "PLAYER_REGEN_DISABLED" then FightStart() end
     if event == "PLAYER_REGEN_ENABLED" then FightEnd() end
-    if event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" then keyStamp = 0 hlSpell = nil end
+    if event == "UPDATE_BINDINGS" or event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_BONUS_ACTIONBAR" or event == "ACTIONBAR_PAGE_CHANGED" then keyStamp = 0 hlSpell = nil end
     if (event == "SPELLS_CHANGED" or event == "TRAIT_CONFIG_UPDATED" or event == "PLAYER_SPECIALIZATION_CHANGED") and frame then
         C_Timer.After(0.5, Guard("Cds", R.RefreshCds))
     end

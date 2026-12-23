@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.14.1
+- Fixed a Lua error in the applicants list of your own group ("isNew ... secret boolean value, while execution tainted by GelbergGuide"): the addon no longer changes the Blizzard search window
+- Group filter: groups that do not match are now dimmed instead of removed, with a counter of matching groups. Filters by key level and words in the title are gone: the game hides titles from addons
+- Group filter: "no one of my class" and class icons work again
+- The group filter panel is shown only while the filter is on; turn it on in the guide window, tab "Группы"
+- Auto-accept of invites no longer declines the invite right after accepting it
+- "Ready for key" finds the food and flask buffs on the Russian client
+- Gear analysis: the off hand is no longer "empty" with a bow, gun or crossbow; tier advice now also appears with 0 pieces
+- Rotation helper shows the key in druid forms and stealth
+- Quest auto turn-in stops when the quest asks for gold
+- One settings string for /gg export and the "Useful" tab, now with group finder settings; old strings still load
+- Moved from deprecated game functions to the current ones
+
 ## 0.14.0
 - Meter: bars have a vertical gradient and a light edge on the fill
 - Detail window: a colored share strip shows which spells make up the total; each spell row has a matching color

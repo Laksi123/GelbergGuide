@@ -25,12 +25,11 @@ local STATUS = {
     craft   = { 1.00, 0.80, 0.25, "BiS: крафт или другой источник" },
     weak    = { 1.00, 0.35, 0.35, "Слабый слот" },
     empty   = { 1.00, 0.35, 0.35, "Пусто" },
+    twohand = { 0.55, 0.55, 0.60, "Двуручное в правой руке" },
     ok      = { 0.55, 0.55, 0.60, "В порядке" },
 }
 
 local frame
-
-local function Plain(v) return v ~= nil and not (issecretvalue and issecretvalue(v)) end
 
 local function SlotIcon(e)
     if not (e and e.id) then return 134400 end
@@ -101,7 +100,8 @@ local function Update()
         local e = gear[slot]
         local t = bySlot[slot]
         local key
-        if not (e and e.link) then key = "empty"
+        if not (e and e.link) and not t and A and A.OffhandNotNeeded(slot, gear, ns.GetPlayerSpecID()) then key = "twohand"
+        elseif not (e and e.link) then key = "empty"
         elseif t and t.inBag then key = "bag"
         elseif t and t.found and t.found[1] then key = "upgrade"
         elseif t then key = "craft"
@@ -143,7 +143,7 @@ local function Update()
                 for _, rs in ipairs(reasons) do tip[#tip + 1] = "- " .. tostring(rs) end
             end
             weak = weak + 1
-        elseif key == "ok" then
+        elseif key == "ok" or key == "twohand" then
             okN = okN + 1
         end
         card.line:SetText(lineText)

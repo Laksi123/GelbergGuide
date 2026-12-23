@@ -1,4 +1,7 @@
 -- GelbergGuide: «Группы». Поиск групп: допинформация в строке группы и свои фильтры.
+-- ВАЖНО: ничего не пишем в окно поиска Blizzard и не вызываем его функции (UpdateResultList, DoSearch
+-- и другие). Иначе «заражается» всё окно групп, и список заявок в свою группу падает с ошибкой
+-- secret value. Поэтому неподходящие группы затемняются, а не убираются из списка.
 local ADDON_NAME, ns = ...
 local L = ns.L
 
@@ -30,16 +33,21 @@ function P.Cfg()
     ns.db.premadeLog = nil
     local c = ns.db.premade
     local def = {
-        rows = true, showRating = true, showBest = true, showClasses = true, showKey = true, showRealm = true,
-        filter = false, minScore = 0, keyMin = 0, keyMax = 0, needRole = false, noMyClass = false,
-        wordsInc = "", wordsExc = "", useDungeons = false, bestMin = 0, bestMax = 0,
+        rows = true, showRating = true, showBest = true, showClasses = true, showRealm = true,
+        filter = false, minScore = 0, needRole = false, noMyClass = false, bestMin = 0, bestMax = 0,
     }
     for k, v in pairs(def) do if c[k] == nil then c[k] = v end end
+    -- названия групп игра от аддонов скрывает: фильтров по ключу и словам больше нет
+    c.keyMin, c.keyMax, c.wordsInc, c.wordsExc, c.showKey, c.useDungeons = nil, nil, nil, nil, nil, nil
     if type(c.dungeons) ~= "table" then c.dungeons = {} end
     return c
 end
 
-function P.Toggle(key) local c = P.Cfg() c[key] = not c[key] end
+function P.Toggle(key)
+    local c = P.Cfg()
+    c[key] = not c[key]
+    if key == "filter" and P.UpdatePanel then P.UpdatePanel() end
+end
 
 local function ToNum(t, lo, hi)
     local n = tonumber((tostring(t or ""):gsub("%s", ""))) or 0
@@ -49,16 +57,6 @@ local function ToNum(t, lo, hi)
     return n
 end
 function P.SetNumber(key, t, lo, hi) P.Cfg()[key] = ToNum(t, lo, hi) end
-function P.SetWords(key, t) P.Cfg()[key] = tostring(t or ""):sub(1, 200) end
-
-local function SplitWords(s)
-    local list = {}
-    for raw in tostring(s or ""):gmatch("[^,;]+") do
-        local w = raw:lower():gsub("^%s+", ""):gsub("%s+$", "")
-        if w ~= "" then list[#list + 1] = w end
-    end
-    return list
-end
 
 ----------------------------------------------------------------------
 -- Данные группы
@@ -66,19 +64,8 @@ end
 local function GetInfo(resultID)
     if not (C_LFGList and C_LFGList.GetSearchResultInfo) then return nil end
     local ok, info = pcall(C_LFGList.GetSearchResultInfo, resultID)
-    if ok and type(info) == "table" then return info end
-end
-
--- уровень ключа берём из названия группы: «+12», «12+», «key 12»
-local function KeyFromName(name)
-    name = plain(name)
-    if type(name) ~= "string" then return nil end
-    -- убираем цветовые коды и иконки, полноширинный плюс приводим к обычному
-    local t = name:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""):gsub("\239\188\139", "+")
-    local n = t:match("%+%s*(%d%d?)") or t:match("(%d%d?)%s*%+") or t:lower():match("key%s*(%d%d?)")
-        or t:lower():match("ключ%s*(%d%d?)") or t:match("^%s*(%d%d?)%s*$")
-    n = tonumber(n)
-    if n and n >= 2 and n <= 40 then return n end
+    -- в ключе и на боссе игра закрывает эти данные целиком
+    if ok and plain(info) and type(info) == "table" and plain(info.searchResultID) ~= nil then return info end
 end
 
 local function ScoreColor(score)
@@ -107,13 +94,12 @@ local function Members(resultID, info)
     if type(n) ~= "number" or n < 1 or n > 5 then return nil end
     local list = {}
     for i = 1, n do
-        local ok, role, class = pcall(C_LFGList.GetSearchResultMemberInfo, resultID, i)
-        if ok and class and plain(class) then list[#list + 1] = { role = role, class = class } end
+        local ok, m = pcall(C_LFGList.GetSearchResultPlayerInfo, resultID, i)
+        local class = ok and plain(m) and type(m) == "table" and plain(m.classFilename)
+        if class then list[#list + 1] = { role = plain(m.assignedRole), class = class } end
     end
     return list
 end
-
-local ROLE_ICON = { TANK = "T", HEALER = "H", DAMAGER = "D" }
 
 local function ClassIcon(class)
     local c = CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[class]
@@ -128,24 +114,11 @@ local function RealmOf(name)
     return name:match("%-(.+)$")
 end
 
-local myRealm
-local function MyRealm()
-    if not myRealm then
-        local ok, r = pcall(GetNormalizedRealmName)
-        myRealm = (ok and r) or ""
-    end
-    return myRealm
-end
-
 local function Extra(resultID)
     local c = P.Cfg()
     local info = GetInfo(resultID)
     if not info then return nil end
     local parts = {}
-    if c.showKey then
-        local k = KeyFromName(info.name)
-        if k then parts[#parts + 1] = "|cffffd100+" .. k .. "|r" end
-    end
     if c.showRating then
         local s = plain(info.leaderOverallDungeonScore)
         if type(s) == "number" and s > 0 then parts[#parts + 1] = ScoreColor(s) .. s .. "|r" end
@@ -160,7 +133,6 @@ local function Extra(resultID)
     if c.showRealm then
         local realm = RealmOf(info.leaderName)
         if realm and realm ~= "" then
-            local normal = realm:gsub("[%s%-']", "")
             parts[#parts + 1] = "|cff9aa0a6" .. realm .. "|r"
         end
     end
@@ -178,35 +150,11 @@ local function Extra(resultID)
 end
 
 ----------------------------------------------------------------------
--- Строка группы в списке
-----------------------------------------------------------------------
-local function OnEntryUpdate(self)
-    local c = P.Cfg()
-    local fs = self.GGExtra
-    local resultID = self.resultID
-    local extra = c.rows and resultID and Extra(resultID) or nil
-    if not extra then
-        if fs then fs:SetText("") end
-        return
-    end
-    if not fs then
-        fs = self:CreateFontString(nil, "OVERLAY")
-        fs:SetFont(STANDARD_TEXT_FONT, 11, "")
-        fs:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 118, 7)
-        fs:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", -8, 7)
-        fs:SetJustifyH("LEFT")
-        fs:SetWordWrap(false)
-        self.GGExtra = fs
-    end
-    fs:SetText(extra)
-end
-
-----------------------------------------------------------------------
 -- Фильтры
 ----------------------------------------------------------------------
 local function MyRole()
-    local spec = GetSpecialization and GetSpecialization()
-    if spec and GetSpecializationRole then return GetSpecializationRole(spec) end
+    local spec = ns.API.GetSpecialization and ns.API.GetSpecialization()
+    if spec then return (select(5, ns.API.GetSpecializationInfo(spec))) end
 end
 
 -- подземелья текущего пула M+ (названия на языке клиента)
@@ -259,7 +207,7 @@ local function DungeonAllowed(info, c)
     return false
 end
 
-local function Passes(resultID, c, words, bad, role)
+local function Passes(resultID, c, role)
     local info = GetInfo(resultID)
     if not info then return true end
     if not DungeonAllowed(info, c) then return false end
@@ -274,17 +222,10 @@ local function Passes(resultID, c, words, bad, role)
         if c.bestMin > 0 and lvl < c.bestMin then return false end
         if c.bestMax > 0 and lvl > c.bestMax then return false end
     end
-    if false and (c.keyMin > 0 or c.keyMax > 0) then
-        local k = KeyFromName(info.name)
-        if k then
-            if c.keyMin > 0 and k < c.keyMin then return false end
-            if c.keyMax > 0 and k > c.keyMax then return false end
-        end
-    end
     if c.needRole and role and C_LFGList.GetSearchResultMemberCounts then
         local ok, counts = pcall(C_LFGList.GetSearchResultMemberCounts, resultID)
-        if ok and type(counts) == "table" then
-            local rem = counts[role .. "_REMAINING"]
+        if ok and plain(counts) and type(counts) == "table" then
+            local rem = plain(counts[role .. "_REMAINING"])
             if type(rem) == "number" and rem <= 0 then return false end
         end
     end
@@ -297,64 +238,82 @@ local function Passes(resultID, c, words, bad, role)
             end
         end
     end
-    if #words > 0 or #bad > 0 then
-        local txt = ((plain(info.name) or "") .. " " .. (plain(info.comment) or "")):lower()
-        for _, w in ipairs(bad) do
-            if txt:find(w, 1, true) then return false end
-        end
-        if #words > 0 then
-            local hit = false
-            for _, w in ipairs(words) do
-                if txt:find(w, 1, true) then hit = true break end
-            end
-            if not hit then return false end
-        end
-    end
     return true
 end
 
-local filtering
-local function ApplyFilter(panel)
+-- заявки, которые ты уже отправил, не затемняем
+local function Applied(resultID)
+    if not C_LFGList.GetApplicationInfo then return false end
+    local ok, _, status, pending = pcall(C_LFGList.GetApplicationInfo, resultID)
+    return ok and ((plain(status) ~= nil and plain(status) ~= "none") or plain(pending) ~= nil)
+end
+
+----------------------------------------------------------------------
+-- Строка группы в списке: данные лидера и затемнение неподходящих
+----------------------------------------------------------------------
+local DIM = 0.22
+local texts = {}     -- [строка списка] = надпись (в самой строке Blizzard ничего не храним)
+local dimmed = {}    -- [строка списка] = true, если мы её затемнили
+
+local function UpdateRow(row)
     local c = P.Cfg()
-    if not c.filter or filtering then return end
-    if not panel or type(panel.results) ~= "table" then return end
-    local words, bad = SplitWords(c.wordsInc), SplitWords(c.wordsExc)
-    local role = MyRole()
-    local out = {}
-    for _, id in ipairs(panel.results) do
-        if Passes(id, c, words, bad, role) then out[#out + 1] = id end
+    local resultID = plain(row.resultID)
+    local dim = c.filter and resultID and not Passes(resultID, c, MyRole()) and not Applied(resultID)
+    if dim then
+        row:SetAlpha(DIM)
+        dimmed[row] = true
+    elseif dimmed[row] then
+        row:SetAlpha(1)
+        dimmed[row] = nil
     end
-    if #out == #panel.results then return end
-    panel.results = out
-    panel.totalResults = #out
-    filtering = true
-    if LFGListSearchPanel_UpdateResults then pcall(LFGListSearchPanel_UpdateResults, panel) end
-    filtering = false
+
+    local fs = texts[row]
+    local extra = c.rows and resultID and Extra(resultID) or nil
+    if not extra then
+        if fs then fs:SetText("") end
+        return
+    end
+    if not fs then
+        fs = row:CreateFontString(nil, "OVERLAY")
+        fs:SetFont(STANDARD_TEXT_FONT, 11, "")
+        fs:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 118, 7)
+        fs:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -8, 7)
+        fs:SetJustifyH("LEFT")
+        fs:SetWordWrap(false)
+        texts[row] = fs
+    end
+    fs:SetText(extra)
+end
+
+local function SearchPanel()
+    local sp = LFGListFrame and LFGListFrame.SearchPanel
+    if sp and sp:IsShown() then return sp end
+end
+
+-- сколько групп в списке подходит: возвращает подходящих и всего
+function P.Count()
+    local sp = LFGListFrame and LFGListFrame.SearchPanel
+    local list = sp and sp.results
+    if type(list) ~= "table" then return 0, 0 end
+    local c, role, good = P.Cfg(), MyRole(), 0
+    for _, id in ipairs(list) do
+        if Passes(id, c, role) then good = good + 1 end
+    end
+    return good, #list
 end
 
 function P.Available()
-    return type(LFGListSearchEntry_Update) == "function" or type(LFGListSearchPanel_UpdateResultList) == "function"
+    return type(LFGListSearchEntry_Update) == "function"
 end
 
-function P.Refresh()
-    local panel = LFGListFrame and LFGListFrame.SearchPanel
-    if panel and panel:IsShown() then
-        if LFGListSearchPanel_UpdateResultList then pcall(LFGListSearchPanel_UpdateResultList, panel) end
-        if LFGListSearchPanel_UpdateResults then pcall(LFGListSearchPanel_UpdateResults, panel) end
+-- перекрасить видимые строки после смены настроек (список Blizzard только читаем)
+P.Refresh = Guard("refresh", function()
+    local sp = SearchPanel()
+    if sp and sp.ScrollBox and sp.ScrollBox.ForEachFrame then
+        sp.ScrollBox:ForEachFrame(function(row) UpdateRow(row) end)
     end
-end
-
--- новый поиск (как кнопка обновления рядом со строкой поиска)
-function P.Search()
-    local panel = LFGListFrame and LFGListFrame.SearchPanel
-    if not panel then return end
-    if LFGListSearchPanel_DoSearch then
-        pcall(LFGListSearchPanel_DoSearch, panel)
-    elseif panel.RefreshButton and panel.RefreshButton.Click then
-        pcall(panel.RefreshButton.Click, panel.RefreshButton)
-    end
-end
-
+    if P.UpdateCount then P.UpdateCount() end
+end)
 
 local hooked
 local HookPanel
@@ -362,11 +321,11 @@ local function InstallHooks()
     pcall(HookPanel)
     if hooked then return end
     if type(LFGListSearchEntry_Update) == "function" then
-        hooksecurefunc("LFGListSearchEntry_Update", Guard("row", OnEntryUpdate))
+        hooksecurefunc("LFGListSearchEntry_Update", Guard("row", UpdateRow))
         hooked = true
     end
     if type(LFGListSearchPanel_UpdateResultList) == "function" then
-        hooksecurefunc("LFGListSearchPanel_UpdateResultList", Guard("filter", ApplyFilter))
+        hooksecurefunc("LFGListSearchPanel_UpdateResultList", Guard("count", function() if P.UpdateCount then P.UpdateCount() end end))
         hooked = true
     end
 end
@@ -379,7 +338,6 @@ local function BuildPanel()
     if panel then return panel end
     local S = ns.Skin
     if not S then return end
-    local c = P.Cfg()
     local W = 236
     panel = S.Panel(UIParent, S.C.bg)
     panel:SetSize(W, 470)
@@ -393,7 +351,7 @@ local function BuildPanel()
     local y = -36
     local controls = {}
 
-    local function Refresh() P.Refresh() P.Search() end
+    local function Refresh() P.Refresh() end
 
     local function Check(text, key)
         local cb = S.Check(panel)
@@ -406,21 +364,22 @@ local function BuildPanel()
         cb:SetScript("OnClick", function(self)
             P.Cfg()[key] = self:GetChecked() and true or false
             Refresh()
+            if key == "filter" and P.UpdatePanel then P.UpdatePanel() end
         end)
         controls[#controls + 1] = function() cb:SetChecked(P.Cfg()[key] and true or false) end
         y = y - 22
     end
 
-    local function Edit(text, key, numeric, lo, hi, x, w)
+    local function Edit(text, key, lo, hi, x, w)
         local t = S.Text(panel, 10, S.C.dim)
         t:SetPoint("TOPLEFT", x or 12, y)
         t:SetText(text)
         local e = S.EditBox(panel, 22)
         e:SetPoint("TOPLEFT", x or 12, y - 14)
         e:SetWidth(w or (W - 24))
-        if numeric then e:SetMaxLetters(5) else e:SetMaxLetters(200) end
+        e:SetMaxLetters(5)
         local function Commit(self)
-            if numeric then P.SetNumber(key, self:GetText(), lo, hi) else P.SetWords(key, self:GetText()) end
+            P.SetNumber(key, self:GetText(), lo, hi)
             self:SetText(tostring(P.Cfg()[key] or ""))
             Refresh()
         end
@@ -433,32 +392,35 @@ local function BuildPanel()
 
     Check(L("Включить фильтр"), "filter")
     y = y - 4
-    Edit(L("Мин. рейтинг лидера"), "minScore", true, 0, 5000)
+    Edit(L("Мин. рейтинг лидера"), "minScore", 0, 5000)
     y = y - 40
-    Edit(L("Лучший ключ лидера от"), "bestMin", true, 0, 40, 12, 100)
+    Edit(L("Лучший ключ лидера от"), "bestMin", 0, 40, 12, 100)
     local saveY = y
-    Edit(L("до"), "bestMax", true, 0, 40, 124, 100)
+    Edit(L("до"), "bestMax", 0, 40, 124, 100)
     y = saveY - 40
     local nt = S.Text(panel, 9, S.C.dim)
     nt:SetPoint("TOPLEFT", 12, y + 2)
     nt:SetWidth(W - 24)
     nt:SetJustifyH("LEFT")
-    nt:SetText(L("Игра скрывает названия групп от аддонов: ключ и слова из названия фильтровать нельзя."))
-    y = y - 24
+    nt:SetText(L("Неподходящие группы затемняются. Названия групп игра от аддонов скрывает."))
+    y = y - 26
+    local cnt = S.Text(panel, 11, S.Accent())
+    cnt:SetPoint("TOPLEFT", 12, y)
+    P.UpdateCount = function()
+        if not panel:IsShown() then return end
+        local good, total = P.Count()
+        cnt:SetText(string.format(L("Подходит групп: %d из %d"), good, total))
+    end
+    y = y - 20
     Check(L("Есть место под мою роль"), "needRole")
     Check(L("Нет моего класса в группе"), "noMyClass")
-    y = y - 2
-    Edit(L("Слова в названии (через запятую)"), "wordsInc", false)
-    y = y - 40
-    Edit(L("Скрывать со словами"), "wordsExc", false)
-    y = y - 44
+    y = y - 6
 
     local line = S.Text(panel, 11, S.C.dim)
     line:SetPoint("TOPLEFT", 12, y)
     line:SetText(L("Показывать в строке:"))
     y = y - 20
     Check(L("Строку с данными"), "rows")
-    Check(L("Уровень ключа"), "showKey")
     Check(L("Рейтинг лидера"), "showRating")
     Check(L("Лучший ключ лидера"), "showBest")
     Check(L("Сервер лидера"), "showRealm")
@@ -498,21 +460,15 @@ local function BuildPanel()
             r.cb:Show() r.text:Show()
         end
         for i = #pool + 1, #dRows do dRows[i].cb:Hide() dRows[i].text:Hide() end
-        panel:SetHeight(-dungeonTop + #pool * 21 + 82)
+        panel:SetHeight(-dungeonTop + #pool * 21 + 50)
     end
-
-    local apply = S.Button(panel, L("Обновить поиск"), W - 24, 24, 11)
-    apply:SetPoint("BOTTOMLEFT", 12, 42)
-    apply:SetScript("OnClick", function() P.Refresh() P.Search() end)
 
     local reset = S.Button(panel, L("Сбросить фильтр"), W - 24, 24, 11)
     reset:SetPoint("BOTTOMLEFT", 12, 12)
     reset:SetScript("OnClick", function()
         local cfg = P.Cfg()
-        cfg.filter, cfg.minScore, cfg.keyMin, cfg.keyMax = false, 0, 0, 0
-        cfg.bestMin, cfg.bestMax = 0, 0
-        cfg.needRole, cfg.noMyClass, cfg.wordsInc, cfg.wordsExc = false, false, "", ""
-        cfg.useDungeons, cfg.dungeons = false, {}
+        cfg.minScore, cfg.bestMin, cfg.bestMax = 0, 0, 0
+        cfg.needRole, cfg.noMyClass, cfg.dungeons = false, false, {}
         for _, fn in ipairs(controls) do fn() end
         SyncDungeons()
         Refresh()
@@ -529,7 +485,15 @@ local function PlacePanel()
     local anchor = PVEFrame or (LFGListFrame and LFGListFrame:GetParent()) or UIParent
     pnl:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 4, 0)
     pnl:Sync()
-    pnl:Show()
+    pnl:SetShown(P.Cfg().filter and true or false)
+    P.UpdateCount()
+end
+
+-- Панель видна только при включённом фильтре; включить его можно на вкладке «Группы» в окне гайда.
+function P.UpdatePanel()
+    local sp = LFGListFrame and LFGListFrame.SearchPanel
+    if P.Cfg().filter and sp and sp:IsShown() then PlacePanel()
+    elseif panel then panel:Hide() end
 end
 
 local function HidePanel() if panel then panel:Hide() end end

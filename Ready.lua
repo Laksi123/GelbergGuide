@@ -21,7 +21,7 @@ local function AuraList()
         if not ok or not data then break end
         local name, spellId = data.name, data.spellId
         if not IsSecret(name) and not IsSecret(spellId) then
-            out[#out + 1] = { name = type(name) == "string" and name:lower() or "", spellId = spellId }
+            out[#out + 1] = { name = type(name) == "string" and ns.Lower(name) or "", spellId = spellId }
         else
             return nil
         end
@@ -89,12 +89,12 @@ function R.Check()
         add("gems", #sockets == 0, L("Камни"), #sockets == 0 and L("гнёзда заполнены") or (L("пусто: ") .. table.concat(sockets, ", ")))
     end
 
-    local lowest, lowSlot = 100, nil
+    local lowest = 100
     for inv = 1, 17 do
         local cur, max = GetInventoryItemDurability(inv)
         if cur and max and max > 0 then
             local pct = cur / max * 100
-            if pct < lowest then lowest, lowSlot = pct, inv end
+            if pct < lowest then lowest = pct end
         end
     end
     add("dur", lowest >= 40, L("Прочность"), string.format(L("самая низкая: %d%%"), math.floor(lowest + 0.5)))
